@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+runs/
+cache/
+*.log
+.~*.docx
+~$*.docx
+
+# Office temp files
+.~*
+~$*
+
+# Generated run outputs
+runs/
+cache/
+
+# Large original attachment package
+JSIS Slab caster Project （V7 WORD）20260513（editable）.zip
+JSIS Slab caster Project （V7 WORD）20260513（editable）/
