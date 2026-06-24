@@ -21,6 +21,7 @@ def write_bilingual_docx(
     structure_report_path: Union[str, Path, None] = None,
     template_docx_path: Union[str, Path, None] = None,
     mark_terms: Iterable[TermHit] = (),
+    layout: str = "column",
 ) -> Path:
     block_list = list(blocks)
     segment_list = list(segments)
@@ -28,7 +29,10 @@ def write_bilingual_docx(
     segment_by_path = {segment.position_path: segment for segment in segment_list if segment.position_path}
     mark_terms_by_segment = _terms_by_segment(mark_terms)
 
-    if template_docx_path is not None and _has_single_wrapper_table(block_list):
+    if layout not in {"column", "aligned-table"}:
+        raise ValueError(f"Unknown layout: {layout}")
+
+    if template_docx_path is not None and _has_single_wrapper_table(block_list) and layout == "column":
         return _write_from_template(
             output_path,
             template_docx_path,
@@ -44,18 +48,29 @@ def write_bilingual_docx(
     structure_report = {"wrapper_tables": [], "true_tables": []}
     body_items: List[tuple[Block, Optional[Segment]]] = []
     for block in block_list:
-        if block.type == "table" and _is_wrapper_table(block):
+        if block.type == "table" and _should_write_as_wrapper(block, layout):
             _flush_body_table(doc, body_items, translation_by_segment, direction, mark_terms_by_segment)
             body_items = []
-            _write_wrapper_table(
-                doc,
-                block,
-                segment_by_path,
-                translation_by_segment,
-                direction,
-                structure_report,
-                mark_terms_by_segment,
-            )
+            if layout == "aligned-table":
+                _write_aligned_wrapper_table(
+                    doc,
+                    block,
+                    segment_by_path,
+                    translation_by_segment,
+                    direction,
+                    structure_report,
+                    mark_terms_by_segment,
+                )
+            else:
+                _write_wrapper_table(
+                    doc,
+                    block,
+                    segment_by_path,
+                    translation_by_segment,
+                    direction,
+                    structure_report,
+                    mark_terms_by_segment,
+                )
             continue
         if block.type == "table":
             _flush_body_table(doc, body_items, translation_by_segment, direction, mark_terms_by_segment)
@@ -84,6 +99,12 @@ def write_bilingual_docx(
 
 def _has_single_wrapper_table(blocks: List[Block]) -> bool:
     return len(blocks) == 1 and blocks[0].type == "table" and _is_wrapper_table(blocks[0])
+
+
+def _should_write_as_wrapper(block: Block, layout: str) -> bool:
+    if _is_wrapper_table(block):
+        return True
+    return layout == "aligned-table" and block.rows == 1 and block.cols == 1 and len(block.children) == 1
 
 
 def _write_from_template(
@@ -239,6 +260,49 @@ def _write_wrapper_table(
     )
 
 
+def _write_aligned_wrapper_table(
+    doc,
+    block: Block,
+    segment_by_path,
+    translation_by_segment,
+    direction: str,
+    report,
+    mark_terms_by_segment,
+) -> None:
+    items = _wrapper_paragraph_items(block, segment_by_path)
+    table = doc.add_table(rows=max(1, len(items)), cols=2)
+    table.style = "Table Grid"
+    table.autofit = False
+    _set_two_column_widths(table)
+    for index, (para, segment) in enumerate(items):
+        row = table.rows[index]
+        left_cell = row.cells[0]
+        right_cell = row.cells[1]
+        _clear_cell(left_cell)
+        _clear_cell(right_cell)
+        left_text, right_text = _row_texts(para, segment, translation_by_segment, direction)
+        left_paragraph = _append_cell_paragraph(left_cell, left_text, para, 0)
+        right_paragraph = _append_cell_paragraph(right_cell, right_text, para, 0)
+        _set_paragraph_font(left_paragraph, "Times New Roman")
+        if segment is not None:
+            source_paragraph = right_paragraph if direction == "zh_to_en" else left_paragraph
+            _highlight_terms_in_paragraph(source_paragraph, para.text, mark_terms_by_segment.get(segment.id, []))
+            _set_paragraph_font(left_paragraph, "Times New Roman")
+    report["wrapper_tables"].append(
+        {
+            "position_path": block.position_path,
+            "layout": "aligned-table",
+            "input_paragraph_count": len(items),
+            "input_non_empty_paragraph_count": sum(1 for para, _ in items if para.text.strip()),
+            "input_empty_paragraph_count": sum(1 for para, _ in items if not para.text.strip()),
+            "row_count": len(table.rows),
+            "column_count": len(table.columns),
+            "style_names": sorted({para.style for para, _ in items if para.style}),
+            "lost_styles": [],
+        }
+    )
+
+
 def _wrapper_paragraph_items(block: Block, segment_by_path) -> List[tuple[Block, Optional[Segment]]]:
     items: List[tuple[Block, Optional[Segment]]] = []
     for cell in block.children:
@@ -257,6 +321,15 @@ def _segment_for_block(block: Block, segment_by_path, segment_list: List[Segment
         if segment.block_id == block.id:
             return segment
     return None
+
+
+def _row_texts(para: Block, segment: Optional[Segment], translation_by_segment, direction: str):
+    if segment is None:
+        return para.text, para.text
+    translated = _render_translation(translation_by_segment.get(segment.id))
+    if direction == "zh_to_en":
+        return translated, para.text
+    return para.text, translated
 
 
 def _flush_body_table(
@@ -418,6 +491,7 @@ def _rewrite_paragraph_with_highlights(paragraph, text: str, hits: List[TermHit]
             paragraph.add_run(text[cursor:start])
         run = paragraph.add_run(text[start:end])
         _mark_term_run(run, hit)
+        _add_term_comment(paragraph, run, hit)
         cursor = end
     if cursor < len(text):
         paragraph.add_run(text[cursor:])
@@ -433,3 +507,16 @@ def _mark_term_run(run, hit: TermHit) -> None:
         run.font.underline = True
         return
     run.font.highlight_color = WD_COLOR_INDEX.YELLOW
+
+
+def _add_term_comment(paragraph, run, hit: TermHit) -> None:
+    document = paragraph.part.document
+    if not hasattr(document, "add_comment"):
+        return
+    document.add_comment(run, text=_term_comment_text(hit), author="Transcontract", initials="TC")
+
+
+def _term_comment_text(hit: TermHit) -> str:
+    rows = ", ".join(str(item) for item in hit.glossary_rows) or "-"
+    level = "soft" if isinstance(hit, SoftTermHit) else "hard"
+    return f"术语: {hit.source} -> {hit.target}\n词表行: {rows}\n级别: {level}"

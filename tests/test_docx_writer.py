@@ -674,6 +674,138 @@ class DocxWriterTests(unittest.TestCase):
             self.assertEqual(underlined, ["文件"])
             self.assertNotIn("单", marked)
 
+    def test_marked_output_adds_comments_to_show_adjacent_term_boundaries(self):
+        from translator_app.docx_reader import read_docx_blocks
+        from translator_app.docx_writer import write_bilingual_docx
+        from translator_app.models import Segment, TermHit, TranslationResult
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            template = root / "template.docx"
+            output = root / "marked.docx"
+            doc = Document()
+            table = doc.add_table(rows=1, cols=1)
+            cell = table.rows[0].cells[0]
+            cell.paragraphs[0].text = "有限公司生产工厂"
+            for index in range(20):
+                cell.add_paragraph(f"占位{index}")
+            doc.save(template)
+
+            blocks = read_docx_blocks(template)
+            segment = Segment("s1", blocks[0].id, "有限公司生产工厂", "body/table[0]/row[0]/cell[0]/p[0]")
+            translations = [TranslationResult("s1", "Limited company production plant", "mock", "mock")]
+            terms = [
+                TermHit("s1", "公司", "company", 2, 4, "zh_to_en", glossary_rows=[12279]),
+                TermHit("s1", "生产工厂", "production plant", 4, 8, "zh_to_en", glossary_rows=[10435]),
+            ]
+
+            write_bilingual_docx(
+                output,
+                blocks,
+                [segment],
+                translations,
+                "zh_to_en",
+                template_docx_path=template,
+                mark_terms=terms,
+            )
+
+            result = Document(str(output))
+            right_para = result.tables[0].rows[0].cells[1].paragraphs[0]
+            highlighted = [run.text for run in right_para.runs if run.font.highlight_color is not None]
+            comments = [comment.text for comment in result.comments]
+
+            self.assertEqual(highlighted, ["公司", "生产工厂"])
+            self.assertTrue(any("术语: 公司 -> company" in text and "词表行: 12279" in text for text in comments))
+            self.assertTrue(
+                any("术语: 生产工厂 -> production plant" in text and "词表行: 10435" in text for text in comments)
+            )
+
+    def test_aligned_table_layout_writes_one_row_per_wrapper_paragraph_for_zh_to_en(self):
+        from translator_app.docx_reader import read_docx_blocks
+        from translator_app.docx_writer import write_bilingual_docx
+        from translator_app.models import Segment, TranslationResult
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            template = root / "template.docx"
+            output = root / "aligned.docx"
+            doc = Document()
+            table = doc.add_table(rows=1, cols=1)
+            cell = table.rows[0].cells[0]
+            cell.paragraphs[0].text = "第一段"
+            cell.add_paragraph("")
+            cell.add_paragraph("第二段")
+            doc.save(template)
+
+            blocks = read_docx_blocks(template)
+            segments = [
+                Segment("s1", blocks[0].id, "第一段", "body/table[0]/row[0]/cell[0]/p[0]"),
+                Segment("s2", blocks[0].id, "第二段", "body/table[0]/row[0]/cell[0]/p[2]"),
+            ]
+            translations = [
+                TranslationResult("s1", "First paragraph", "mock", "mock"),
+                TranslationResult("s2", "Second paragraph", "mock", "mock"),
+            ]
+
+            write_bilingual_docx(
+                output,
+                blocks,
+                segments,
+                translations,
+                "zh_to_en",
+                template_docx_path=template,
+                layout="aligned-table",
+            )
+
+            result = Document(str(output))
+            table = result.tables[0]
+            self.assertEqual(len(table.rows), 3)
+            self.assertEqual(len(table.columns), 2)
+            self.assertEqual(table.rows[0].cells[0].text, "First paragraph")
+            self.assertEqual(table.rows[0].cells[1].text, "第一段")
+            self.assertEqual(table.rows[1].cells[0].text, "")
+            self.assertEqual(table.rows[1].cells[1].text, "")
+            self.assertEqual(table.rows[2].cells[0].text, "Second paragraph")
+            self.assertEqual(table.rows[2].cells[1].text, "第二段")
+
+    def test_aligned_table_layout_keeps_english_source_on_left_for_en_to_zh(self):
+        from translator_app.docx_reader import read_docx_blocks
+        from translator_app.docx_writer import write_bilingual_docx
+        from translator_app.models import Segment, TermHit, TranslationResult
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            template = root / "template.docx"
+            output = root / "aligned.docx"
+            doc = Document()
+            table = doc.add_table(rows=1, cols=1)
+            cell = table.rows[0].cells[0]
+            cell.paragraphs[0].text = "Contract Price"
+            doc.save(template)
+
+            blocks = read_docx_blocks(template)
+            segment = Segment("s1", blocks[0].id, "Contract Price", "body/table[0]/row[0]/cell[0]/p[0]")
+            translations = [TranslationResult("s1", "合同价格", "mock", "mock")]
+            hits = [TermHit("s1", "Contract Price", "合同价格", 0, 14, "en_to_zh", glossary_rows=[10])]
+
+            write_bilingual_docx(
+                output,
+                blocks,
+                [segment],
+                translations,
+                "en_to_zh",
+                template_docx_path=template,
+                mark_terms=hits,
+                layout="aligned-table",
+            )
+
+            result = Document(str(output))
+            row = result.tables[0].rows[0]
+            self.assertEqual(row.cells[0].text, "Contract Price")
+            self.assertEqual(row.cells[1].text, "合同价格")
+            self.assertEqual(row.cells[0].paragraphs[0].runs[0].font.name, "Times New Roman")
+            self.assertTrue(any(run.font.highlight_color is not None for run in row.cells[0].paragraphs[0].runs))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -30,6 +30,7 @@ def run_pipeline(
     from_stage: str = None,
     translator_override=None,
     max_segments: int = None,
+    layout: str = "column",
 ) -> RunInfo:
     input_docx = Path(input_docx)
     glossary_xlsx = Path(glossary_xlsx)
@@ -198,8 +199,15 @@ def run_pipeline(
 
     output_dir = run.path / "07_output"
     output_dir.mkdir(parents=True, exist_ok=True)
-    structure_report_path = output_dir / "structure_report.json"
+    delivery_dir = output_dir / "delivery"
+    review_dir = output_dir / "review"
+    delivery_dir.mkdir(parents=True, exist_ok=True)
+    review_dir.mkdir(parents=True, exist_ok=True)
+    structure_report_path = delivery_dir / "structure_report.json"
+    review_structure_report_path = review_dir / "structure_report_aligned.json"
     marked_output_docx = _marked_output_path(output_docx)
+    review_output_docx = output_docx.with_name(f"{output_docx.stem}_aligned{output_docx.suffix}")
+    review_marked_output_docx = output_docx.with_name(f"{output_docx.stem}_aligned_marked{output_docx.suffix}")
     markable_terms = hits + soft_hits
     write_bilingual_docx(
         output_docx,
@@ -209,6 +217,7 @@ def run_pipeline(
         direction.direction,
         structure_report_path=structure_report_path,
         template_docx_path=input_docx,
+        layout=layout,
     )
     write_bilingual_docx(
         marked_output_docx,
@@ -218,21 +227,67 @@ def run_pipeline(
         direction.direction,
         template_docx_path=input_docx,
         mark_terms=markable_terms,
+        layout=layout,
     )
+    write_bilingual_docx(
+        review_output_docx,
+        blocks,
+        segments,
+        translations,
+        direction.direction,
+        structure_report_path=review_structure_report_path,
+        template_docx_path=input_docx,
+        layout="aligned-table",
+    )
+    write_bilingual_docx(
+        review_marked_output_docx,
+        blocks,
+        segments,
+        translations,
+        direction.direction,
+        template_docx_path=input_docx,
+        mark_terms=markable_terms,
+        layout="aligned-table",
+    )
+    delivery_plain = delivery_dir / "bilingual.docx"
+    delivery_marked = delivery_dir / "bilingual_marked.docx"
+    review_plain = review_dir / "bilingual_aligned.docx"
+    review_marked = review_dir / "bilingual_aligned_marked.docx"
+    shutil.copy2(output_docx, delivery_plain)
+    shutil.copy2(marked_output_docx, delivery_marked)
+    shutil.copy2(review_output_docx, review_plain)
+    shutil.copy2(review_marked_output_docx, review_marked)
     shutil.copy2(output_docx, output_dir / "bilingual.docx")
     shutil.copy2(marked_output_docx, output_dir / "bilingual_marked.docx")
-    store.record_artifact(run.run_id, "output", "07_output/bilingual.docx", output_dir / "bilingual.docx")
+    shutil.copy2(review_output_docx, output_dir / "bilingual_aligned.docx")
+    shutil.copy2(review_marked_output_docx, output_dir / "bilingual_aligned_marked.docx")
+    shutil.copy2(structure_report_path, output_dir / "structure_report.json")
+    shutil.copy2(review_structure_report_path, output_dir / "structure_report_aligned.json")
+    store.record_artifact(run.run_id, "output", "07_output/delivery/bilingual.docx", delivery_plain)
     store.record_artifact(
         run.run_id,
         "output",
-        "07_output/bilingual_marked.docx",
-        output_dir / "bilingual_marked.docx",
+        "07_output/delivery/bilingual_marked.docx",
+        delivery_marked,
+    )
+    store.record_artifact(run.run_id, "output", "07_output/review/bilingual_aligned.docx", review_plain)
+    store.record_artifact(
+        run.run_id,
+        "output",
+        "07_output/review/bilingual_aligned_marked.docx",
+        review_marked,
     )
     store.record_artifact(
         run.run_id,
         "output",
-        "07_output/structure_report.json",
+        "07_output/delivery/structure_report.json",
         structure_report_path,
+    )
+    store.record_artifact(
+        run.run_id,
+        "output",
+        "07_output/review/structure_report_aligned.json",
+        review_structure_report_path,
     )
     store.update_stage(run.run_id, "output", "done")
     return run

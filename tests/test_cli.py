@@ -68,11 +68,14 @@ class CliTests(unittest.TestCase):
                 "qwen",
                 "--protocol",
                 "openai_compatible",
+                "--layout",
+                "aligned-table",
             ]
         )
 
         self.assertEqual(args.provider, "qwen")
         self.assertEqual(args.protocol, "openai_compatible")
+        self.assertEqual(args.layout, "aligned-table")
 
 
 if __name__ == "__main__":
