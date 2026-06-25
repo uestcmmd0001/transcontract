@@ -1,0 +1,106 @@
+name: Deploy (Backend)
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy-backend:
+    runs-on: ubuntu-22.04
+    env:
+      DEPLOY_DIR: /root/dockerapp/transcontract
+    steps:
+      - name: Checkout repository from local Gitea
+        env:
+          GITEA_SERVER_URL: ${{ gitea.server_url }}
+          GITEA_REPOSITORY: ${{ gitea.repository }}
+          GITEA_REF_NAME: ${{ gitea.ref_name }}
+          CHECKOUT_TOKEN: ${{ secrets.REPO_READ_TOKEN }}
+        run: |
+          if [ -f /etc/apt/sources.list ]; then
+            sed -i 's|http://archive.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://ports.ubuntu.com/ubuntu-ports|https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports|g' /etc/apt/sources.list
+          fi
+          if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
+            sed -i 's|http://archive.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://ports.ubuntu.com/ubuntu-ports|https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          apt-get update
+          apt-get install -y git ca-certificates
+
+          REPO_URL="${GITEA_SERVER_URL%/}/${GITEA_REPOSITORY}.git"
+
+          mkdir -p "$GITHUB_WORKSPACE"
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+
+          cd "$GITHUB_WORKSPACE"
+          git init .
+
+          if [ -n "$CHECKOUT_TOKEN" ]; then
+            git config http.extraheader "Authorization: token ${CHECKOUT_TOKEN}"
+            git fetch --depth 50 "$REPO_URL" "$GITEA_REF_NAME"
+            git config --unset-all http.extraheader
+          else
+            git fetch --depth 50 "$REPO_URL" "$GITEA_REF_NAME"
+          fi
+
+          git checkout -B "$GITEA_REF_NAME" FETCH_HEAD
+
+      - name: Install tools (ssh/rsync)
+        run: |
+          if [ -f /etc/apt/sources.list ]; then
+            sed -i 's|http://archive.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://ports.ubuntu.com/ubuntu-ports|https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports|g' /etc/apt/sources.list
+          fi
+          if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
+            sed -i 's|http://archive.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://ports.ubuntu.com/ubuntu-ports|https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          apt-get update
+          apt-get install -y sshpass openssh-client rsync
+
+      - name: Upload backend code to deploy host
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PASS: ${{ secrets.DEPLOY_PASS }}
+          BACKEND_HOST: ${{ secrets.BACKEND_HOST }}
+        run: |
+          # If you didn't create BACKEND_HOST secret, replace with the target IP.
+          : "${BACKEND_HOST:=10.240.200.41}"
+
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "$BACKEND_HOST" >> ~/.ssh/known_hosts
+
+          # Sync repository root into $DEPLOY_DIR on the deploy host.
+          # Keep the server-managed .env file and the .git metadata untouched.
+          sshpass -p "$DEPLOY_PASS" rsync -avz --delete \
+            --rsync-path="sudo -n /usr/bin/rsync" \
+            --filter='protect .env' \
+            --exclude='.git/' \
+            --exclude='__pycache__/' \
+            ./ \
+            "${DEPLOY_USER}@${BACKEND_HOST}:${DEPLOY_DIR}/"
+
+      - name: Verify remote .env exists
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PASS: ${{ secrets.DEPLOY_PASS }}
+          BACKEND_HOST: ${{ secrets.BACKEND_HOST }}
+        run: |
+          : "${BACKEND_HOST:=10.240.200.41}"
+
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "$BACKEND_HOST" >> ~/.ssh/known_hosts
+
+          sshpass -p "$DEPLOY_PASS" ssh "${DEPLOY_USER}@${BACKEND_HOST}" \
+            "sudo -n test -f ${DEPLOY_DIR}/.env || { echo 'Missing ${DEPLOY_DIR}/.env on remote host'; exit 1; }"
+
+      - name: Run backend deploy script
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PASS: ${{ secrets.DEPLOY_PASS }}
+          BACKEND_HOST: ${{ secrets.BACKEND_HOST }}
+        run: |
+          : "${BACKEND_HOST:=10.240.200.41}"
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "$BACKEND_HOST" >> ~/.ssh/known_hosts
+
+          # Run deploy.sh via bash so it does not depend on the executable bit.
+          sshpass -p "$DEPLOY_PASS" ssh "${DEPLOY_USER}@${BACKEND_HOST}" \
+            "sudo -n bash ${DEPLOY_DIR}/deploy.sh"

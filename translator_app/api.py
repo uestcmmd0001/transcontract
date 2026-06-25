@@ -273,6 +273,7 @@ async def process_translation(request: TranslateRequest) -> Dict[str, object]:
     if existing and existing.get("status") not in ("failed",):
         raise HTTPException(409, f"task {request.task_id} already in progress")
 
+    api_utils.mark_progress(request.task_id, "正在生成...")
     _executor.submit(_run_translation_task, request)
     return {
         "message": "Translation task received and started",

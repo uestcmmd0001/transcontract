@@ -1,0 +1,16 @@
+.git/
+.gitea/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+output/
+downloaded_files/
+tests/
+cache/
+md材料/
+*.md
+res01/
+.venv/
+venv/

@@ -14,8 +14,11 @@ UPLOAD_API_URL = os.environ.get(
 FINISH_JOB_API_URL = os.environ.get(
     "FINISH_JOB_API_URL", "http://192.168.55.66:8086/MiniA/finishAJob"
 )
+MARK_PROGRESS_API_URL = os.environ.get(
+    "MARK_PROGRESS_API_URL", "http://192.168.55.66:8086/MiniA/markBGProgress"
+)
 CONVERSION_API_URL = os.environ.get(
-    "CONVERSION_API_URL", "http://10.240.13.14:8001/convert"
+    "CONVERSION_API_URL", "http://10.240.200.41:30999/convert"
 )
 
 
@@ -66,6 +69,19 @@ def upload_result(file_path: Path, task_id: int) -> bool:
             return True
     except Exception:
         logger.exception("Error uploading result for task %s", task_id)
+        return False
+
+
+def mark_progress(task_id: int, status_info: str = "正在生成...") -> bool:
+    """Report in-progress status back to the orchestrator (call right after job intake)."""
+    payload = {"status_info": status_info, "task_id": task_id}
+    logger.info("Mark progress payload: %s", payload)
+    try:
+        resp = requests.post(MARK_PROGRESS_API_URL, json=payload, timeout=30)
+        resp.raise_for_status()
+        return True
+    except Exception:
+        logger.exception("Error marking progress for task %s", task_id)
         return False
 
 

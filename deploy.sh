@@ -1,4 +1,9 @@
 #!/bin/bash
+set -euo pipefail
+
+# Build from the directory this script lives in (the synced project root),
+# so `docker build .` always uses the correct context regardless of caller cwd.
+cd "$(dirname "$(readlink -f "$0")")"
 
 # --- CONFIGURATION ---
 REGISTRY="10.240.200.46:5000"
