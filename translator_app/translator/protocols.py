@@ -38,6 +38,36 @@ def build_request(
     raise ValueError(f"unsupported protocol: {provider.protocol}")
 
 
+def _build_glossary_instruction(term_hits, direction: str) -> str:
+    """英文主导的术语指令：'use the given English term: cooling water (冷却水); ...'。
+    去重，英文译法在前、中文源词括注，整体英文祈使，避免中文淹没 prompt。"""
+    seen = set()
+    pairs = []
+    for hit in term_hits:
+        src = (getattr(hit, "source", "") or "").strip()
+        tgt = (getattr(hit, "target", "") or "").strip()
+        if not src or not tgt:
+            continue
+        key = (src, tgt)
+        if key in seen:
+            continue
+        seen.add(key)
+        if direction == "en_to_zh":
+            # 译成中文：中文译法在前、英文源词括注
+            pairs.append(f"{tgt} ({src})")
+        else:
+            # 译成英文：英文译法在前、中文源词括注
+            pairs.append(f"{tgt} ({src})")
+    if not pairs:
+        return ""
+    lead = (
+        "Apply this glossary — use the given target term for each listed word: "
+        if direction != "en_to_zh"
+        else "按此词表翻译，每个词使用给定译法："
+    )
+    return lead + "; ".join(pairs)
+
+
 def build_openai_compatible_request(
     provider: ProviderConfig,
     segments: Iterable[Segment],
@@ -49,40 +79,39 @@ def build_openai_compatible_request(
     _validate_api_key(provider)
     segment_rows = [{"id": segment.id, "text": segment.text} for segment in segments]
     context_rows = [{"id": segment.id, "text": segment.text} for segment in context_segments]
-    term_rows = [
-        {
-            "segment_id": hit.segment_id,
-            "source": hit.source,
-            "target": hit.target,
-        }
-        for hit in term_hits
-    ]
+    glossary_instruction = _build_glossary_instruction(term_hits, direction)
     user_content = {
         "direction": direction,
         "mode": mode,
         "prompt_version": PROMPT_VERSION,
-        "terms": term_rows,
         "segments": segment_rows,
     }
+    if glossary_instruction:
+        user_content["glossary_instruction"] = glossary_instruction
     if context_rows:
         user_content["context"] = context_rows
+    request_json = {
+        "model": provider.model,
+        "messages": [
+            {
+                "role": "system",
+                "content": get_system_prompt(mode, direction),
+            },
+            {"role": "user", "content": json.dumps(user_content, ensure_ascii=False)},
+        ],
+        "temperature": 0,
+    }
+    # Qwen3 系列默认开启思考模式（先输出 <think> 再给答案），会污染 JSON 译文输出。
+    # 仅对 qwen provider 关闭思考，直接产出译文 JSON；不影响 openai/claudecode。
+    if provider.name == "qwen":
+        request_json["chat_template_kwargs"] = {"enable_thinking": False}
     return PreparedRequest(
         url=provider.base_url,
         headers={
             "Authorization": f"Bearer {provider.api_key}",
             "Content-Type": "application/json",
         },
-        json={
-            "model": provider.model,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": get_system_prompt(mode),
-                },
-                {"role": "user", "content": json.dumps(user_content, ensure_ascii=False)},
-            ],
-            "temperature": 0,
-        },
+        json=request_json,
     )
 
 

@@ -719,6 +719,114 @@ class PipelineSmallTests(unittest.TestCase):
             self.assertEqual(output_doc.tables[0].rows[0].cells[1].paragraphs[0].style.name, "ContractTitleStyle")
             self.assertEqual(report["wrapper_tables"][0]["lost_styles"], [])
 
+    def test_pipeline_can_write_aligned_table_layout(self):
+        from openpyxl import Workbook
+        from translator_app.models import TranslationResult
+        from translator_app.pipeline import run_pipeline
+
+        class PairTranslator:
+            provider_name = "mock"
+            prompt_terms = []
+
+            def translate_segments(self, segments, direction, term_hits):
+                return [
+                    TranslationResult(segment.id, f"EN {index + 1}", "mock", "mock")
+                    for index, segment in enumerate(segments)
+                ]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            input_docx = root / "input.docx"
+            doc = Document()
+            table = doc.add_table(rows=1, cols=1)
+            cell = table.rows[0].cells[0]
+            cell.paragraphs[0].text = "第一段"
+            cell.add_paragraph("第二段")
+            doc.save(input_docx)
+            glossary = root / "glossary.xlsx"
+            workbook = Workbook()
+            workbook.active.append(["English", "中文", "category"])
+            workbook.save(glossary)
+
+            run = run_pipeline(
+                input_docx=input_docx,
+                glossary_xlsx=glossary,
+                output_docx=root / "out.docx",
+                provider="mock",
+                runs_dir=root / "runs",
+                translator_override=PairTranslator(),
+                layout="aligned-table",
+            )
+
+            output_doc = Document(str(root / "out.docx"))
+            marked_doc = Document(str(root / "out_marked.docx"))
+            self.assertEqual(len(output_doc.tables[0].rows), 2)
+            self.assertEqual(output_doc.tables[0].rows[0].cells[0].text, "EN 1")
+            self.assertEqual(output_doc.tables[0].rows[0].cells[1].text, "第一段")
+            self.assertEqual(output_doc.tables[0].rows[1].cells[0].text, "EN 2")
+            self.assertEqual(output_doc.tables[0].rows[1].cells[1].text, "第二段")
+            self.assertEqual(len(marked_doc.tables[0].rows), 2)
+            self.assertTrue((run.path / "07_output" / "bilingual_marked.docx").exists())
+
+    def test_pipeline_writes_delivery_and_review_output_variants(self):
+        from openpyxl import Workbook
+        from translator_app.models import TranslationResult
+        from translator_app.pipeline import run_pipeline
+
+        class PairTranslator:
+            provider_name = "mock"
+            prompt_terms = []
+
+            def translate_segments(self, segments, direction, term_hits):
+                return [
+                    TranslationResult(segment.id, f"EN {index + 1}", "mock", "mock")
+                    for index, segment in enumerate(segments)
+                ]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            input_docx = root / "input.docx"
+            doc = Document()
+            table = doc.add_table(rows=1, cols=1)
+            cell = table.rows[0].cells[0]
+            cell.paragraphs[0].text = "第一段"
+            cell.add_paragraph("第二段")
+            for index in range(23):
+                cell.add_paragraph(f"占位{index}")
+            doc.save(input_docx)
+            glossary = root / "glossary.xlsx"
+            workbook = Workbook()
+            workbook.active.append(["English", "中文", "category"])
+            workbook.active.append(["first", "第一", ""])
+            workbook.save(glossary)
+
+            run = run_pipeline(
+                input_docx=input_docx,
+                glossary_xlsx=glossary,
+                output_docx=root / "out.docx",
+                provider="mock",
+                runs_dir=root / "runs",
+                translator_override=PairTranslator(),
+            )
+
+            output_dir = run.path / "07_output"
+            expected = [
+                output_dir / "delivery" / "bilingual.docx",
+                output_dir / "delivery" / "bilingual_marked.docx",
+                output_dir / "review" / "bilingual_aligned.docx",
+                output_dir / "review" / "bilingual_aligned_marked.docx",
+            ]
+            for path in expected:
+                self.assertTrue(path.exists(), path)
+
+            delivery_doc = Document(str(output_dir / "delivery" / "bilingual.docx"))
+            review_doc = Document(str(output_dir / "review" / "bilingual_aligned.docx"))
+            self.assertEqual(len(delivery_doc.tables[0].rows), 1)
+            self.assertEqual(len(delivery_doc.tables[0].rows[0].cells), 2)
+            self.assertEqual(len(review_doc.tables[0].rows), 25)
+            self.assertEqual(review_doc.tables[0].rows[0].cells[0].text, "EN 1")
+            self.assertEqual(review_doc.tables[0].rows[0].cells[1].text, "第一段")
+
     def test_pipeline_reports_compound_term_coverage_gaps(self):
         import json
 
@@ -763,6 +871,66 @@ class PipelineSmallTests(unittest.TestCase):
             self.assertEqual(gaps[0]["phrase"], "工作范围")
             self.assertEqual(gaps[0]["reason"], "compound_phrase_contains_only_soft_generic_term")
             self.assertEqual(gaps[0]["matched_term"], "范围")
+
+    def test_pipeline_mixed_bilingual_translates_each_segment_by_its_own_language(self):
+        from openpyxl import Workbook
+        from translator_app.models import TranslationResult
+        from translator_app.pipeline import run_pipeline
+
+        class RecordingTranslator:
+            provider_name = "mock"
+            prompt_terms = []
+
+            def __init__(self):
+                self.calls = []
+
+            def translate_segments(self, segments, direction, term_hits):
+                segment_list = list(segments)
+                self.calls.append((direction, [segment.text for segment in segment_list]))
+                return [
+                    TranslationResult(
+                        segment.id,
+                        f"中文译文:{segment.text}" if direction == "en_to_zh" else f"English translation:{segment.text}",
+                        "mock",
+                        "mock",
+                    )
+                    for segment in segment_list
+                ]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            input_docx = root / "input.docx"
+            doc = Document()
+            doc.add_paragraph("Contract Price")
+            doc.add_paragraph("合同价格")
+            doc.save(input_docx)
+            glossary = root / "glossary.xlsx"
+            workbook = Workbook()
+            workbook.active.append(["English", "中文", "category"])
+            workbook.save(glossary)
+            translator = RecordingTranslator()
+
+            run_pipeline(
+                input_docx=input_docx,
+                glossary_xlsx=glossary,
+                output_docx=root / "out.docx",
+                provider="mock",
+                runs_dir=root / "runs",
+                translator_override=translator,
+                layout="mixed-bilingual",
+            )
+
+            self.assertEqual(
+                sorted(translator.calls),
+                [("zh_to_en", ["合同价格"])],
+            )
+            output_doc = Document(str(root / "out.docx"))
+            table = output_doc.tables[0]
+            # 逐行：行0=英文段(左右都英文原文，不翻译)，行1=中文段(左英译/右中文原文)
+            self.assertEqual(table.rows[0].cells[0].text, "Contract Price")
+            self.assertEqual(table.rows[0].cells[1].text, "Contract Price")
+            self.assertEqual(table.rows[1].cells[0].text, "English translation:合同价格")
+            self.assertEqual(table.rows[1].cells[1].text, "合同价格")
 
 
 if __name__ == "__main__":
