@@ -8,7 +8,7 @@ jobs:
   deploy-backend:
     runs-on: ubuntu-22.04
     env:
-      DEPLOY_DIR: /root/dockerapp/transcontract
+      DEPLOY_DIR: /root/dockerapp/transcontract_api
     steps:
       - name: Checkout repository from local Gitea
         env:
