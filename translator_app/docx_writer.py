@@ -8,6 +8,7 @@ from docx.enum.text import WD_COLOR_INDEX
 from docx.shared import Inches, Pt
 
 from .chunker import _is_wrapper_table
+from .column_roles import column_roles
 from .models import Block, FilteredTermHit, Segment, TermHit, TranslationResult
 from .term_policy import SoftTermHit
 
@@ -127,9 +128,11 @@ def _write_from_template(
     right_cell = table.rows[0].cells[1]
     _replace_cell_content(right_cell, original_tc)
     items = _wrapper_paragraph_items(block, segment_by_path)
-    _fill_template_left_cell(left_cell, items, translation_by_segment, direction)
-    _mark_template_right_cell(right_cell, items, mark_terms_by_segment)
-    lost_styles = _lost_styles(items, right_cell.paragraphs)
+    _fill_template_cells(left_cell, right_cell, items, translation_by_segment, direction)
+    _mark_template_source_cell(left_cell, right_cell, items, mark_terms_by_segment, direction)
+    roles = column_roles(direction)
+    source_cell = right_cell if roles.source_col == "right" else left_cell
+    lost_styles = _lost_styles(items, source_cell.paragraphs)
     structure_report = {
         "wrapper_tables": [
             {
@@ -139,6 +142,10 @@ def _write_from_template(
                 "input_empty_paragraph_count": sum(1 for para, _ in items if not para.text.strip()),
                 "left_paragraph_count": len(left_cell.paragraphs),
                 "right_paragraph_count": len(right_cell.paragraphs),
+                "source_column": roles.source_col,
+                "translation_column": roles.translation_col,
+                "english_column": roles.english_col,
+                "chinese_column": roles.chinese_col,
                 "style_names": sorted({para.style for para, _ in items if para.style}),
                 "lost_styles": lost_styles,
             }
@@ -167,34 +174,38 @@ def _replace_cell_content(cell, source_tc) -> None:
         cell._tc.append(deepcopy(child))
 
 
-def _fill_template_left_cell(cell, items, translation_by_segment, direction: str) -> None:
+def _fill_template_cells(left_cell, right_cell, items, translation_by_segment, direction: str) -> None:
     for index, (para_block, segment) in enumerate(items):
-        if index >= len(cell.paragraphs):
-            paragraph = cell.add_paragraph()
-            _apply_paragraph_style(paragraph, para_block)
-        else:
-            paragraph = cell.paragraphs[index]
-        if segment is None:
-            text = para_block.text
-        else:
-            translated = _render_translation(translation_by_segment.get(segment.id))
-            text = translated if direction == "zh_to_en" else para_block.text
-        paragraph.text = text
-        paragraph.paragraph_format.space_after = Pt(0)
-        if segment is not None:
-            _set_paragraph_font(paragraph, "Times New Roman")
+        left_text, right_text = _row_texts(para_block, segment, translation_by_segment, direction)
+        left_paragraph = _template_paragraph_at(left_cell, index, para_block)
+        right_paragraph = _template_paragraph_at(right_cell, index, para_block)
+        left_paragraph.text = left_text
+        right_paragraph.text = right_text
+        left_paragraph.paragraph_format.space_after = Pt(0)
+        right_paragraph.paragraph_format.space_after = Pt(0)
+        _apply_language_fonts(left_paragraph, right_paragraph, direction)
 
 
-def _mark_template_right_cell(cell, items, mark_terms_by_segment) -> None:
+def _template_paragraph_at(cell, index: int, block: Block):
+    if index >= len(cell.paragraphs):
+        paragraph = cell.add_paragraph()
+        _apply_paragraph_style(paragraph, block)
+        return paragraph
+    return cell.paragraphs[index]
+
+
+def _mark_template_source_cell(left_cell, right_cell, items, mark_terms_by_segment, direction: str) -> None:
     if not mark_terms_by_segment:
         return
+    roles = column_roles(direction)
+    source_cell = right_cell if roles.source_col == "right" else left_cell
     for index, (para_block, segment) in enumerate(items):
-        if segment is None or index >= len(cell.paragraphs):
+        if segment is None or index >= len(source_cell.paragraphs):
             continue
         terms = mark_terms_by_segment.get(segment.id, [])
         if not terms:
             continue
-        _rewrite_paragraph_with_highlights(cell.paragraphs[index], para_block.text, terms)
+        _rewrite_paragraph_with_highlights(source_cell.paragraphs[index], para_block.text, terms)
 
 
 def _body_items_from_wrapper(block: Block, segment_by_path) -> List[tuple[Block, Optional[Segment]]]:
@@ -225,26 +236,17 @@ def _write_wrapper_table(
     _clear_cell(left_cell)
     _clear_cell(right_cell)
     items = _wrapper_paragraph_items(block, segment_by_path)
+    roles = column_roles(direction)
     for index, (para, segment) in enumerate(items):
-        if segment is None:
-            left_text = para.text
-            right_text = para.text
-        else:
-            translated = _render_translation(translation_by_segment.get(segment.id))
-            if direction == "zh_to_en":
-                left_text = translated
-                right_text = para.text
-            else:
-                left_text = para.text
-                right_text = translated
+        left_text, right_text = _row_texts(para, segment, translation_by_segment, direction)
         left_paragraph = _append_cell_paragraph(left_cell, left_text, para, index)
         right_paragraph = _append_cell_paragraph(right_cell, right_text, para, index)
-        if direction == "zh_to_en" and segment is not None:
-            _set_paragraph_font(left_paragraph, "Times New Roman")
+        _apply_language_fonts(left_paragraph, right_paragraph, direction)
         if segment is not None:
-            source_paragraph = right_paragraph if direction == "zh_to_en" else left_paragraph
+            source_paragraph = _source_paragraph(left_paragraph, right_paragraph, direction)
             source_text = para.text
             _highlight_terms_in_paragraph(source_paragraph, source_text, mark_terms_by_segment.get(segment.id, []))
+            _apply_language_fonts(left_paragraph, right_paragraph, direction)
     lost_styles = _lost_styles(items, right_cell.paragraphs)
     report["wrapper_tables"].append(
         {
@@ -256,6 +258,8 @@ def _write_wrapper_table(
             "right_paragraph_count": len(right_cell.paragraphs),
             "style_names": sorted({para.style for para, _ in items if para.style}),
             "lost_styles": lost_styles,
+            "source_column": roles.source_col,
+            "translation_column": roles.translation_col,
         }
     )
 
@@ -283,11 +287,11 @@ def _write_aligned_wrapper_table(
         left_text, right_text = _row_texts(para, segment, translation_by_segment, direction)
         left_paragraph = _append_cell_paragraph(left_cell, left_text, para, 0)
         right_paragraph = _append_cell_paragraph(right_cell, right_text, para, 0)
-        _set_paragraph_font(left_paragraph, "Times New Roman")
+        _apply_language_fonts(left_paragraph, right_paragraph, direction)
         if segment is not None:
-            source_paragraph = right_paragraph if direction == "zh_to_en" else left_paragraph
+            source_paragraph = _source_paragraph(left_paragraph, right_paragraph, direction)
             _highlight_terms_in_paragraph(source_paragraph, para.text, mark_terms_by_segment.get(segment.id, []))
-            _set_paragraph_font(left_paragraph, "Times New Roman")
+            _apply_language_fonts(left_paragraph, right_paragraph, direction)
     report["wrapper_tables"].append(
         {
             "position_path": block.position_path,
@@ -327,9 +331,12 @@ def _row_texts(para: Block, segment: Optional[Segment], translation_by_segment, 
     if segment is None:
         return para.text, para.text
     translated = _render_translation(translation_by_segment.get(segment.id))
-    if direction == "zh_to_en":
-        return translated, para.text
-    return para.text, translated
+    roles = column_roles(direction)
+    source_text = para.text
+    translation_text = translated
+    left_text = source_text if roles.source_col == "left" else translation_text
+    right_text = source_text if roles.source_col == "right" else translation_text
+    return left_text, right_text
 
 
 def _flush_body_table(
@@ -350,24 +357,15 @@ def _flush_body_table(
     _clear_cell(english_cell)
     _clear_cell(chinese_cell)
     for index, (block, segment) in enumerate(items):
-        if segment is None:
-            _append_cell_paragraph(english_cell, block.text, block, index)
-            _append_cell_paragraph(chinese_cell, block.text, block, index)
-            continue
-        translated = _render_translation(translation_by_segment.get(segment.id))
-        if direction == "zh_to_en":
-            english_text = translated
-            chinese_text = segment.text
-        else:
-            english_text = segment.text
-            chinese_text = translated
+        english_text, chinese_text = _row_texts(block, segment, translation_by_segment, direction)
         english_paragraph = _append_cell_paragraph(english_cell, english_text, block, index)
         chinese_paragraph = _append_cell_paragraph(chinese_cell, chinese_text, block, index)
-        _set_paragraph_font(english_paragraph, "Times New Roman")
+        _apply_language_fonts(english_paragraph, chinese_paragraph, direction)
         if mark_terms_by_segment and segment is not None:
-            source_paragraph = chinese_paragraph if direction == "zh_to_en" else english_paragraph
+            source_paragraph = _source_paragraph(english_paragraph, chinese_paragraph, direction)
             source_text = segment.text
             _highlight_terms_in_paragraph(source_paragraph, source_text, mark_terms_by_segment.get(segment.id, []))
+            _apply_language_fonts(english_paragraph, chinese_paragraph, direction)
 
 
 def _write_true_table(doc, block: Block, segment_by_path, translation_by_segment, direction: str, mark_terms_by_segment=None) -> None:
@@ -385,13 +383,10 @@ def _write_true_table(doc, block: Block, segment_by_path, translation_by_segment
         for para_index, para in enumerate(cell_block.children):
             segment = segment_by_path.get(para.position_path)
             translated = _render_translation(translation_by_segment.get(segment.id)) if segment else ""
-            if direction == "zh_to_en":
-                stacked = [para.text, translated]
-            else:
-                stacked = [translated, para.text]
+            stacked = [para.text, translated]
             text = "\n".join(item for item in stacked if item)
             paragraph = _append_cell_paragraph(target_cell, text, para, para_index)
-            if direction == "zh_to_en" and translated:
+            if translated:
                 _set_paragraph_font(paragraph, "Times New Roman")
             if mark_terms_by_segment and segment is not None:
                 _highlight_terms_in_paragraph(paragraph, text, mark_terms_by_segment.get(segment.id, []))
@@ -464,6 +459,21 @@ def _lost_styles(items: List[tuple[Block, Optional[Segment]]], output_paragraphs
 def _set_paragraph_font(paragraph, font_name: str) -> None:
     for run in paragraph.runs:
         run.font.name = font_name
+
+
+def _apply_language_fonts(left_paragraph, right_paragraph, direction: str) -> None:
+    roles = column_roles(direction)
+    english_paragraph = left_paragraph if roles.english_col == "left" else right_paragraph
+    _set_paragraph_font(english_paragraph, "Times New Roman")
+
+
+def _source_paragraph(left_paragraph, right_paragraph, direction: str):
+    roles = column_roles(direction)
+    return left_paragraph if roles.source_col == "left" else right_paragraph
+
+
+def _stack_contains_english_first(direction: str) -> bool:
+    return column_roles(direction).source_col == "left"
 
 
 def _terms_by_segment(mark_terms: Iterable[TermHit]):

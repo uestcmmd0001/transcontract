@@ -591,6 +591,104 @@ class DocxWriterTests(unittest.TestCase):
             run = result.tables[0].rows[0].cells[0].paragraphs[0].runs[0]
             self.assertEqual(run.font.name, "Times New Roman")
 
+    def test_template_writer_puts_english_source_left_and_chinese_translation_right_for_en_to_zh(self):
+        from translator_app.docx_reader import read_docx_blocks
+        from translator_app.docx_writer import write_bilingual_docx
+        from translator_app.models import Segment, TermHit, TranslationResult
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            template = root / "template.docx"
+            output = root / "out.docx"
+            doc = Document()
+            table = doc.add_table(rows=1, cols=1)
+            cell = table.rows[0].cells[0]
+            cell.paragraphs[0].text = "Contract Price"
+            cell.paragraphs[0].style = "Heading 1"
+            cell.add_paragraph("")
+            cell.add_paragraph("Delivery Date", style="Body Text")
+            for index in range(18):
+                cell.add_paragraph(f"placeholder{index}")
+            doc.save(template)
+
+            blocks = read_docx_blocks(template)
+            segments = [
+                Segment("s1", blocks[0].id, "Contract Price", "body/table[0]/row[0]/cell[0]/p[0]"),
+                Segment("s2", blocks[0].id, "Delivery Date", "body/table[0]/row[0]/cell[0]/p[2]"),
+            ]
+            translations = [
+                TranslationResult("s1", "合同价格", "mock", "mock"),
+                TranslationResult("s2", "交货日期", "mock", "mock"),
+            ]
+            hits = [TermHit("s1", "Contract Price", "合同价格", 0, 14, "en_to_zh", glossary_rows=[10])]
+
+            write_bilingual_docx(
+                output,
+                blocks,
+                segments,
+                translations,
+                "en_to_zh",
+                template_docx_path=template,
+                mark_terms=hits,
+            )
+
+            result = Document(str(output))
+            row = result.tables[0].rows[0]
+            left = row.cells[0]
+            right = row.cells[1]
+            self.assertEqual(left.paragraphs[0].text, "Contract Price")
+            self.assertEqual(right.paragraphs[0].text, "合同价格")
+            self.assertEqual(left.paragraphs[1].text, "")
+            self.assertEqual(right.paragraphs[1].text, "")
+            self.assertEqual(left.paragraphs[2].text, "Delivery Date")
+            self.assertEqual(right.paragraphs[2].text, "交货日期")
+            self.assertEqual(left.paragraphs[0].style.name, "Heading 1")
+            self.assertEqual(right.paragraphs[0].style.name, "Heading 1")
+            self.assertTrue(any(run.font.highlight_color is not None for run in left.paragraphs[0].runs))
+            self.assertFalse(any(run.font.highlight_color is not None for run in right.paragraphs[0].runs))
+
+    def test_true_table_stacks_source_before_translation_for_en_to_zh(self):
+        from translator_app.docx_writer import write_bilingual_docx
+        from translator_app.models import Block, Segment, TranslationResult
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "out.docx"
+            table_block = Block(
+                id="b1",
+                type="table",
+                text="Contract Price",
+                position_path="body/table[0]",
+                rows=1,
+                cols=1,
+                children=[
+                    Block(
+                        id="",
+                        type="cell",
+                        text="Contract Price",
+                        position_path="body/table[0]/row[0]/cell[0]",
+                        children=[
+                            Block(
+                                id="",
+                                type="paragraph",
+                                text="Contract Price",
+                                position_path="body/table[0]/row[0]/cell[0]/p[0]",
+                            )
+                        ],
+                    ),
+                ],
+            )
+            segments = [
+                Segment(id="s1", block_id="b1", text="Contract Price", position_path="body/table[0]/row[0]/cell[0]/p[0]"),
+            ]
+            results = [
+                TranslationResult(segment_id="s1", text="合同价格", provider="mock", model="mock"),
+            ]
+
+            write_bilingual_docx(output, [table_block], segments, results, "en_to_zh")
+
+            doc = Document(str(output))
+            self.assertEqual(doc.tables[0].rows[0].cells[0].text, "Contract Price\n合同价格")
+
     def test_marked_output_highlights_recalled_terms_in_source_column(self):
         from translator_app.docx_reader import read_docx_blocks
         from translator_app.docx_writer import write_bilingual_docx
