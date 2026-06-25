@@ -77,6 +77,26 @@ class CliTests(unittest.TestCase):
         self.assertEqual(args.protocol, "openai_compatible")
         self.assertEqual(args.layout, "aligned-table")
 
+    def test_cli_parser_accepts_mixed_bilingual_layout_for_poc_demo(self):
+        from cli import build_parser
+
+        args = build_parser().parse_args(
+            [
+                "--input",
+                "source.docx",
+                "--glossary",
+                "terms.xlsx",
+                "--output",
+                "out.docx",
+                "--provider",
+                "qwen",
+                "--layout",
+                "mixed-bilingual",
+            ]
+        )
+
+        self.assertEqual(args.layout, "mixed-bilingual")
+
 
 if __name__ == "__main__":
     unittest.main()

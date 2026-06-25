@@ -1,0 +1,587 @@
+[
+  {
+    "segment_id": "s00025",
+    "source": "功能",
+    "target": "function, operate",
+    "start": 4,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9663
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00027",
+    "source": "吸水井",
+    "target": "inletwell, wet well",
+    "start": 119,
+    "end": 122,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39898
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00028",
+    "source": "汽车",
+    "target": "motocar, automobile",
+    "start": 59,
+    "end": 61,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      38088
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00029",
+    "source": "汽车",
+    "target": "motocar, automobile",
+    "start": 55,
+    "end": 57,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      38088
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00050",
+    "source": "项目",
+    "target": "project",
+    "start": 1,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14807
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00055",
+    "source": "序号",
+    "target": "number",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00088",
+    "source": "序号",
+    "target": "number",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00094",
+    "source": "面积",
+    "target": "area",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      37085
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00098",
+    "source": "方案",
+    "target": "scheme, draft",
+    "start": 13,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      32698
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00099",
+    "source": "轴线",
+    "target": "axis,centerline",
+    "start": 16,
+    "end": 18,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8610
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00099",
+    "source": "尺寸",
+    "target": "dimension,gauge",
+    "start": 18,
+    "end": 20,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9329
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00099",
+    "source": "高差",
+    "target": "difference in elevation, difference of elevation",
+    "start": 38,
+    "end": 40,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33466
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00101",
+    "source": "细石混凝土",
+    "target": "pea gravel concrete, fineaggregate concrete",
+    "start": 4,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39976
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00101",
+    "source": "涂料",
+    "target": "coating mixture, coating material",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39383
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00102",
+    "source": "方案",
+    "target": "scheme, draft",
+    "start": 13,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      32698
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00103",
+    "source": "轴线",
+    "target": "axis,centerline",
+    "start": 16,
+    "end": 18,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8610
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00103",
+    "source": "尺寸",
+    "target": "dimension,gauge",
+    "start": 18,
+    "end": 20,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9329
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00103",
+    "source": "高差",
+    "target": "difference in elevation, difference of elevation",
+    "start": 36,
+    "end": 38,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33466
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00105",
+    "source": "细石混凝土",
+    "target": "pea gravel concrete, fineaggregate concrete",
+    "start": 4,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39976
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00105",
+    "source": "涂料",
+    "target": "coating mixture, coating material",
+    "start": 22,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39383
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00107",
+    "source": "方案",
+    "target": "scheme, draft",
+    "start": 21,
+    "end": 23,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      32698
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00108",
+    "source": "柱基础",
+    "target": "columnfoundation, column footing, pilefoundation",
+    "start": 27,
+    "end": 30,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      41853
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00108",
+    "source": "独立基础",
+    "target": "individualfoundation, isolatedfoundation, pad foundation",
+    "start": 32,
+    "end": 36,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      32435
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00112",
+    "source": "序号",
+    "target": "number",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00115",
+    "source": "数量",
+    "target": "number",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00120",
+    "source": "序号",
+    "target": "number",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00123",
+    "source": "数量",
+    "target": "number",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00183",
+    "source": "钢管",
+    "target": "tube, pipe",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      4540
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00191",
+    "source": "现场",
+    "target": "site, place",
+    "start": 85,
+    "end": 87,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11195
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00192",
+    "source": "现场",
+    "target": "site, place",
+    "start": 47,
+    "end": 49,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11195
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00271",
+    "source": "车间",
+    "target": "workshop; plant",
+    "start": 26,
+    "end": 28,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      18052
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00278",
+    "source": "干线",
+    "target": "artery, principleline, main line, trunk line, trunk",
+    "start": 95,
+    "end": 97,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33233
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00281",
+    "source": "控制",
+    "target": "control; drive",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9071
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00282",
+    "source": "方案",
+    "target": "scheme, draft",
+    "start": 74,
+    "end": 76,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      32698
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00283",
+    "source": "项目",
+    "target": "project",
+    "start": 7,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14807
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00287",
+    "source": "吸水井",
+    "target": "inletwell, wet well",
+    "start": 3,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39898
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00287",
+    "source": "联锁",
+    "target": "interlock,interlocking",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      20278
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00288",
+    "source": "控制",
+    "target": "control; drive",
+    "start": 8,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9071
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00299",
+    "source": "序号",
+    "target": "number",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00303",
+    "source": "数量",
+    "target": "number",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00324",
+    "source": "控制",
+    "target": "control; drive",
+    "start": 8,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9071
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00325",
+    "source": "吸水井",
+    "target": "inletwell, wet well",
+    "start": 26,
+    "end": 29,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39898
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00327",
+    "source": "联锁",
+    "target": "interlock,interlocking",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      20278
+    ],
+    "policy_reason": "target_multi_candidate"
+  },
+  {
+    "segment_id": "s00365",
+    "source": "序号",
+    "target": "number",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_reason": "short_source_generic_target"
+  },
+  {
+    "segment_id": "s00369",
+    "source": "数量",
+    "target": "number",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_reason": "short_source_generic_target"
+  }
+]

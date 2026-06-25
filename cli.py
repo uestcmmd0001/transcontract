@@ -19,11 +19,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--layout",
         default="column",
-        choices=["column", "aligned-table"],
+        choices=["column", "aligned-table", "mixed-bilingual"],
         help=(
             "Primary --output layout. column keeps the sample-like 1x2 delivery view; "
-            "aligned-table writes one source paragraph per row. Each run still writes both "
-            "delivery and review variants under 07_output/."
+            "aligned-table writes one source paragraph per row; mixed-bilingual is a POC "
+            "layout that translates each paragraph by its own language while keeping left "
+            "English and right Chinese. Each run still writes both delivery and review "
+            "variants under 07_output/."
         ),
     )
     return parser

@@ -1,0 +1,7010 @@
+[
+  {
+    "segment_id": "s00025",
+    "source": "流程",
+    "target": "flowpath",
+    "start": 9,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      25678
+    ]
+  },
+  {
+    "segment_id": "s00026",
+    "source": "组成",
+    "target": "composition",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12298
+    ]
+  },
+  {
+    "segment_id": "s00026",
+    "source": "脱水",
+    "target": "Judge dewatering",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23620
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "直接",
+    "target": "direct",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 2,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "厚板",
+    "target": "heavy plate",
+    "start": 7,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      2922
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "主厂房",
+    "target": "mainpower house",
+    "start": 9,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13876
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "轧线",
+    "target": "pass line",
+    "start": 13,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      7555
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "设备",
+    "target": "equipment",
+    "start": 15,
+    "end": 17,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "使用",
+    "target": "usage",
+    "start": 17,
+    "end": 19,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16015
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "通过",
+    "target": "pass",
+    "start": 21,
+    "end": 23,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10484
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "轧线",
+    "target": "pass line",
+    "start": 23,
+    "end": 25,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      7555
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "设备",
+    "target": "equipment",
+    "start": 25,
+    "end": 27,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "基础",
+    "target": "foundation",
+    "start": 27,
+    "end": 29,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9644
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "冲渣沟",
+    "target": "slag slurry runner",
+    "start": 31,
+    "end": 34,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      1533
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "颗粒",
+    "target": "granular activated carbon adsorption tank",
+    "start": 41,
+    "end": 43,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23849
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "氧化铁皮",
+    "target": "scale",
+    "start": 44,
+    "end": 48,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21452
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "沉淀",
+    "target": "sedimentation",
+    "start": 55,
+    "end": 57,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23591
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "沉积",
+    "target": "deposit",
+    "start": 58,
+    "end": 60,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      3520
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "直接",
+    "target": "direct",
+    "start": 68,
+    "end": 70,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 70,
+    "end": 73,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "回水",
+    "target": "backwater",
+    "start": 73,
+    "end": 75,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8652
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "上升",
+    "target": "raise",
+    "start": 82,
+    "end": 84,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16936
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "沉淀",
+    "target": "sedimentation",
+    "start": 85,
+    "end": 87,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23591
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "沉淀",
+    "target": "sedimentation",
+    "start": 91,
+    "end": 93,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23591
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "颗粒",
+    "target": "granular activated carbon adsorption tank",
+    "start": 97,
+    "end": 99,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23849
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "氧化铁皮",
+    "target": "scale",
+    "start": 99,
+    "end": 103,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21452
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "沉淀",
+    "target": "sedimentation",
+    "start": 104,
+    "end": 106,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23591
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "直接",
+    "target": "direct",
+    "start": 108,
+    "end": 110,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 110,
+    "end": 113,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "回水",
+    "target": "backwater",
+    "start": 113,
+    "end": 115,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8652
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "溢流",
+    "target": "overflow",
+    "start": 115,
+    "end": 117,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21511
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "直接",
+    "target": "direct",
+    "start": 135,
+    "end": 137,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 137,
+    "end": 140,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "回水",
+    "target": "backwater",
+    "start": 140,
+    "end": 142,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8652
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "轧机",
+    "target": "rollingmill",
+    "start": 144,
+    "end": 146,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      2821
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "水处理",
+    "target": "water treatment",
+    "start": 146,
+    "end": 149,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11638
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "平流沉淀池",
+    "target": "horizontalflowsedimentation tank",
+    "start": 151,
+    "end": 156,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23690
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "处理",
+    "target": "handle",
+    "start": 159,
+    "end": 161,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17178
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "一部分",
+    "target": "fraction",
+    "start": 163,
+    "end": 166,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      40671
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "直接",
+    "target": "direct",
+    "start": 166,
+    "end": 168,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 168,
+    "end": 171,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "回水",
+    "target": "backwater",
+    "start": 171,
+    "end": 173,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8652
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "厚板",
+    "target": "heavy plate",
+    "start": 175,
+    "end": 177,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      2922
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "主厂房",
+    "target": "mainpower house",
+    "start": 177,
+    "end": 180,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13876
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "轧线",
+    "target": "pass line",
+    "start": 182,
+    "end": 184,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      7555
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "冲渣沟",
+    "target": "slag slurry runner",
+    "start": 184,
+    "end": 187,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      1533
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "冲渣沟",
+    "target": "slag slurry runner",
+    "start": 191,
+    "end": 194,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      1533
+    ]
+  },
+  {
+    "segment_id": "s00027",
+    "source": "氧化铁皮",
+    "target": "scale",
+    "start": 196,
+    "end": 200,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21452
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "回收",
+    "target": "recovery",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19926
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "直接",
+    "target": "direct",
+    "start": 18,
+    "end": 20,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 20,
+    "end": 23,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "回水",
+    "target": "backwater",
+    "start": 23,
+    "end": 25,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8652
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "通过",
+    "target": "pass",
+    "start": 36,
+    "end": 38,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10484
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "油泵",
+    "target": "oilpump",
+    "start": 38,
+    "end": 40,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21524
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "废油",
+    "target": "wasteoil",
+    "start": 48,
+    "end": 50,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      29651
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "通过",
+    "target": "pass",
+    "start": 57,
+    "end": 59,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10484
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "外部",
+    "target": "external",
+    "start": 64,
+    "end": 66,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16597
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "炼油厂",
+    "target": "refinery",
+    "start": 67,
+    "end": 70,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      36514
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "回收",
+    "target": "recovery",
+    "start": 72,
+    "end": 74,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19926
+    ]
+  },
+  {
+    "segment_id": "s00028",
+    "source": "处理",
+    "target": "handle",
+    "start": 74,
+    "end": 76,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17178
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "氧化铁皮",
+    "target": "scale",
+    "start": 5,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21452
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "通过",
+    "target": "pass",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10484
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "抓斗吊",
+    "target": "grab crane",
+    "start": 20,
+    "end": 23,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      184
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "桥式起重机",
+    "target": "antry crane",
+    "start": 29,
+    "end": 34,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      25908
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "脱水",
+    "target": "Judge dewatering",
+    "start": 36,
+    "end": 38,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23620
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "脱水",
+    "target": "Judge dewatering",
+    "start": 41,
+    "end": 43,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23620
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "脱水",
+    "target": "Judge dewatering",
+    "start": 44,
+    "end": 46,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23620
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "氧化铁皮",
+    "target": "scale",
+    "start": 48,
+    "end": 52,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21452
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "通过",
+    "target": "pass",
+    "start": 53,
+    "end": 55,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10484
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "回收",
+    "target": "recovery",
+    "start": 68,
+    "end": 70,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19926
+    ]
+  },
+  {
+    "segment_id": "s00029",
+    "source": "利用",
+    "target": "productivity",
+    "start": 70,
+    "end": 72,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      1411
+    ]
+  },
+  {
+    "segment_id": "s00030",
+    "source": "直接",
+    "target": "direct",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00030",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 2,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00030",
+    "source": "回水",
+    "target": "backwater",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8652
+    ]
+  },
+  {
+    "segment_id": "s00030",
+    "source": "水质",
+    "target": "water quality",
+    "start": 8,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23550
+    ]
+  },
+  {
+    "segment_id": "s00031",
+    "source": "直接",
+    "target": "direct",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00031",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 2,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00031",
+    "source": "回水",
+    "target": "backwater",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8652
+    ]
+  },
+  {
+    "segment_id": "s00031",
+    "source": "污染",
+    "target": "pollution",
+    "start": 11,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14641
+    ]
+  },
+  {
+    "segment_id": "s00031",
+    "source": "氧化铁皮",
+    "target": "scale",
+    "start": 15,
+    "end": 19,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21452
+    ]
+  },
+  {
+    "segment_id": "s00031",
+    "source": "水质",
+    "target": "water quality",
+    "start": 23,
+    "end": 25,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23550
+    ]
+  },
+  {
+    "segment_id": "s00032",
+    "source": "直接",
+    "target": "direct",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00032",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 8,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00032",
+    "source": "回水",
+    "target": "backwater",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8652
+    ]
+  },
+  {
+    "segment_id": "s00032",
+    "source": "水质",
+    "target": "water quality",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23550
+    ]
+  },
+  {
+    "segment_id": "s00049",
+    "source": "直接",
+    "target": "direct",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00049",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 2,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00050",
+    "source": "直接",
+    "target": "direct",
+    "start": 4,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00050",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 6,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00051",
+    "source": "冲渣沟",
+    "target": "slag slurry runner",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      1533
+    ]
+  },
+  {
+    "segment_id": "s00051",
+    "source": "冲渣",
+    "target": "flushingcinder",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9562
+    ]
+  },
+  {
+    "segment_id": "s00052",
+    "source": "轧线",
+    "target": "pass line",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      7555
+    ]
+  },
+  {
+    "segment_id": "s00052",
+    "source": "设备",
+    "target": "equipment",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00052",
+    "source": "直接",
+    "target": "direct",
+    "start": 4,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00052",
+    "source": "冷却",
+    "target": "cooling",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9085
+    ]
+  },
+  {
+    "segment_id": "s00052",
+    "source": "用水量",
+    "target": "water consumption",
+    "start": 9,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23519
+    ]
+  },
+  {
+    "segment_id": "s00053",
+    "source": "直接",
+    "target": "direct",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00053",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 2,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00053",
+    "source": "用水量",
+    "target": "water consumption",
+    "start": 6,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23519
+    ]
+  },
+  {
+    "segment_id": "s00053",
+    "source": "要求",
+    "target": "requirements",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15019
+    ]
+  },
+  {
+    "segment_id": "s00054",
+    "source": "直接",
+    "target": "direct",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00054",
+    "source": "冷却水",
+    "target": "cooling water",
+    "start": 8,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9217
+    ]
+  },
+  {
+    "segment_id": "s00054",
+    "source": "用水量",
+    "target": "water consumption",
+    "start": 12,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23519
+    ]
+  },
+  {
+    "segment_id": "s00054",
+    "source": "要求",
+    "target": "requirements",
+    "start": 18,
+    "end": 20,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15019
+    ]
+  },
+  {
+    "segment_id": "s00057",
+    "source": "用水量",
+    "target": "water consumption",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23519
+    ]
+  },
+  {
+    "segment_id": "s00059",
+    "source": "供水",
+    "target": "water supply",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33752
+    ]
+  },
+  {
+    "segment_id": "s00059",
+    "source": "压力",
+    "target": "pressure",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10594
+    ]
+  },
+  {
+    "segment_id": "s00060",
+    "source": "供水温度",
+    "target": "supplu water temperature",
+    "start": 0,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      25368
+    ]
+  },
+  {
+    "segment_id": "s00063",
+    "source": "回水",
+    "target": "backwater",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8652
+    ]
+  },
+  {
+    "segment_id": "s00065",
+    "source": "备注",
+    "target": "remark",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15009
+    ]
+  },
+  {
+    "segment_id": "s00066",
+    "source": "轧线",
+    "target": "pass line",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      7555
+    ]
+  },
+  {
+    "segment_id": "s00066",
+    "source": "设备",
+    "target": "equipment",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00066",
+    "source": "直接",
+    "target": "direct",
+    "start": 4,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00066",
+    "source": "冷却",
+    "target": "cooling",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9085
+    ]
+  },
+  {
+    "segment_id": "s00069",
+    "source": "冲渣沟",
+    "target": "slag slurry runner",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      1533
+    ]
+  },
+  {
+    "segment_id": "s00069",
+    "source": "冲渣",
+    "target": "flushingcinder",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9562
+    ]
+  },
+  {
+    "segment_id": "s00074",
+    "source": "脱水",
+    "target": "Judge dewatering",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23620
+    ]
+  },
+  {
+    "segment_id": "s00076",
+    "source": "直径",
+    "target": "diameter",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      7661
+    ]
+  },
+  {
+    "segment_id": "s00076",
+    "source": "水泵",
+    "target": "water pump",
+    "start": 22,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10642
+    ]
+  },
+  {
+    "segment_id": "s00077",
+    "source": "冲渣水",
+    "target": "granulating water",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      1228
+    ]
+  },
+  {
+    "segment_id": "s00077",
+    "source": "备用",
+    "target": "stand by",
+    "start": 19,
+    "end": 21,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11280
+    ]
+  },
+  {
+    "segment_id": "s00078",
+    "source": "平流沉淀池",
+    "target": "horizontalflowsedimentation tank",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23690
+    ]
+  },
+  {
+    "segment_id": "s00078",
+    "source": "供水",
+    "target": "water supply",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33752
+    ]
+  },
+  {
+    "segment_id": "s00078",
+    "source": "备用",
+    "target": "stand by",
+    "start": 23,
+    "end": 25,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11280
+    ]
+  },
+  {
+    "segment_id": "s00079",
+    "source": "回收",
+    "target": "recovery",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19926
+    ]
+  },
+  {
+    "segment_id": "s00079",
+    "source": "废油",
+    "target": "wasteoil",
+    "start": 21,
+    "end": 23,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      29651
+    ]
+  },
+  {
+    "segment_id": "s00079",
+    "source": "通过",
+    "target": "pass",
+    "start": 25,
+    "end": 27,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10484
+    ]
+  },
+  {
+    "segment_id": "s00079",
+    "source": "油泵",
+    "target": "oilpump",
+    "start": 27,
+    "end": 29,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21524
+    ]
+  },
+  {
+    "segment_id": "s00079",
+    "source": "废油",
+    "target": "wasteoil",
+    "start": 39,
+    "end": 41,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      29651
+    ]
+  },
+  {
+    "segment_id": "s00080",
+    "source": "抓斗吊",
+    "target": "grab crane",
+    "start": 13,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      184
+    ]
+  },
+  {
+    "segment_id": "s00080",
+    "source": "桥式起重机",
+    "target": "antry crane",
+    "start": 19,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      25908
+    ]
+  },
+  {
+    "segment_id": "s00080",
+    "source": "设备",
+    "target": "equipment",
+    "start": 33,
+    "end": 35,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00081",
+    "source": "脱水",
+    "target": "Judge dewatering",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23620
+    ]
+  },
+  {
+    "segment_id": "s00082",
+    "source": "脱水",
+    "target": "Judge dewatering",
+    "start": 4,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23620
+    ]
+  },
+  {
+    "segment_id": "s00082",
+    "source": "氧化铁皮",
+    "target": "scale",
+    "start": 35,
+    "end": 39,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21452
+    ]
+  },
+  {
+    "segment_id": "s00082",
+    "source": "脱水",
+    "target": "Judge dewatering",
+    "start": 42,
+    "end": 44,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23620
+    ]
+  },
+  {
+    "segment_id": "s00082",
+    "source": "脱水",
+    "target": "Judge dewatering",
+    "start": 45,
+    "end": 47,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23620
+    ]
+  },
+  {
+    "segment_id": "s00082",
+    "source": "氧化铁皮",
+    "target": "scale",
+    "start": 49,
+    "end": 53,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21452
+    ]
+  },
+  {
+    "segment_id": "s00084",
+    "source": "废油收集箱",
+    "target": "oilcollection tank",
+    "start": 19,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      24766
+    ]
+  },
+  {
+    "segment_id": "s00084",
+    "source": "楼梯间",
+    "target": "stairwell",
+    "start": 38,
+    "end": 41,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      36699
+    ]
+  },
+  {
+    "segment_id": "s00086",
+    "source": "建筑物",
+    "target": "buildings",
+    "start": 27,
+    "end": 30,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      35320
+    ]
+  },
+  {
+    "segment_id": "s00089",
+    "source": "名称",
+    "target": "name",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16763
+    ]
+  },
+  {
+    "segment_id": "s00090",
+    "source": "长度",
+    "target": "length",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      3479
+    ]
+  },
+  {
+    "segment_id": "s00091",
+    "source": "跨度",
+    "target": "span",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      36171
+    ]
+  },
+  {
+    "segment_id": "s00093",
+    "source": "高度",
+    "target": "height",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      4604
+    ]
+  },
+  {
+    "segment_id": "s00097",
+    "source": "合计",
+    "target": "total",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      808
+    ]
+  },
+  {
+    "segment_id": "s00098",
+    "source": "建筑设计",
+    "target": "architectural design",
+    "start": 9,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      35305
+    ]
+  },
+  {
+    "segment_id": "s00099",
+    "source": "单层建筑",
+    "target": "single-story building",
+    "start": 9,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      31677
+    ]
+  },
+  {
+    "segment_id": "s00099",
+    "source": "高度",
+    "target": "height",
+    "start": 48,
+    "end": 50,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      4604
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "钢筋混凝土",
+    "target": "reinforced concrete",
+    "start": 4,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10009
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "框架结构",
+    "target": "frame construction",
+    "start": 9,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      5507
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "屋面",
+    "target": "roof",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39800
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "钢筋混凝土",
+    "target": "reinforced concrete",
+    "start": 17,
+    "end": 22,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10009
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "屋面",
+    "target": "roof",
+    "start": 22,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39800
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "面层",
+    "target": "recoating",
+    "start": 25,
+    "end": 27,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      5873
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "保温层",
+    "target": "insulatinglayer",
+    "start": 28,
+    "end": 31,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      24531
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "卷材",
+    "target": "coiled material",
+    "start": 32,
+    "end": 34,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      5320
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "防水",
+    "target": "water proof",
+    "start": 34,
+    "end": 36,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17602
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "外墙",
+    "target": "outwall",
+    "start": 47,
+    "end": 49,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21239
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "白色",
+    "target": "white",
+    "start": 49,
+    "end": 51,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16153
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "金属",
+    "target": "metal",
+    "start": 58,
+    "end": 60,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10237
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "中空玻璃",
+    "target": "glazingglass",
+    "start": 65,
+    "end": 69,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      41661
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "铝合金窗",
+    "target": "aluminumalloy window",
+    "start": 69,
+    "end": 73,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      36792
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "屋面",
+    "target": "roof",
+    "start": 74,
+    "end": 76,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39800
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "雨水",
+    "target": "recurrence interval for stormsewer design",
+    "start": 84,
+    "end": 86,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23773
+    ]
+  },
+  {
+    "segment_id": "s00100",
+    "source": "雨水",
+    "target": "recurrence interval for stormsewer design",
+    "start": 93,
+    "end": 95,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23773
+    ]
+  },
+  {
+    "segment_id": "s00101",
+    "source": "地面",
+    "target": "ground",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9762
+    ]
+  },
+  {
+    "segment_id": "s00101",
+    "source": "地面",
+    "target": "ground",
+    "start": 9,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9762
+    ]
+  },
+  {
+    "segment_id": "s00101",
+    "source": "顶棚",
+    "target": "ceilings",
+    "start": 17,
+    "end": 19,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      32331
+    ]
+  },
+  {
+    "segment_id": "s00101",
+    "source": "喷涂",
+    "target": "spray-painting",
+    "start": 20,
+    "end": 22,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15437
+    ]
+  },
+  {
+    "segment_id": "s00101",
+    "source": "面层",
+    "target": "recoating",
+    "start": 22,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      5873
+    ]
+  },
+  {
+    "segment_id": "s00102",
+    "source": "建筑设计",
+    "target": "architectural design",
+    "start": 9,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      35305
+    ]
+  },
+  {
+    "segment_id": "s00103",
+    "source": "单层建筑",
+    "target": "single-story building",
+    "start": 9,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      31677
+    ]
+  },
+  {
+    "segment_id": "s00103",
+    "source": "高度",
+    "target": "height",
+    "start": 46,
+    "end": 48,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      4604
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "钢筋混凝土",
+    "target": "reinforced concrete",
+    "start": 4,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10009
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "框架结构",
+    "target": "frame construction",
+    "start": 9,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      5507
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "屋面",
+    "target": "roof",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39800
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "钢筋混凝土",
+    "target": "reinforced concrete",
+    "start": 17,
+    "end": 22,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10009
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "屋面",
+    "target": "roof",
+    "start": 22,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39800
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "面层",
+    "target": "recoating",
+    "start": 25,
+    "end": 27,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      5873
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "保温层",
+    "target": "insulatinglayer",
+    "start": 28,
+    "end": 31,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      24531
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "卷材",
+    "target": "coiled material",
+    "start": 32,
+    "end": 34,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      5320
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "防水",
+    "target": "water proof",
+    "start": 34,
+    "end": 36,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17602
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "外墙",
+    "target": "outwall",
+    "start": 47,
+    "end": 49,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21239
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "白色",
+    "target": "white",
+    "start": 49,
+    "end": 51,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16153
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "金属",
+    "target": "metal",
+    "start": 58,
+    "end": 60,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10237
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "中空玻璃",
+    "target": "glazingglass",
+    "start": 65,
+    "end": 69,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      41661
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "铝合金窗",
+    "target": "aluminumalloy window",
+    "start": 69,
+    "end": 73,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      36792
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "屋面",
+    "target": "roof",
+    "start": 74,
+    "end": 76,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39800
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "雨水",
+    "target": "recurrence interval for stormsewer design",
+    "start": 84,
+    "end": 86,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23773
+    ]
+  },
+  {
+    "segment_id": "s00104",
+    "source": "雨水",
+    "target": "recurrence interval for stormsewer design",
+    "start": 93,
+    "end": 95,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23773
+    ]
+  },
+  {
+    "segment_id": "s00105",
+    "source": "地面",
+    "target": "ground",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9762
+    ]
+  },
+  {
+    "segment_id": "s00105",
+    "source": "地面",
+    "target": "ground",
+    "start": 9,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9762
+    ]
+  },
+  {
+    "segment_id": "s00105",
+    "source": "内墙",
+    "target": "insidewall",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      20587
+    ]
+  },
+  {
+    "segment_id": "s00105",
+    "source": "顶棚",
+    "target": "ceilings",
+    "start": 27,
+    "end": 29,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      32331
+    ]
+  },
+  {
+    "segment_id": "s00105",
+    "source": "喷涂",
+    "target": "spray-painting",
+    "start": 30,
+    "end": 32,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15437
+    ]
+  },
+  {
+    "segment_id": "s00105",
+    "source": "面层",
+    "target": "recoating",
+    "start": 32,
+    "end": 34,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      5873
+    ]
+  },
+  {
+    "segment_id": "s00107",
+    "source": "钢筋混凝土结构",
+    "target": "reinforced concretestructure",
+    "start": 4,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33356
+    ]
+  },
+  {
+    "segment_id": "s00107",
+    "source": "布置图",
+    "target": "arrangement drawing",
+    "start": 29,
+    "end": 32,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8580
+    ]
+  },
+  {
+    "segment_id": "s00108",
+    "source": "吊车",
+    "target": "crane",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      105
+    ]
+  },
+  {
+    "segment_id": "s00108",
+    "source": "栈桥",
+    "target": "gallery",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      178
+    ]
+  },
+  {
+    "segment_id": "s00108",
+    "source": "混凝土结构",
+    "target": "concretestructure",
+    "start": 6,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      34816
+    ]
+  },
+  {
+    "segment_id": "s00108",
+    "source": "吊车梁",
+    "target": "crane beam",
+    "start": 12,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      25191
+    ]
+  },
+  {
+    "segment_id": "s00108",
+    "source": "柱间支撑",
+    "target": "portal bracing between columns",
+    "start": 16,
+    "end": 20,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      41857
+    ]
+  },
+  {
+    "segment_id": "s00108",
+    "source": "钢结构",
+    "target": "steel structure",
+    "start": 21,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8905
+    ]
+  },
+  {
+    "segment_id": "s00108",
+    "source": "栈桥",
+    "target": "gallery",
+    "start": 25,
+    "end": 27,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      178
+    ]
+  },
+  {
+    "segment_id": "s00108",
+    "source": "布置图",
+    "target": "arrangement drawing",
+    "start": 38,
+    "end": 41,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8580
+    ]
+  },
+  {
+    "segment_id": "s00110",
+    "source": "机械",
+    "target": "machinery",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13851
+    ]
+  },
+  {
+    "segment_id": "s00110",
+    "source": "设备组",
+    "target": "device group",
+    "start": 5,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12574
+    ]
+  },
+  {
+    "segment_id": "s00110",
+    "source": "阀门",
+    "target": "valve",
+    "start": 15,
+    "end": 17,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      426
+    ]
+  },
+  {
+    "segment_id": "s00110",
+    "source": "回收",
+    "target": "recovery",
+    "start": 20,
+    "end": 22,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19926
+    ]
+  },
+  {
+    "segment_id": "s00110",
+    "source": "加药装置",
+    "target": "dosing device",
+    "start": 24,
+    "end": 28,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      20018
+    ]
+  },
+  {
+    "segment_id": "s00110",
+    "source": "吊车",
+    "target": "crane",
+    "start": 29,
+    "end": 31,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      105
+    ]
+  },
+  {
+    "segment_id": "s00110",
+    "source": "电动葫芦",
+    "target": "electric hoist",
+    "start": 32,
+    "end": 36,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      550
+    ]
+  },
+  {
+    "segment_id": "s00110",
+    "source": "设备组",
+    "target": "device group",
+    "start": 40,
+    "end": 43,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12574
+    ]
+  },
+  {
+    "segment_id": "s00110",
+    "source": "设备",
+    "target": "equipment",
+    "start": 45,
+    "end": 47,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00110",
+    "source": "性能",
+    "target": "property",
+    "start": 49,
+    "end": 51,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14819
+    ]
+  },
+  {
+    "segment_id": "s00111",
+    "source": "给排水",
+    "target": "water supply and sewerage",
+    "start": 9,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33601
+    ]
+  },
+  {
+    "segment_id": "s00111",
+    "source": "设备表",
+    "target": "equipment list",
+    "start": 12,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16588
+    ]
+  },
+  {
+    "segment_id": "s00113",
+    "source": "设备",
+    "target": "equipment",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00113",
+    "source": "材料",
+    "target": "material",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13918
+    ]
+  },
+  {
+    "segment_id": "s00113",
+    "source": "名称",
+    "target": "name",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16763
+    ]
+  },
+  {
+    "segment_id": "s00114",
+    "source": "单位",
+    "target": "unit",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11501
+    ]
+  },
+  {
+    "segment_id": "s00116",
+    "source": "型号",
+    "target": "type",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      805
+    ]
+  },
+  {
+    "segment_id": "s00116",
+    "source": "规格",
+    "target": "specification",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17650
+    ]
+  },
+  {
+    "segment_id": "s00121",
+    "source": "设备",
+    "target": "equipment",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00121",
+    "source": "材料",
+    "target": "material",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13918
+    ]
+  },
+  {
+    "segment_id": "s00121",
+    "source": "名称",
+    "target": "name",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16763
+    ]
+  },
+  {
+    "segment_id": "s00122",
+    "source": "单位",
+    "target": "unit",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11501
+    ]
+  },
+  {
+    "segment_id": "s00124",
+    "source": "型号",
+    "target": "type",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      805
+    ]
+  },
+  {
+    "segment_id": "s00124",
+    "source": "规格",
+    "target": "specification",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17650
+    ]
+  },
+  {
+    "segment_id": "s00126",
+    "source": "总重",
+    "target": "total weight",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11601
+    ]
+  },
+  {
+    "segment_id": "s00128",
+    "source": "平流池",
+    "target": "horizontalflowtank",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      37872
+    ]
+  },
+  {
+    "segment_id": "s00128",
+    "source": "供水",
+    "target": "water supply",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33752
+    ]
+  },
+  {
+    "segment_id": "s00130",
+    "source": "立式长轴泵",
+    "target": "vertical mixed flow pump",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      22771
+    ]
+  },
+  {
+    "segment_id": "s00131",
+    "source": "冲渣水",
+    "target": "granulating water",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      1228
+    ]
+  },
+  {
+    "segment_id": "s00133",
+    "source": "立式长轴泵",
+    "target": "vertical mixed flow pump",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      22771
+    ]
+  },
+  {
+    "segment_id": "s00135",
+    "source": "手动",
+    "target": "hand",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17851
+    ]
+  },
+  {
+    "segment_id": "s00135",
+    "source": "蝶阀",
+    "target": "butterfly valve",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17541
+    ]
+  },
+  {
+    "segment_id": "s00138",
+    "source": "电动蝶阀",
+    "target": "electric butterfly valve",
+    "start": 0,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      556
+    ]
+  },
+  {
+    "segment_id": "s00141",
+    "source": "止回阀",
+    "target": "non-return valve",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14219
+    ]
+  },
+  {
+    "segment_id": "s00144",
+    "source": "法兰",
+    "target": "flange",
+    "start": 1,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9571
+    ]
+  },
+  {
+    "segment_id": "s00144",
+    "source": "伸缩接头",
+    "target": "expansionjoint",
+    "start": 9,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12967
+    ]
+  },
+  {
+    "segment_id": "s00147",
+    "source": "手动",
+    "target": "hand",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17851
+    ]
+  },
+  {
+    "segment_id": "s00147",
+    "source": "蝶阀",
+    "target": "butterfly valve",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17541
+    ]
+  },
+  {
+    "segment_id": "s00150",
+    "source": "手动",
+    "target": "hand",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17851
+    ]
+  },
+  {
+    "segment_id": "s00150",
+    "source": "蝶阀",
+    "target": "butterfly valve",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17541
+    ]
+  },
+  {
+    "segment_id": "s00153",
+    "source": "电动蝶阀",
+    "target": "electric butterfly valve",
+    "start": 0,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      556
+    ]
+  },
+  {
+    "segment_id": "s00156",
+    "source": "止回阀",
+    "target": "non-return valve",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14219
+    ]
+  },
+  {
+    "segment_id": "s00159",
+    "source": "法兰",
+    "target": "flange",
+    "start": 1,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9571
+    ]
+  },
+  {
+    "segment_id": "s00159",
+    "source": "伸缩接头",
+    "target": "expansionjoint",
+    "start": 9,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12967
+    ]
+  },
+  {
+    "segment_id": "s00162",
+    "source": "手动",
+    "target": "hand",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17851
+    ]
+  },
+  {
+    "segment_id": "s00162",
+    "source": "蝶阀",
+    "target": "butterfly valve",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17541
+    ]
+  },
+  {
+    "segment_id": "s00165",
+    "source": "泥阀",
+    "target": "mudvalve",
+    "start": 1,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      1355
+    ]
+  },
+  {
+    "segment_id": "s00167",
+    "source": "回收",
+    "target": "recovery",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19926
+    ]
+  },
+  {
+    "segment_id": "s00169",
+    "source": "加药装置",
+    "target": "dosing device",
+    "start": 0,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      20018
+    ]
+  },
+  {
+    "segment_id": "s00171",
+    "source": "抓斗吊",
+    "target": "grab crane",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      184
+    ]
+  },
+  {
+    "segment_id": "s00171",
+    "source": "桥式起重机",
+    "target": "antry crane",
+    "start": 6,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      25908
+    ]
+  },
+  {
+    "segment_id": "s00173",
+    "source": "重量",
+    "target": "weight",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11598
+    ]
+  },
+  {
+    "segment_id": "s00173",
+    "source": "跨度",
+    "target": "span",
+    "start": 13,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      36171
+    ]
+  },
+  {
+    "segment_id": "s00173",
+    "source": "抓斗",
+    "target": "grab",
+    "start": 33,
+    "end": 35,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      7786
+    ]
+  },
+  {
+    "segment_id": "s00174",
+    "source": "电动单梁",
+    "target": "electric single beam bridge crane",
+    "start": 0,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      25176
+    ]
+  },
+  {
+    "segment_id": "s00174",
+    "source": "挂起",
+    "target": "squelch",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17073
+    ]
+  },
+  {
+    "segment_id": "s00176",
+    "source": "重量",
+    "target": "weight",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11598
+    ]
+  },
+  {
+    "segment_id": "s00176",
+    "source": "高度",
+    "target": "height",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      4604
+    ]
+  },
+  {
+    "segment_id": "s00177",
+    "source": "电动葫芦",
+    "target": "electric hoist",
+    "start": 0,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      550
+    ]
+  },
+  {
+    "segment_id": "s00179",
+    "source": "重量",
+    "target": "weight",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11598
+    ]
+  },
+  {
+    "segment_id": "s00179",
+    "source": "高度",
+    "target": "height",
+    "start": 15,
+    "end": 17,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      4604
+    ]
+  },
+  {
+    "segment_id": "s00181",
+    "source": "管道",
+    "target": "pipeline",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10524
+    ]
+  },
+  {
+    "segment_id": "s00181",
+    "source": "除盐水",
+    "target": "demineralized water",
+    "start": 10,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19229
+    ]
+  },
+  {
+    "segment_id": "s00181",
+    "source": "管道",
+    "target": "pipeline",
+    "start": 13,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10524
+    ]
+  },
+  {
+    "segment_id": "s00181",
+    "source": "直接",
+    "target": "direct",
+    "start": 16,
+    "end": 18,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00181",
+    "source": "冷却水管",
+    "target": "cooling water c.",
+    "start": 18,
+    "end": 22,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9042
+    ]
+  },
+  {
+    "segment_id": "s00181",
+    "source": "管道",
+    "target": "pipeline",
+    "start": 26,
+    "end": 28,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10524
+    ]
+  },
+  {
+    "segment_id": "s00181",
+    "source": "管道材质",
+    "target": "pipematerial",
+    "start": 29,
+    "end": 33,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17642
+    ]
+  },
+  {
+    "segment_id": "s00182",
+    "source": "除盐水",
+    "target": "demineralized water",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19229
+    ]
+  },
+  {
+    "segment_id": "s00182",
+    "source": "管道",
+    "target": "pipeline",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10524
+    ]
+  },
+  {
+    "segment_id": "s00182",
+    "source": "水泵",
+    "target": "water pump",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10642
+    ]
+  },
+  {
+    "segment_id": "s00182",
+    "source": "冷却",
+    "target": "cooling",
+    "start": 8,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9085
+    ]
+  },
+  {
+    "segment_id": "s00182",
+    "source": "加药装置",
+    "target": "dosing device",
+    "start": 17,
+    "end": 21,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      20018
+    ]
+  },
+  {
+    "segment_id": "s00182",
+    "source": "不锈钢管",
+    "target": "stainless steel tube",
+    "start": 26,
+    "end": 30,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      3406
+    ]
+  },
+  {
+    "segment_id": "s00183",
+    "source": "直接",
+    "target": "direct",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12611
+    ]
+  },
+  {
+    "segment_id": "s00183",
+    "source": "冷却水管",
+    "target": "cooling water c.",
+    "start": 2,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9042
+    ]
+  },
+  {
+    "segment_id": "s00184",
+    "source": "管道",
+    "target": "pipeline",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10524
+    ]
+  },
+  {
+    "segment_id": "s00186",
+    "source": "配电系统",
+    "target": "distributionsystem",
+    "start": 5,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12663
+    ]
+  },
+  {
+    "segment_id": "s00187",
+    "source": "供电电压",
+    "target": "powersupply voltage",
+    "start": 6,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14724
+    ]
+  },
+  {
+    "segment_id": "s00187",
+    "source": "电压",
+    "target": "voltage",
+    "start": 13,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      825
+    ]
+  },
+  {
+    "segment_id": "s00188",
+    "source": "供电电源",
+    "target": "electric power supply",
+    "start": 0,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12797
+    ]
+  },
+  {
+    "segment_id": "s00188",
+    "source": "电压",
+    "target": "voltage",
+    "start": 4,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      825
+    ]
+  },
+  {
+    "segment_id": "s00190",
+    "source": "供电电源",
+    "target": "electric power supply",
+    "start": 6,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12797
+    ]
+  },
+  {
+    "segment_id": "s00191",
+    "source": "水泵",
+    "target": "water pump",
+    "start": 4,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10642
+    ]
+  },
+  {
+    "segment_id": "s00191",
+    "source": "电动阀",
+    "target": "motor-operated valve",
+    "start": 7,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14092
+    ]
+  },
+  {
+    "segment_id": "s00191",
+    "source": "设备",
+    "target": "equipment",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00191",
+    "source": "电气传动",
+    "target": "electric drive",
+    "start": 15,
+    "end": 19,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9386
+    ]
+  },
+  {
+    "segment_id": "s00191",
+    "source": "控制设备",
+    "target": "control instrument",
+    "start": 20,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8566
+    ]
+  },
+  {
+    "segment_id": "s00191",
+    "source": "安装",
+    "target": "install",
+    "start": 25,
+    "end": 27,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17244
+    ]
+  },
+  {
+    "segment_id": "s00191",
+    "source": "提供",
+    "target": "offer",
+    "start": 87,
+    "end": 89,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10369
+    ]
+  },
+  {
+    "segment_id": "s00191",
+    "source": "电源",
+    "target": "DC power",
+    "start": 89,
+    "end": 91,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12399
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "回收",
+    "target": "recovery",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19926
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "加药装置",
+    "target": "dosing device",
+    "start": 10,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      20018
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "吊车",
+    "target": "crane",
+    "start": 15,
+    "end": 17,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      105
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "电动葫芦",
+    "target": "electric hoist",
+    "start": 18,
+    "end": 22,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      550
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "通风机",
+    "target": "unitventilator",
+    "start": 23,
+    "end": 26,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      26049
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "检修电源箱",
+    "target": "maintenance power distributionbox",
+    "start": 32,
+    "end": 37,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13890
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "地下室",
+    "target": "basement",
+    "start": 38,
+    "end": 41,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      4092
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "照明",
+    "target": "illumination",
+    "start": 41,
+    "end": 43,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9944
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "设备",
+    "target": "equipment",
+    "start": 43,
+    "end": 45,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "设置",
+    "target": "setting",
+    "start": 49,
+    "end": 51,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11253
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "低压开关",
+    "target": "lowpressure switch",
+    "start": 51,
+    "end": 55,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      4075
+    ]
+  },
+  {
+    "segment_id": "s00192",
+    "source": "电源",
+    "target": "DC power",
+    "start": 61,
+    "end": 63,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12399
+    ]
+  },
+  {
+    "segment_id": "s00270",
+    "source": "工作接地",
+    "target": "working ground",
+    "start": 0,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16181
+    ]
+  },
+  {
+    "segment_id": "s00271",
+    "source": "供电系统",
+    "target": "powersupply system",
+    "start": 2,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14723
+    ]
+  },
+  {
+    "segment_id": "s00271",
+    "source": "工作接地",
+    "target": "working ground",
+    "start": 6,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16181
+    ]
+  },
+  {
+    "segment_id": "s00271",
+    "source": "类型",
+    "target": "type",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11451
+    ]
+  },
+  {
+    "segment_id": "s00271",
+    "source": "系统",
+    "target": "system",
+    "start": 19,
+    "end": 21,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11241
+    ]
+  },
+  {
+    "segment_id": "s00271",
+    "source": "照明",
+    "target": "illumination",
+    "start": 23,
+    "end": 25,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9944
+    ]
+  },
+  {
+    "segment_id": "s00271",
+    "source": "检修电源箱",
+    "target": "maintenance power distributionbox",
+    "start": 30,
+    "end": 35,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13890
+    ]
+  },
+  {
+    "segment_id": "s00271",
+    "source": "系统",
+    "target": "system",
+    "start": 50,
+    "end": 52,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11241
+    ]
+  },
+  {
+    "segment_id": "s00272",
+    "source": "保护接地",
+    "target": "protectiveearthing",
+    "start": 0,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14853
+    ]
+  },
+  {
+    "segment_id": "s00273",
+    "source": "电气设备",
+    "target": "electrical equipment",
+    "start": 1,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9527
+    ]
+  },
+  {
+    "segment_id": "s00273",
+    "source": "电气装置",
+    "target": "electrical installation",
+    "start": 6,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12815
+    ]
+  },
+  {
+    "segment_id": "s00273",
+    "source": "金属",
+    "target": "metal",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10237
+    ]
+  },
+  {
+    "segment_id": "s00273",
+    "source": "金属",
+    "target": "metal",
+    "start": 19,
+    "end": 21,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10237
+    ]
+  },
+  {
+    "segment_id": "s00273",
+    "source": "接地",
+    "target": "earth",
+    "start": 25,
+    "end": 27,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12749
+    ]
+  },
+  {
+    "segment_id": "s00274",
+    "source": "变电所",
+    "target": "substation",
+    "start": 2,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15552
+    ]
+  },
+  {
+    "segment_id": "s00274",
+    "source": "母线",
+    "target": "current bus",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9153
+    ]
+  },
+  {
+    "segment_id": "s00274",
+    "source": "过电压",
+    "target": "overvoltage",
+    "start": 8,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14387
+    ]
+  },
+  {
+    "segment_id": "s00274",
+    "source": "避雷器",
+    "target": "lightning arrester",
+    "start": 12,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13694
+    ]
+  },
+  {
+    "segment_id": "s00274",
+    "source": "接地",
+    "target": "earth",
+    "start": 15,
+    "end": 17,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12749
+    ]
+  },
+  {
+    "segment_id": "s00274",
+    "source": "要求",
+    "target": "requirements",
+    "start": 18,
+    "end": 20,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15019
+    ]
+  },
+  {
+    "segment_id": "s00274",
+    "source": "接地",
+    "target": "earth",
+    "start": 20,
+    "end": 22,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12749
+    ]
+  },
+  {
+    "segment_id": "s00274",
+    "source": "被保护设备",
+    "target": "protected devices",
+    "start": 27,
+    "end": 32,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16922
+    ]
+  },
+  {
+    "segment_id": "s00275",
+    "source": "防静电接地",
+    "target": "staticprotective earthing",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15489
+    ]
+  },
+  {
+    "segment_id": "s00276",
+    "source": "易燃气体",
+    "target": "inflammablegas",
+    "start": 1,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      26214
+    ]
+  },
+  {
+    "segment_id": "s00276",
+    "source": "流体",
+    "target": "fluid",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9627
+    ]
+  },
+  {
+    "segment_id": "s00276",
+    "source": "金属管",
+    "target": "metal pipe",
+    "start": 11,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23133
+    ]
+  },
+  {
+    "segment_id": "s00276",
+    "source": "距离",
+    "target": "distance",
+    "start": 21,
+    "end": 23,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9350
+    ]
+  },
+  {
+    "segment_id": "s00276",
+    "source": "管道",
+    "target": "pipeline",
+    "start": 25,
+    "end": 27,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10524
+    ]
+  },
+  {
+    "segment_id": "s00276",
+    "source": "接地",
+    "target": "earth",
+    "start": 33,
+    "end": 35,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12749
+    ]
+  },
+  {
+    "segment_id": "s00277",
+    "source": "自动化",
+    "target": "automation",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16349
+    ]
+  },
+  {
+    "segment_id": "s00277",
+    "source": "控制系统",
+    "target": "control loop",
+    "start": 3,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8977
+    ]
+  },
+  {
+    "segment_id": "s00277",
+    "source": "设备",
+    "target": "equipment",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00277",
+    "source": "工作接地",
+    "target": "working ground",
+    "start": 12,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16181
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "自动化",
+    "target": "automation",
+    "start": 2,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16349
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "控制系统",
+    "target": "control loop",
+    "start": 5,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8977
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "设备",
+    "target": "equipment",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "工作接地",
+    "target": "working ground",
+    "start": 15,
+    "end": 19,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16181
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "接地",
+    "target": "earth",
+    "start": 25,
+    "end": 27,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12749
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "设计",
+    "target": "design",
+    "start": 27,
+    "end": 29,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9308
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "电气设备",
+    "target": "electrical equipment",
+    "start": 30,
+    "end": 34,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9527
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "接地",
+    "target": "earth",
+    "start": 38,
+    "end": 40,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12749
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "设计",
+    "target": "design",
+    "start": 40,
+    "end": 42,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9308
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "控制系统",
+    "target": "control loop",
+    "start": 44,
+    "end": 48,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8977
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "接地",
+    "target": "earth",
+    "start": 50,
+    "end": 52,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12749
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "计算",
+    "target": "calculation",
+    "start": 53,
+    "end": 55,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8883
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "系统",
+    "target": "system",
+    "start": 56,
+    "end": 58,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11241
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "接地",
+    "target": "earth",
+    "start": 62,
+    "end": 64,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12749
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "设计",
+    "target": "design",
+    "start": 64,
+    "end": 66,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9308
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "接地线",
+    "target": "ground wire",
+    "start": 68,
+    "end": 71,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13253
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "连接",
+    "target": "engagement",
+    "start": 77,
+    "end": 79,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9532
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "其它",
+    "target": "other",
+    "start": 80,
+    "end": 82,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14349
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "系统接地",
+    "target": "system earthing",
+    "start": 83,
+    "end": 87,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15653
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "接地线",
+    "target": "ground wire",
+    "start": 89,
+    "end": 92,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13253
+    ]
+  },
+  {
+    "segment_id": "s00278",
+    "source": "连接",
+    "target": "engagement",
+    "start": 98,
+    "end": 100,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9532
+    ]
+  },
+  {
+    "segment_id": "s00281",
+    "source": "装备水平",
+    "target": "outfitslevel",
+    "start": 0,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      7804
+    ]
+  },
+  {
+    "segment_id": "s00282",
+    "source": "控制信号",
+    "target": "control signal",
+    "start": 7,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11185
+    ]
+  },
+  {
+    "segment_id": "s00282",
+    "source": "控制系统",
+    "target": "control loop",
+    "start": 30,
+    "end": 34,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8977
+    ]
+  },
+  {
+    "segment_id": "s00282",
+    "source": "检测仪表",
+    "target": "detecting and measuring instrument",
+    "start": 38,
+    "end": 42,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      24163
+    ]
+  },
+  {
+    "segment_id": "s00282",
+    "source": "距离",
+    "target": "distance",
+    "start": 51,
+    "end": 53,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9350
+    ]
+  },
+  {
+    "segment_id": "s00282",
+    "source": "远程",
+    "target": "remote",
+    "start": 57,
+    "end": 59,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15010
+    ]
+  },
+  {
+    "segment_id": "s00282",
+    "source": "控制室",
+    "target": "control room",
+    "start": 66,
+    "end": 69,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9068
+    ]
+  },
+  {
+    "segment_id": "s00283",
+    "source": "检测、控制",
+    "target": "material list",
+    "start": 2,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17674
+    ]
+  },
+  {
+    "segment_id": "s00284",
+    "source": "平流池",
+    "target": "horizontalflowtank",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      37872
+    ]
+  },
+  {
+    "segment_id": "s00284",
+    "source": "供水",
+    "target": "water supply",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33752
+    ]
+  },
+  {
+    "segment_id": "s00284",
+    "source": "温度",
+    "target": "temperature",
+    "start": 7,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11371
+    ]
+  },
+  {
+    "segment_id": "s00284",
+    "source": "压力",
+    "target": "pressure",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10594
+    ]
+  },
+  {
+    "segment_id": "s00284",
+    "source": "流量",
+    "target": "flowrate",
+    "start": 17,
+    "end": 19,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9626
+    ]
+  },
+  {
+    "segment_id": "s00285",
+    "source": "平流池",
+    "target": "horizontalflowtank",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      37872
+    ]
+  },
+  {
+    "segment_id": "s00285",
+    "source": "供水",
+    "target": "water supply",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33752
+    ]
+  },
+  {
+    "segment_id": "s00285",
+    "source": "电机轴",
+    "target": "motor’s shaft",
+    "start": 9,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17311
+    ]
+  },
+  {
+    "segment_id": "s00285",
+    "source": "温度",
+    "target": "temperature",
+    "start": 13,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11371
+    ]
+  },
+  {
+    "segment_id": "s00285",
+    "source": "定子",
+    "target": "stator",
+    "start": 16,
+    "end": 18,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15494
+    ]
+  },
+  {
+    "segment_id": "s00285",
+    "source": "温度",
+    "target": "temperature",
+    "start": 18,
+    "end": 20,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11371
+    ]
+  },
+  {
+    "segment_id": "s00286",
+    "source": "冲渣水",
+    "target": "granulating water",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      1228
+    ]
+  },
+  {
+    "segment_id": "s00286",
+    "source": "温度",
+    "target": "temperature",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11371
+    ]
+  },
+  {
+    "segment_id": "s00286",
+    "source": "压力",
+    "target": "pressure",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10594
+    ]
+  },
+  {
+    "segment_id": "s00286",
+    "source": "流量",
+    "target": "flowrate",
+    "start": 15,
+    "end": 17,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9626
+    ]
+  },
+  {
+    "segment_id": "s00287",
+    "source": "液位",
+    "target": "liquid-level",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17249
+    ]
+  },
+  {
+    "segment_id": "s00287",
+    "source": "报警",
+    "target": "alarm",
+    "start": 11,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17431
+    ]
+  },
+  {
+    "segment_id": "s00288",
+    "source": "立式长轴泵",
+    "target": "vertical mixed flow pump",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      22771
+    ]
+  },
+  {
+    "segment_id": "s00288",
+    "source": "润滑",
+    "target": "lubrication",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10146
+    ]
+  },
+  {
+    "segment_id": "s00290",
+    "source": "温度",
+    "target": "temperature",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11371
+    ]
+  },
+  {
+    "segment_id": "s00290",
+    "source": "热电阻",
+    "target": "thermistor",
+    "start": 6,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17340
+    ]
+  },
+  {
+    "segment_id": "s00290",
+    "source": "热电偶",
+    "target": "thermocouple",
+    "start": 10,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      6282
+    ]
+  },
+  {
+    "segment_id": "s00290",
+    "source": "高温计",
+    "target": "pyrometer",
+    "start": 16,
+    "end": 19,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19673
+    ]
+  },
+  {
+    "segment_id": "s00291",
+    "source": "压力",
+    "target": "pressure",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10594
+    ]
+  },
+  {
+    "segment_id": "s00291",
+    "source": "差压变送器",
+    "target": "differential pressure transmitter",
+    "start": 3,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17474
+    ]
+  },
+  {
+    "segment_id": "s00291",
+    "source": "变送器",
+    "target": "transducer",
+    "start": 16,
+    "end": 19,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15859
+    ]
+  },
+  {
+    "segment_id": "s00291",
+    "source": "输出信号",
+    "target": "outputsignal",
+    "start": 20,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14374
+    ]
+  },
+  {
+    "segment_id": "s00291",
+    "source": "差压变送器",
+    "target": "differential pressure transmitter",
+    "start": 35,
+    "end": 40,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17474
+    ]
+  },
+  {
+    "segment_id": "s00291",
+    "source": "三阀组",
+    "target": "3-valvemanifold",
+    "start": 41,
+    "end": 44,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17838
+    ]
+  },
+  {
+    "segment_id": "s00292",
+    "source": "气体",
+    "target": "gas",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      24263
+    ]
+  },
+  {
+    "segment_id": "s00292",
+    "source": "流量",
+    "target": "flowrate",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9626
+    ]
+  },
+  {
+    "segment_id": "s00292",
+    "source": "测量",
+    "target": "measurement",
+    "start": 4,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16743
+    ]
+  },
+  {
+    "segment_id": "s00292",
+    "source": "气体",
+    "target": "gas",
+    "start": 8,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      24263
+    ]
+  },
+  {
+    "segment_id": "s00292",
+    "source": "流量计",
+    "target": "flowmeter",
+    "start": 10,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13116
+    ]
+  },
+  {
+    "segment_id": "s00292",
+    "source": "节流装置",
+    "target": "throttledevice",
+    "start": 14,
+    "end": 18,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17684
+    ]
+  },
+  {
+    "segment_id": "s00292",
+    "source": "差压变送器",
+    "target": "differential pressure transmitter",
+    "start": 19,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17474
+    ]
+  },
+  {
+    "segment_id": "s00293",
+    "source": "液体",
+    "target": "liquid",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13745
+    ]
+  },
+  {
+    "segment_id": "s00293",
+    "source": "流量",
+    "target": "flowrate",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9626
+    ]
+  },
+  {
+    "segment_id": "s00293",
+    "source": "测量",
+    "target": "measurement",
+    "start": 4,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16743
+    ]
+  },
+  {
+    "segment_id": "s00293",
+    "source": "电磁流量计",
+    "target": "electromagneticflowmeter",
+    "start": 8,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17518
+    ]
+  },
+  {
+    "segment_id": "s00294",
+    "source": "液位",
+    "target": "liquid-level",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17249
+    ]
+  },
+  {
+    "segment_id": "s00294",
+    "source": "测量",
+    "target": "measurement",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16743
+    ]
+  },
+  {
+    "segment_id": "s00294",
+    "source": "液位计",
+    "target": "level gauge",
+    "start": 8,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10169
+    ]
+  },
+  {
+    "segment_id": "s00294",
+    "source": "超声波",
+    "target": "ultrasonic",
+    "start": 12,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11493
+    ]
+  },
+  {
+    "segment_id": "s00294",
+    "source": "液位计",
+    "target": "level gauge",
+    "start": 15,
+    "end": 18,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10169
+    ]
+  },
+  {
+    "segment_id": "s00295",
+    "source": "调节阀",
+    "target": "control valve",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17871
+    ]
+  },
+  {
+    "segment_id": "s00295",
+    "source": "切断阀",
+    "target": "shut-offvalve",
+    "start": 4,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15285
+    ]
+  },
+  {
+    "segment_id": "s00295",
+    "source": "气动",
+    "target": "pneumatics",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14627
+    ]
+  },
+  {
+    "segment_id": "s00295",
+    "source": "执行机构",
+    "target": "actuator",
+    "start": 17,
+    "end": 21,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17985
+    ]
+  },
+  {
+    "segment_id": "s00295",
+    "source": "调节阀",
+    "target": "control valve",
+    "start": 22,
+    "end": 25,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17871
+    ]
+  },
+  {
+    "segment_id": "s00295",
+    "source": "反馈",
+    "target": "feedback",
+    "start": 28,
+    "end": 30,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9593
+    ]
+  },
+  {
+    "segment_id": "s00296",
+    "source": "优质",
+    "target": "premium",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      7917
+    ]
+  },
+  {
+    "segment_id": "s00296",
+    "source": "产品",
+    "target": "products",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      31019
+    ]
+  },
+  {
+    "segment_id": "s00297",
+    "source": "仪表设备表",
+    "target": "instrumentlist",
+    "start": 3,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17957
+    ]
+  },
+  {
+    "segment_id": "s00298",
+    "source": "设备",
+    "target": "equipment",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00298",
+    "source": "配置",
+    "target": "configure",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16469
+    ]
+  },
+  {
+    "segment_id": "s00300",
+    "source": "设备",
+    "target": "equipment",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00300",
+    "source": "名称",
+    "target": "name",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16763
+    ]
+  },
+  {
+    "segment_id": "s00301",
+    "source": "设备",
+    "target": "equipment",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00301",
+    "source": "型号",
+    "target": "type",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      805
+    ]
+  },
+  {
+    "segment_id": "s00301",
+    "source": "规格",
+    "target": "specification",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17650
+    ]
+  },
+  {
+    "segment_id": "s00301",
+    "source": "性能",
+    "target": "property",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14819
+    ]
+  },
+  {
+    "segment_id": "s00302",
+    "source": "单位",
+    "target": "unit",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11501
+    ]
+  },
+  {
+    "segment_id": "s00306",
+    "source": "压力变送器",
+    "target": "pressure transmitter",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17923
+    ]
+  },
+  {
+    "segment_id": "s00308",
+    "source": "压力变送器",
+    "target": "pressure transmitter",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17923
+    ]
+  },
+  {
+    "segment_id": "s00310",
+    "source": "电磁流量计",
+    "target": "electromagneticflowmeter",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17518
+    ]
+  },
+  {
+    "segment_id": "s00312",
+    "source": "电磁流量计",
+    "target": "electromagneticflowmeter",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17518
+    ]
+  },
+  {
+    "segment_id": "s00314",
+    "source": "液位计",
+    "target": "level gauge",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10169
+    ]
+  },
+  {
+    "segment_id": "s00316",
+    "source": "切断阀",
+    "target": "shut-offvalve",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15285
+    ]
+  },
+  {
+    "segment_id": "s00317",
+    "source": "除盐水",
+    "target": "demineralized water",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19229
+    ]
+  },
+  {
+    "segment_id": "s00317",
+    "source": "管道材质",
+    "target": "pipematerial",
+    "start": 14,
+    "end": 18,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17642
+    ]
+  },
+  {
+    "segment_id": "s00317",
+    "source": "不锈钢",
+    "target": "stainless steel",
+    "start": 19,
+    "end": 22,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11088
+    ]
+  },
+  {
+    "segment_id": "s00319",
+    "source": "隔离配电器",
+    "target": "isolated distributor",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17625
+    ]
+  },
+  {
+    "segment_id": "s00321",
+    "source": "仪表保护箱",
+    "target": "instrumentprotection enclosure",
+    "start": 0,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17950
+    ]
+  },
+  {
+    "segment_id": "s00323",
+    "source": "控制系统",
+    "target": "control loop",
+    "start": 8,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8977
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "设备",
+    "target": "equipment",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "操作",
+    "target": "operation",
+    "start": 15,
+    "end": 17,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16812
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "机旁",
+    "target": "local",
+    "start": 18,
+    "end": 20,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16702
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "手动",
+    "target": "hand",
+    "start": 20,
+    "end": 22,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17851
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "操作",
+    "target": "operation",
+    "start": 22,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16812
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "操作",
+    "target": "operation",
+    "start": 27,
+    "end": 29,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16812
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "程序",
+    "target": "program",
+    "start": 60,
+    "end": 62,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14804
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "自动控制",
+    "target": "automation",
+    "start": 62,
+    "end": 66,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8593
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "显示",
+    "target": "display",
+    "start": 74,
+    "end": 76,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16558
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "可用",
+    "target": "applicable",
+    "start": 78,
+    "end": 80,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17226
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "鼠标",
+    "target": "mouse",
+    "start": 80,
+    "end": 82,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17384
+    ]
+  },
+  {
+    "segment_id": "s00324",
+    "source": "操作",
+    "target": "operation",
+    "start": 84,
+    "end": 86,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16812
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "泵房",
+    "target": "pumpinghouse",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23558
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "流量",
+    "target": "flowrate",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9626
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "压力",
+    "target": "pressure",
+    "start": 17,
+    "end": 19,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10594
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "自动",
+    "target": "automatic",
+    "start": 19,
+    "end": 21,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16338
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "检测仪表",
+    "target": "detecting and measuring instrument",
+    "start": 21,
+    "end": 25,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      24163
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "水位",
+    "target": "water level",
+    "start": 31,
+    "end": 33,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21098
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "自动",
+    "target": "automatic",
+    "start": 34,
+    "end": 36,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16338
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "检测仪表",
+    "target": "detecting and measuring instrument",
+    "start": 36,
+    "end": 40,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      24163
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "水泵",
+    "target": "water pump",
+    "start": 45,
+    "end": 47,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10642
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "水位",
+    "target": "water level",
+    "start": 49,
+    "end": 51,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21098
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "自动",
+    "target": "automatic",
+    "start": 53,
+    "end": 55,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16338
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "水位",
+    "target": "water level",
+    "start": 61,
+    "end": 63,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21098
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "报警",
+    "target": "alarm",
+    "start": 64,
+    "end": 66,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17431
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "启动",
+    "target": "start",
+    "start": 67,
+    "end": 69,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17078
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "备用",
+    "target": "stand by",
+    "start": 69,
+    "end": 71,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11280
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "低水位",
+    "target": "lowwater",
+    "start": 73,
+    "end": 76,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      31843
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "液位",
+    "target": "liquid-level",
+    "start": 85,
+    "end": 87,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17249
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "报警",
+    "target": "alarm",
+    "start": 87,
+    "end": 89,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17431
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "设备",
+    "target": "equipment",
+    "start": 90,
+    "end": 92,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "运行情况",
+    "target": "running conditions",
+    "start": 92,
+    "end": 96,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17398
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "传送",
+    "target": "transmit",
+    "start": 96,
+    "end": 98,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17222
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "水处理",
+    "target": "water treatment",
+    "start": 99,
+    "end": 102,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11638
+    ]
+  },
+  {
+    "segment_id": "s00325",
+    "source": "集中控制",
+    "target": "remote",
+    "start": 102,
+    "end": 106,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16969
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "冲渣",
+    "target": "flushingcinder",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9562
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "平流沉淀池",
+    "target": "horizontalflowsedimentation tank",
+    "start": 5,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23690
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "供水",
+    "target": "water supply",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      33752
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "水泵",
+    "target": "water pump",
+    "start": 16,
+    "end": 18,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10642
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "伸缩接头",
+    "target": "expansionjoint",
+    "start": 24,
+    "end": 28,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      12967
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "止回阀",
+    "target": "non-return valve",
+    "start": 29,
+    "end": 32,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14219
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "手动",
+    "target": "hand",
+    "start": 38,
+    "end": 40,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17851
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "蝶阀",
+    "target": "butterfly valve",
+    "start": 40,
+    "end": 42,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17541
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "手动",
+    "target": "hand",
+    "start": 48,
+    "end": 50,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17851
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "蝶阀",
+    "target": "butterfly valve",
+    "start": 50,
+    "end": 52,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17541
+    ]
+  },
+  {
+    "segment_id": "s00326",
+    "source": "流量计",
+    "target": "flowmeter",
+    "start": 53,
+    "end": 56,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13116
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "工作泵",
+    "target": "working pump",
+    "start": 3,
+    "end": 6,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19726
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "备用",
+    "target": "stand by",
+    "start": 7,
+    "end": 9,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11280
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "自动",
+    "target": "automatic",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16338
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "备用",
+    "target": "stand by",
+    "start": 17,
+    "end": 19,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11280
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "工作泵",
+    "target": "working pump",
+    "start": 21,
+    "end": 24,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      19726
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "故障",
+    "target": "fault",
+    "start": 26,
+    "end": 28,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16603
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "备用",
+    "target": "stand by",
+    "start": 30,
+    "end": 32,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11280
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "自动",
+    "target": "automatic",
+    "start": 33,
+    "end": 35,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16338
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "投入",
+    "target": "on",
+    "start": 35,
+    "end": 37,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16795
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "使用",
+    "target": "usage",
+    "start": 37,
+    "end": 39,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16015
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "水泵",
+    "target": "water pump",
+    "start": 42,
+    "end": 44,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10642
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "机旁",
+    "target": "local",
+    "start": 47,
+    "end": 49,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16702
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "手动",
+    "target": "hand",
+    "start": 49,
+    "end": 51,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17851
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "操作",
+    "target": "operation",
+    "start": 51,
+    "end": 53,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16812
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "操作室",
+    "target": "control house",
+    "start": 57,
+    "end": 60,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      3435
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "操作",
+    "target": "operation",
+    "start": 62,
+    "end": 64,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16812
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "机旁",
+    "target": "local",
+    "start": 66,
+    "end": 68,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16702
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "手动",
+    "target": "hand",
+    "start": 68,
+    "end": 70,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17851
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "操作",
+    "target": "operation",
+    "start": 70,
+    "end": 72,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16812
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "操作",
+    "target": "operation",
+    "start": 76,
+    "end": 78,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16812
+    ]
+  },
+  {
+    "segment_id": "s00327",
+    "source": "失效",
+    "target": "invalidation",
+    "start": 78,
+    "end": 80,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10005
+    ]
+  },
+  {
+    "segment_id": "s00360",
+    "source": "通风系统",
+    "target": "pneumaticsystem",
+    "start": 7,
+    "end": 11,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10678
+    ]
+  },
+  {
+    "segment_id": "s00360",
+    "source": "设备",
+    "target": "equipment",
+    "start": 12,
+    "end": 14,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00360",
+    "source": "配置",
+    "target": "configure",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16469
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "泵站",
+    "target": "pumping station",
+    "start": 3,
+    "end": 5,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10646
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "水泵",
+    "target": "water pump",
+    "start": 6,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10642
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "余热",
+    "target": "wasteheat",
+    "start": 19,
+    "end": 21,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      26237
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "机械",
+    "target": "machinery",
+    "start": 24,
+    "end": 26,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13851
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "送风",
+    "target": "airsupply",
+    "start": 26,
+    "end": 28,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      844
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "机械排风系统",
+    "target": "mechanical dust removal",
+    "start": 29,
+    "end": 35,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      27153
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "热量",
+    "target": "amount ofheat",
+    "start": 43,
+    "end": 45,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10726
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "泵站",
+    "target": "pumping station",
+    "start": 49,
+    "end": 51,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10646
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "送风",
+    "target": "airsupply",
+    "start": 52,
+    "end": 54,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      844
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "送风机",
+    "target": "supply fan",
+    "start": 56,
+    "end": 59,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      27527
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "送风机",
+    "target": "supply fan",
+    "start": 61,
+    "end": 64,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      27527
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "安装",
+    "target": "install",
+    "start": 65,
+    "end": 67,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17244
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "泵站",
+    "target": "pumping station",
+    "start": 68,
+    "end": 70,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10646
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "屋顶",
+    "target": "roof",
+    "start": 71,
+    "end": 73,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39778
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "通过",
+    "target": "pass",
+    "start": 76,
+    "end": 78,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10484
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "送风",
+    "target": "airsupply",
+    "start": 78,
+    "end": 80,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      844
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "管道",
+    "target": "pipeline",
+    "start": 80,
+    "end": 82,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10524
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "净空",
+    "target": "clearance",
+    "start": 87,
+    "end": 89,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      35728
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "泵站",
+    "target": "pumping station",
+    "start": 92,
+    "end": 94,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10646
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "泵站",
+    "target": "pumping station",
+    "start": 99,
+    "end": 101,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10646
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "屋顶",
+    "target": "roof",
+    "start": 106,
+    "end": 108,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39778
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "风机",
+    "target": "fan",
+    "start": 111,
+    "end": 113,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9678
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "排风机",
+    "target": "exhaustfan",
+    "start": 114,
+    "end": 117,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      26857
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "安装",
+    "target": "install",
+    "start": 117,
+    "end": 119,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17244
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "泵站",
+    "target": "pumping station",
+    "start": 120,
+    "end": 122,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10646
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "屋顶",
+    "target": "roof",
+    "start": 123,
+    "end": 125,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39778
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "通过",
+    "target": "pass",
+    "start": 128,
+    "end": 130,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10484
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "屋顶",
+    "target": "roof",
+    "start": 130,
+    "end": 132,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39778
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "吸风口",
+    "target": "exhaustinlet",
+    "start": 134,
+    "end": 137,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      26859
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "泵站",
+    "target": "pumping station",
+    "start": 139,
+    "end": 141,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10646
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "空气",
+    "target": "air",
+    "start": 144,
+    "end": 146,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8525
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "泵站",
+    "target": "pumping station",
+    "start": 160,
+    "end": 162,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10646
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "换气次数",
+    "target": "timeof airchange",
+    "start": 165,
+    "end": 169,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23953
+    ]
+  },
+  {
+    "segment_id": "s00361",
+    "source": "设计",
+    "target": "design",
+    "start": 183,
+    "end": 185,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9308
+    ]
+  },
+  {
+    "segment_id": "s00362",
+    "source": "加药装置",
+    "target": "dosing device",
+    "start": 9,
+    "end": 13,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      20018
+    ]
+  },
+  {
+    "segment_id": "s00362",
+    "source": "空气",
+    "target": "air",
+    "start": 27,
+    "end": 29,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      8525
+    ]
+  },
+  {
+    "segment_id": "s00362",
+    "source": "设置",
+    "target": "setting",
+    "start": 35,
+    "end": 37,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11253
+    ]
+  },
+  {
+    "segment_id": "s00362",
+    "source": "屋顶",
+    "target": "roof",
+    "start": 37,
+    "end": 39,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39778
+    ]
+  },
+  {
+    "segment_id": "s00362",
+    "source": "排风机",
+    "target": "exhaustfan",
+    "start": 42,
+    "end": 45,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      26857
+    ]
+  },
+  {
+    "segment_id": "s00362",
+    "source": "机械",
+    "target": "machinery",
+    "start": 53,
+    "end": 55,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      13851
+    ]
+  },
+  {
+    "segment_id": "s00362",
+    "source": "强制",
+    "target": "mandatory",
+    "start": 55,
+    "end": 57,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17186
+    ]
+  },
+  {
+    "segment_id": "s00363",
+    "source": "通风系统",
+    "target": "pneumaticsystem",
+    "start": 3,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      10678
+    ]
+  },
+  {
+    "segment_id": "s00363",
+    "source": "设备",
+    "target": "equipment",
+    "start": 8,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00363",
+    "source": "配置",
+    "target": "configure",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16469
+    ]
+  },
+  {
+    "segment_id": "s00366",
+    "source": "设备",
+    "target": "equipment",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00366",
+    "source": "名称",
+    "target": "name",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      16763
+    ]
+  },
+  {
+    "segment_id": "s00367",
+    "source": "设备",
+    "target": "equipment",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9378
+    ]
+  },
+  {
+    "segment_id": "s00367",
+    "source": "型号",
+    "target": "type",
+    "start": 2,
+    "end": 4,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      805
+    ]
+  },
+  {
+    "segment_id": "s00367",
+    "source": "规格",
+    "target": "specification",
+    "start": 5,
+    "end": 7,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      17650
+    ]
+  },
+  {
+    "segment_id": "s00367",
+    "source": "性能",
+    "target": "property",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      14819
+    ]
+  },
+  {
+    "segment_id": "s00368",
+    "source": "单位",
+    "target": "unit",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11501
+    ]
+  },
+  {
+    "segment_id": "s00370",
+    "source": "备注",
+    "target": "remark",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      15009
+    ]
+  },
+  {
+    "segment_id": "s00371",
+    "source": "送风机",
+    "target": "supply fan",
+    "start": 0,
+    "end": 3,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      27527
+    ]
+  },
+  {
+    "segment_id": "s00372",
+    "source": "风量",
+    "target": "gas flow",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      608
+    ]
+  },
+  {
+    "segment_id": "s00372",
+    "source": "静压",
+    "target": "staticpressure",
+    "start": 14,
+    "end": 16,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      25578
+    ]
+  },
+  {
+    "segment_id": "s00372",
+    "source": "过滤",
+    "target": "filtration",
+    "start": 40,
+    "end": 42,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      23593
+    ]
+  },
+  {
+    "segment_id": "s00372",
+    "source": "装置",
+    "target": "device",
+    "start": 45,
+    "end": 47,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      9316
+    ]
+  },
+  {
+    "segment_id": "s00374",
+    "source": "屋顶",
+    "target": "roof",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39778
+    ]
+  },
+  {
+    "segment_id": "s00374",
+    "source": "排风机",
+    "target": "exhaustfan",
+    "start": 5,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      26857
+    ]
+  },
+  {
+    "segment_id": "s00376",
+    "source": "屋顶",
+    "target": "roof",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      39778
+    ]
+  },
+  {
+    "segment_id": "s00376",
+    "source": "排风机",
+    "target": "exhaustfan",
+    "start": 5,
+    "end": 8,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      26857
+    ]
+  },
+  {
+    "segment_id": "s00378",
+    "source": "通风",
+    "target": "ventilation",
+    "start": 0,
+    "end": 2,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      21186
+    ]
+  },
+  {
+    "segment_id": "s00378",
+    "source": "镀锌钢板",
+    "target": "galvanized steel sheet",
+    "start": 6,
+    "end": 10,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      4242
+    ]
+  },
+  {
+    "segment_id": "s00378",
+    "source": "制作",
+    "target": "fabrication",
+    "start": 10,
+    "end": 12,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      24289
+    ]
+  },
+  {
+    "segment_id": "s00378",
+    "source": "矩形",
+    "target": "rectangular shape",
+    "start": 13,
+    "end": 15,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      11036
+    ]
+  },
+  {
+    "segment_id": "s00378",
+    "source": "厚度",
+    "target": "thickness",
+    "start": 18,
+    "end": 20,
+    "direction": "zh_to_en",
+    "position_path": "",
+    "glossary_rows": [
+      4926
+    ]
+  }
+]

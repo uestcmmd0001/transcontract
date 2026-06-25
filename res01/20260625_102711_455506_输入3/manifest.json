@@ -1,0 +1,162 @@
+{
+  "run_id": "20260625_102711_455506_输入3",
+  "input_name": "输入3.docx",
+  "created_at": "20260625_102711_455506",
+  "started_at": "2026-06-25T10:27:11Z",
+  "stages": {
+    "extract": {
+      "status": "done",
+      "updated_at": "2026-06-25T10:27:19Z",
+      "ended_at": "2026-06-25T10:27:19Z",
+      "artifacts": [
+        {
+          "path": "01_extracted/blocks.json",
+          "sha256": "b554b0c3e3167c1802cd8725acb9f090d37c26f8aa87fd1f9d2cafdc3eeca0ba"
+        }
+      ]
+    },
+    "detect": {
+      "status": "done",
+      "updated_at": "2026-06-25T10:27:19Z",
+      "ended_at": "2026-06-25T10:27:19Z",
+      "artifacts": [
+        {
+          "path": "02_detect/direction.json",
+          "sha256": "e71fb13d71985f67640354eab2a2408b1ff139c74d1a031c31e303ed025f873f"
+        }
+      ]
+    },
+    "chunk": {
+      "status": "done",
+      "updated_at": "2026-06-25T10:27:19Z",
+      "ended_at": "2026-06-25T10:27:19Z",
+      "artifacts": [
+        {
+          "path": "04_chunks/chunks.json",
+          "sha256": "451fc3e4f61615d7133c0c4401ce1f6522dd5be095eff2a9153f762410a70397"
+        }
+      ]
+    },
+    "glossary": {
+      "status": "done",
+      "updated_at": "2026-06-25T10:27:21Z",
+      "ended_at": "2026-06-25T10:27:21Z",
+      "artifacts": [
+        {
+          "path": "03_glossary/term_hits.json",
+          "sha256": "df272421eebf332ee6420c764ad8b58ace80555d9d1ce947aa3e4a1a7c5dd308"
+        },
+        {
+          "path": "03_glossary/soft_term_hits.json",
+          "sha256": "d3700c7a0335a2b77ac971b3368cca308d067636ad6e0c60da08bd8155f75196"
+        },
+        {
+          "path": "03_glossary/filtered_term_hits.json",
+          "sha256": "5c7925d95b8355e6e977943957f5a389aa3af06f456221f0f6f120bb0cb632e7"
+        },
+        {
+          "path": "03_glossary/term_coverage_gaps.json",
+          "sha256": "b9b950d6aa7e18191407e108160302399cd9ce9b1651ed93597d0a31311c1030"
+        },
+        {
+          "path": "03_glossary/low_quality_terms.json",
+          "sha256": "31652914f9d2efb41698da49bfc439064faa1de5fbb732865863e22d8cbe5b4c"
+        }
+      ]
+    },
+    "translate": {
+      "status": "done",
+      "updated_at": "2026-06-25T10:28:23Z",
+      "ended_at": "2026-06-25T10:28:22Z",
+      "artifacts": [
+        {
+          "path": "05_translate/translations.jsonl",
+          "sha256": "7fdacf943a011dc59de4321a2a6b5abbbb9f2bb1783a3ce408f7e402ea3307a5"
+        },
+        {
+          "path": "05_translate/prompt_terms.json",
+          "sha256": "177442203bf02826e8bdb453454ef79f39af3010f31e13bc5d7a379caf3f0e50"
+        },
+        {
+          "path": "05_translate/failed_segments.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ]
+    },
+    "validate": {
+      "status": "done",
+      "updated_at": "2026-06-25T10:28:39Z",
+      "ended_at": "2026-06-25T10:28:39Z",
+      "artifacts": [
+        {
+          "path": "06_validate/term_report.json",
+          "sha256": "e72bff765f3b16ccbe0073ac8d0e15f0ec443cb3c7a27d37410f1818e8736551"
+        },
+        {
+          "path": "06_validate/term_audit.jsonl",
+          "sha256": "bf7213cae3e647b90b457a27fad676080029329bb41210c731fd3a251218662d"
+        },
+        {
+          "path": "06_validate/term_audit.xlsx",
+          "sha256": "1ced5557f8898ef2264872ea83ef0eb7a0b8f0a2e60d17c45d7ff2e79d9cdbd2"
+        }
+      ]
+    },
+    "audit": {
+      "updated_at": "2026-06-25T10:28:43Z",
+      "artifacts": [
+        {
+          "path": "07_audit/audit_summary.json",
+          "sha256": "f64e327e9ce4f8e274c1eaaecec3cee03bd6ac921c4426c3d6ec15243f4b2ffe"
+        },
+        {
+          "path": "07_audit/term_audit.xlsx",
+          "sha256": "95edb1292b200d41a47784abfec54a3cd574b91cb09ed98cd81cb9925d2c8af4"
+        },
+        {
+          "path": "07_audit/glossary_highlighted.xlsx",
+          "sha256": "e5d87b04e31ff73e2d3dd50c586a47ed3c12745743a8f666c60494685971c650"
+        }
+      ],
+      "status": "done",
+      "ended_at": "2026-06-25T10:28:43Z"
+    },
+    "output": {
+      "updated_at": "2026-06-25T10:28:45Z",
+      "artifacts": [
+        {
+          "path": "07_output/delivery/bilingual.docx",
+          "sha256": "e8686f0e6a1e01c565dcf40dce7dc2655b150baa4f4bb02ae097f883c907bb96"
+        },
+        {
+          "path": "07_output/delivery/bilingual_marked.docx",
+          "sha256": "2a8f3333ddb9fa4314ef1e27514a6b6eacd2037715a1a8eee195565d33d8eec4"
+        },
+        {
+          "path": "07_output/review/bilingual_aligned.docx",
+          "sha256": "b30526d433645882b461f837b80a8f24d895f465440802c51256b0de50bf8163"
+        },
+        {
+          "path": "07_output/review/bilingual_aligned_marked.docx",
+          "sha256": "f868b9de415adac0945a3976ad2ebccd60909afa1a71ff08e35bbc2c698359f3"
+        },
+        {
+          "path": "07_output/delivery/structure_report.json",
+          "sha256": "f54c0e2e31eb10ae1f3d768b5b253df2b9ceef9970c126a4e1be280b9ccb65a2"
+        },
+        {
+          "path": "07_output/review/structure_report_aligned.json",
+          "sha256": "f54c0e2e31eb10ae1f3d768b5b253df2b9ceef9970c126a4e1be280b9ccb65a2"
+        }
+      ],
+      "status": "done",
+      "ended_at": "2026-06-25T10:28:45Z"
+    }
+  },
+  "provider": {
+    "name": "qwen",
+    "base_url_host": "192.168.48.114:4000",
+    "model": "Qwen3.5-397B-A17B",
+    "protocol": "openai_compatible"
+  }
+}

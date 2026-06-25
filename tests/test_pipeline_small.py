@@ -872,6 +872,66 @@ class PipelineSmallTests(unittest.TestCase):
             self.assertEqual(gaps[0]["reason"], "compound_phrase_contains_only_soft_generic_term")
             self.assertEqual(gaps[0]["matched_term"], "范围")
 
+    def test_pipeline_mixed_bilingual_translates_each_segment_by_its_own_language(self):
+        from openpyxl import Workbook
+        from translator_app.models import TranslationResult
+        from translator_app.pipeline import run_pipeline
+
+        class RecordingTranslator:
+            provider_name = "mock"
+            prompt_terms = []
+
+            def __init__(self):
+                self.calls = []
+
+            def translate_segments(self, segments, direction, term_hits):
+                segment_list = list(segments)
+                self.calls.append((direction, [segment.text for segment in segment_list]))
+                return [
+                    TranslationResult(
+                        segment.id,
+                        f"中文译文:{segment.text}" if direction == "en_to_zh" else f"English translation:{segment.text}",
+                        "mock",
+                        "mock",
+                    )
+                    for segment in segment_list
+                ]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            input_docx = root / "input.docx"
+            doc = Document()
+            doc.add_paragraph("Contract Price")
+            doc.add_paragraph("合同价格")
+            doc.save(input_docx)
+            glossary = root / "glossary.xlsx"
+            workbook = Workbook()
+            workbook.active.append(["English", "中文", "category"])
+            workbook.save(glossary)
+            translator = RecordingTranslator()
+
+            run_pipeline(
+                input_docx=input_docx,
+                glossary_xlsx=glossary,
+                output_docx=root / "out.docx",
+                provider="mock",
+                runs_dir=root / "runs",
+                translator_override=translator,
+                layout="mixed-bilingual",
+            )
+
+            self.assertEqual(
+                sorted(translator.calls),
+                [("zh_to_en", ["合同价格"])],
+            )
+            output_doc = Document(str(root / "out.docx"))
+            table = output_doc.tables[0]
+            # 逐行：行0=英文段(左右都英文原文，不翻译)，行1=中文段(左英译/右中文原文)
+            self.assertEqual(table.rows[0].cells[0].text, "Contract Price")
+            self.assertEqual(table.rows[0].cells[1].text, "Contract Price")
+            self.assertEqual(table.rows[1].cells[0].text, "English translation:合同价格")
+            self.assertEqual(table.rows[1].cells[1].text, "合同价格")
+
 
 if __name__ == "__main__":
     unittest.main()

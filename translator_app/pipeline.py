@@ -94,7 +94,15 @@ def run_pipeline(
         raw_hits = []
         filtered_hits = []
         for segment in segments:
-            match_result = glossary.match_with_audit(segment.text, direction.direction, segment.id)
+            if layout == "mixed-bilingual":
+                # 混合文档：只对中文段按 zh_to_en 召回中文术语；英文段不翻译、不召回。
+                seg_dir = detect_direction(segment.text).direction
+                if seg_dir != "zh_to_en":
+                    continue
+                match_dir = "zh_to_en"
+            else:
+                match_dir = direction.direction
+            match_result = glossary.match_with_audit(segment.text, match_dir, segment.id)
             raw_hits.extend(match_result.accepted)
             filtered_hits.extend(match_result.filtered)
         policy = apply_term_policy(raw_hits)
@@ -134,7 +142,7 @@ def run_pipeline(
         if provider in config.providers:
             store.record_provider(run.run_id, config.providers[provider])
         prompt_hits = _with_policy_levels(hits, "hard") + _with_policy_levels(soft_hits, "soft")
-        translations = translator.translate_segments(segments, direction.direction, prompt_hits)
+        translations = _translate_for_layout(translator, segments, direction.direction, prompt_hits, layout)
         prompt_terms = list(getattr(translator, "prompt_terms", []))
         store.append_run_log(run.run_id, f"translate segments={len(translations)}")
         store.update_stage(run.run_id, "translate", "done")
@@ -209,12 +217,13 @@ def run_pipeline(
     review_output_docx = output_docx.with_name(f"{output_docx.stem}_aligned{output_docx.suffix}")
     review_marked_output_docx = output_docx.with_name(f"{output_docx.stem}_aligned_marked{output_docx.suffix}")
     markable_terms = hits + soft_hits
+    writer_direction = "mixed" if layout == "mixed-bilingual" else direction.direction
     write_bilingual_docx(
         output_docx,
         blocks,
         segments,
         translations,
-        direction.direction,
+        writer_direction,
         structure_report_path=structure_report_path,
         template_docx_path=input_docx,
         layout=layout,
@@ -224,7 +233,7 @@ def run_pipeline(
         blocks,
         segments,
         translations,
-        direction.direction,
+        writer_direction,
         template_docx_path=input_docx,
         mark_terms=markable_terms,
         layout=layout,
@@ -234,20 +243,20 @@ def run_pipeline(
         blocks,
         segments,
         translations,
-        direction.direction,
+        writer_direction,
         structure_report_path=review_structure_report_path,
         template_docx_path=input_docx,
-        layout="aligned-table",
+        layout=layout,
     )
     write_bilingual_docx(
         review_marked_output_docx,
         blocks,
         segments,
         translations,
-        direction.direction,
+        writer_direction,
         template_docx_path=input_docx,
         mark_terms=markable_terms,
-        layout="aligned-table",
+        layout=layout,
     )
     delivery_plain = delivery_dir / "bilingual.docx"
     delivery_marked = delivery_dir / "bilingual_marked.docx"
@@ -336,6 +345,24 @@ def _read_optional_json(store: ArtifactStore, run: RunInfo, relative_path: str):
     if not path.exists():
         return []
     return store.read_json(run, relative_path)
+
+
+def _translate_for_layout(translator, segments, direction: str, prompt_hits, layout: str):
+    if layout != "mixed-bilingual":
+        return translator.translate_segments(segments, direction, prompt_hits)
+    segment_list = list(segments)
+    # 混合文档：只翻译中文段（zh_to_en）；英文段原样保留，不参与翻译。
+    zh_group = [s for s in segment_list if detect_direction(s.text).direction == "zh_to_en"]
+    if not zh_group:
+        return []
+    zh_ids = {s.id for s in zh_group}
+    zh_hits = [
+        hit for hit in prompt_hits
+        if hit.segment_id in zh_ids and getattr(hit, "direction", "zh_to_en") == "zh_to_en"
+    ]
+    results = translator.translate_segments(zh_group, "zh_to_en", zh_hits)
+    by_id = {r.segment_id: r for r in results}
+    return [by_id[s.id] for s in segment_list if s.id in by_id]
 
 
 def _with_policy_levels(hits, policy_level: str):

@@ -1,0 +1,2270 @@
+[
+  {
+    "id": "s00001",
+    "block_id": "b00002",
+    "text": "Steel Plate Project Manufacturing (SPMP) Plate Mill- PKG 06",
+    "position_path": "body/p[1]"
+  },
+  {
+    "id": "s00002",
+    "block_id": "b00003",
+    "text": "Requisition Numbers:3001049803(IK) & 3001075744(OOK)",
+    "position_path": "body/p[2]"
+  },
+  {
+    "id": "s00003",
+    "block_id": "b00005",
+    "text": "Technical Primary Proposal",
+    "position_path": "body/p[4]"
+  },
+  {
+    "id": "s00004",
+    "block_id": "b00007",
+    "text": "Section III Work Execution Plan of Engineering",
+    "position_path": "body/p[6]"
+  },
+  {
+    "id": "s00005",
+    "block_id": "b00008",
+    "text": "Attachment 1 Preliminary Design Scheme",
+    "position_path": "body/p[7]"
+  },
+  {
+    "id": "s00006",
+    "block_id": "b00011",
+    "text": "VOLUME NAME",
+    "position_path": "body/table[0]/row[0]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00007",
+    "block_id": "b00011",
+    "text": "PLM Scale Pit",
+    "position_path": "body/table[0]/row[0]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00008",
+    "block_id": "b00011",
+    "text": "VOLUME NUMBER",
+    "position_path": "body/table[0]/row[1]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00009",
+    "block_id": "b00011",
+    "text": "DOCUMENT NAME",
+    "position_path": "body/table[0]/row[2]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00010",
+    "block_id": "b00011",
+    "text": "Technical Specification of PLM Scale Pit",
+    "position_path": "body/table[0]/row[2]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00011",
+    "block_id": "b00011",
+    "text": "DOCUMENT CODE",
+    "position_path": "body/table[0]/row[3]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00012",
+    "block_id": "b00011",
+    "text": "DOCUMENT REV.",
+    "position_path": "body/table[0]/row[4]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00013",
+    "block_id": "b00016",
+    "text": "Capital Engineering & Research Incorporation Limited",
+    "position_path": "body/p[14]"
+  },
+  {
+    "id": "s00014",
+    "block_id": "b00017",
+    "text": "September 2024",
+    "position_path": "body/p[15]"
+  },
+  {
+    "id": "s00015",
+    "block_id": "b00020",
+    "text": "Table of Contents",
+    "position_path": "body/p[18]"
+  },
+  {
+    "id": "s00016",
+    "block_id": "b00021",
+    "text": "1. General\t2",
+    "position_path": "body/p[19]"
+  },
+  {
+    "id": "s00017",
+    "block_id": "b00022",
+    "text": "2. Architecture\t3",
+    "position_path": "body/p[20]"
+  },
+  {
+    "id": "s00018",
+    "block_id": "b00023",
+    "text": "3. Civil\t4",
+    "position_path": "body/p[21]"
+  },
+  {
+    "id": "s00019",
+    "block_id": "b00024",
+    "text": "4. Mechanical\t4",
+    "position_path": "body/p[22]"
+  },
+  {
+    "id": "s00020",
+    "block_id": "b00025",
+    "text": "5. Piping\t6",
+    "position_path": "body/p[23]"
+  },
+  {
+    "id": "s00021",
+    "block_id": "b00026",
+    "text": "6. Electrical\t6",
+    "position_path": "body/p[24]"
+  },
+  {
+    "id": "s00022",
+    "block_id": "b00027",
+    "text": "7. Instrumentation & Control\t13",
+    "position_path": "body/p[25]"
+  },
+  {
+    "id": "s00023",
+    "block_id": "b00028",
+    "text": "8. HVAC\t16",
+    "position_path": "body/p[26]"
+  },
+  {
+    "id": "s00024",
+    "block_id": "b00031",
+    "text": "General",
+    "position_path": "body/p[29]"
+  },
+  {
+    "id": "s00025",
+    "block_id": "b00032",
+    "text": "旋流池的功能及生产流程",
+    "position_path": "body/p[30]"
+  },
+  {
+    "id": "s00026",
+    "block_id": "b00033",
+    "text": "旋流池设施组成包括：旋流池、脱水池、辅助用房等。",
+    "position_path": "body/p[31]"
+  },
+  {
+    "id": "s00027",
+    "block_id": "b00034",
+    "text": "直接冷却水经过厚板主厂房的轧线设备使用后，通过轧线设备基础内的冲渣沟流回旋流池。大颗粒的氧化铁皮在旋流池内进行沉淀，沉积在旋流池的池底。直接冷却水回水经稳流板稳流后上升至沉淀区，继续沉淀水中的小颗粒氧化铁皮。沉淀后的直接冷却水回水溢流进入吸水井，经旋流池内的泵组将大部分直接冷却水回水送至轧机水处理站的平流沉淀池进一步处理，另一部分直接冷却水回水送至厚板主厂房内的轧线冲渣沟，用于将冲渣沟内的氧化铁皮冲至旋流池。",
+    "position_path": "body/p[32]"
+  },
+  {
+    "id": "s00028",
+    "block_id": "b00035",
+    "text": "旋流池设浮油回收机，用于去除旋流池内直接冷却水回水的表面浮油，浮油收集后通过油泵加压送至辅助用房废油箱中，定期外运通过汽车外运至外部的炼油厂进行回收处理。",
+    "position_path": "body/p[33]"
+  },
+  {
+    "id": "s00029",
+    "block_id": "b00036",
+    "text": "旋流池中的氧化铁皮沉渣，通过旋流池上方的抓斗吊钩两用10t桥式起重机抓至脱水池进行脱水，脱水后的氧化铁皮渣通过汽车运输至DRI原料场进行回收利用。",
+    "position_path": "body/p[34]"
+  },
+  {
+    "id": "s00030",
+    "block_id": "b00037",
+    "text": "直接冷却水回水的水质",
+    "position_path": "body/p[35]"
+  },
+  {
+    "id": "s00031",
+    "block_id": "b00038",
+    "text": "直接冷却水回水中的主要污染物是氧化铁皮和油，其水质如下表。",
+    "position_path": "body/p[36]"
+  },
+  {
+    "id": "s00032",
+    "block_id": "b00039",
+    "text": "表1-1 \t直接冷却水的回水水质参数表",
+    "position_path": "body/p[37]"
+  },
+  {
+    "id": "s00033",
+    "block_id": "b00040",
+    "text": "Name of Water Quality",
+    "position_path": "body/table[1]/row[0]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00034",
+    "block_id": "b00040",
+    "text": "Unit",
+    "position_path": "body/table[1]/row[0]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00035",
+    "block_id": "b00040",
+    "text": "Parameter",
+    "position_path": "body/table[1]/row[0]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00036",
+    "block_id": "b00040",
+    "text": "Iron scale",
+    "position_path": "body/table[1]/row[1]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00037",
+    "block_id": "b00040",
+    "text": "mg/L",
+    "position_path": "body/table[1]/row[1]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00038",
+    "block_id": "b00040",
+    "text": "Density scale",
+    "position_path": "body/table[1]/row[2]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00039",
+    "block_id": "b00040",
+    "text": "g/cm3",
+    "position_path": "body/table[1]/row[2]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00040",
+    "block_id": "b00040",
+    "text": "Bulk density scale",
+    "position_path": "body/table[1]/row[3]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00041",
+    "block_id": "b00040",
+    "text": "g/cm3",
+    "position_path": "body/table[1]/row[3]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00042",
+    "block_id": "b00040",
+    "text": "Oil & Grease (average)",
+    "position_path": "body/table[1]/row[4]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00043",
+    "block_id": "b00040",
+    "text": "mg/L",
+    "position_path": "body/table[1]/row[4]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00044",
+    "block_id": "b00040",
+    "text": "pH",
+    "position_path": "body/table[1]/row[5]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00045",
+    "block_id": "b00040",
+    "text": "Ud",
+    "position_path": "body/table[1]/row[5]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00046",
+    "block_id": "b00040",
+    "text": "Particle size",
+    "position_path": "body/table[1]/row[6]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00047",
+    "block_id": "b00040",
+    "text": "＞1.0mm",
+    "position_path": "body/table[1]/row[7]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00048",
+    "block_id": "b00040",
+    "text": "＜0.1mm",
+    "position_path": "body/table[1]/row[11]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00049",
+    "block_id": "b00041",
+    "text": "直接冷却水的需求量",
+    "position_path": "body/p[38]"
+  },
+  {
+    "id": "s00050",
+    "block_id": "b00042",
+    "text": "本项目的直接冷却水的需求量如下：",
+    "position_path": "body/p[39]"
+  },
+  {
+    "id": "s00051",
+    "block_id": "b00043",
+    "text": "冲渣沟冲渣的用水：500m3/h。",
+    "position_path": "body/p[40]"
+  },
+  {
+    "id": "s00052",
+    "block_id": "b00044",
+    "text": "轧线设备直接冷却的用水量：12360 m3/h。",
+    "position_path": "body/p[41]"
+  },
+  {
+    "id": "s00053",
+    "block_id": "b00045",
+    "text": "直接冷却水的用水量及技术要求详见下表。",
+    "position_path": "body/p[42]"
+  },
+  {
+    "id": "s00054",
+    "block_id": "b00046",
+    "text": "表1-2 \t直接冷却水的用水量及技术要求",
+    "position_path": "body/p[43]"
+  },
+  {
+    "id": "s00055",
+    "block_id": "b00047",
+    "text": "序号",
+    "position_path": "body/table[2]/row[0]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00056",
+    "block_id": "b00047",
+    "text": "用途",
+    "position_path": "body/table[2]/row[0]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00057",
+    "block_id": "b00047",
+    "text": "用水量",
+    "position_path": "body/table[2]/row[0]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00058",
+    "block_id": "b00047",
+    "text": "m3/h",
+    "position_path": "body/table[2]/row[0]/cell[2]/p[1]"
+  },
+  {
+    "id": "s00059",
+    "block_id": "b00047",
+    "text": "供水压力MPa",
+    "position_path": "body/table[2]/row[0]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00060",
+    "block_id": "b00047",
+    "text": "供水温度°C",
+    "position_path": "body/table[2]/row[0]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00061",
+    "block_id": "b00047",
+    "text": "用水",
+    "position_path": "body/table[2]/row[0]/cell[5]/p[0]"
+  },
+  {
+    "id": "s00062",
+    "block_id": "b00047",
+    "text": "制度",
+    "position_path": "body/table[2]/row[0]/cell[5]/p[1]"
+  },
+  {
+    "id": "s00063",
+    "block_id": "b00047",
+    "text": "回水",
+    "position_path": "body/table[2]/row[0]/cell[6]/p[0]"
+  },
+  {
+    "id": "s00064",
+    "block_id": "b00047",
+    "text": "方式",
+    "position_path": "body/table[2]/row[0]/cell[6]/p[1]"
+  },
+  {
+    "id": "s00065",
+    "block_id": "b00047",
+    "text": "备注",
+    "position_path": "body/table[2]/row[0]/cell[7]/p[0]"
+  },
+  {
+    "id": "s00066",
+    "block_id": "b00047",
+    "text": "轧线设备直接冷却",
+    "position_path": "body/table[2]/row[1]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00067",
+    "block_id": "b00047",
+    "text": "连续",
+    "position_path": "body/table[2]/row[1]/cell[5]/p[0]"
+  },
+  {
+    "id": "s00068",
+    "block_id": "b00047",
+    "text": "无压",
+    "position_path": "body/table[2]/row[1]/cell[6]/p[0]"
+  },
+  {
+    "id": "s00069",
+    "block_id": "b00047",
+    "text": "冲渣沟冲渣",
+    "position_path": "body/table[2]/row[2]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00070",
+    "block_id": "b00047",
+    "text": "连续",
+    "position_path": "body/table[2]/row[2]/cell[5]/p[0]"
+  },
+  {
+    "id": "s00071",
+    "block_id": "b00047",
+    "text": "无压",
+    "position_path": "body/table[2]/row[2]/cell[6]/p[0]"
+  },
+  {
+    "id": "s00072",
+    "block_id": "b00047",
+    "text": "小计",
+    "position_path": "body/table[2]/row[3]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00073",
+    "block_id": "b00048",
+    "text": "旋流池区域建、构筑物",
+    "position_path": "body/p[44]"
+  },
+  {
+    "id": "s00074",
+    "block_id": "b00049",
+    "text": "旋流池区域包括：旋流池、脱水池、辅助用房等。",
+    "position_path": "body/p[45]"
+  },
+  {
+    "id": "s00075",
+    "block_id": "b00050",
+    "text": "旋流池",
+    "position_path": "body/p[46]"
+  },
+  {
+    "id": "s00076",
+    "block_id": "b00051",
+    "text": "旋流池直径28m，深31m。旋流池内设有2组水泵：",
+    "position_path": "body/p[47]"
+  },
+  {
+    "id": "s00077",
+    "block_id": "b00052",
+    "text": "冲渣水泵组：共2台，其中1台工作，1台备用。",
+    "position_path": "body/p[48]"
+  },
+  {
+    "id": "s00078",
+    "block_id": "b00053",
+    "text": "平流沉淀池供水泵组：共6台，其中4台工作，2台备用。",
+    "position_path": "body/p[49]"
+  },
+  {
+    "id": "s00079",
+    "block_id": "b00054",
+    "text": "旋流池内设有2台浮油回收机，用于收集水中的废油，并通过油泵加压送至辅助用房内的废油箱中储存，定期外运。",
+    "position_path": "body/p[50]"
+  },
+  {
+    "id": "s00080",
+    "block_id": "b00055",
+    "text": "旋流池外设有1台露天10t抓斗吊钩两用桥式起重机，用于旋流池抓渣和设备维修。",
+    "position_path": "body/p[51]"
+  },
+  {
+    "id": "s00081",
+    "block_id": "b00056",
+    "text": "脱水池",
+    "position_path": "body/p[52]"
+  },
+  {
+    "id": "s00082",
+    "block_id": "b00057",
+    "text": "设有1座脱水池，长×宽×高为13m×7m×4m，用于对旋流池内抓出来的氧化铁皮渣进行脱水，脱水后的氧化铁皮渣定期装车外运。",
+    "position_path": "body/p[53]"
+  },
+  {
+    "id": "s00083",
+    "block_id": "b00058",
+    "text": "辅助用房",
+    "position_path": "body/p[54]"
+  },
+  {
+    "id": "s00084",
+    "block_id": "b00059",
+    "text": "旋流池设有两座辅助用房，一座用于流池的废油收集箱和加药站，另一座用于旋流池的楼梯间。",
+    "position_path": "body/p[55]"
+  },
+  {
+    "id": "s00085",
+    "block_id": "b00060",
+    "text": "Architecture",
+    "position_path": "body/p[56]"
+  },
+  {
+    "id": "s00086",
+    "block_id": "b00061",
+    "text": "旋流池设有两座辅助用房（辅助用房1，辅助用房2）。两座建筑物的主要建筑参数如下。",
+    "position_path": "body/p[57]"
+  },
+  {
+    "id": "s00087",
+    "block_id": "b00062",
+    "text": "表2-1\t旋流池辅助用房建筑参数表",
+    "position_path": "body/p[58]"
+  },
+  {
+    "id": "s00088",
+    "block_id": "b00063",
+    "text": "序号",
+    "position_path": "body/table[3]/row[0]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00089",
+    "block_id": "b00063",
+    "text": "名称",
+    "position_path": "body/table[3]/row[0]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00090",
+    "block_id": "b00063",
+    "text": "长度(m)",
+    "position_path": "body/table[3]/row[0]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00091",
+    "block_id": "b00063",
+    "text": "跨度(m)",
+    "position_path": "body/table[3]/row[0]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00092",
+    "block_id": "b00063",
+    "text": "层数",
+    "position_path": "body/table[3]/row[0]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00093",
+    "block_id": "b00063",
+    "text": "高度(m)",
+    "position_path": "body/table[3]/row[0]/cell[5]/p[0]"
+  },
+  {
+    "id": "s00094",
+    "block_id": "b00063",
+    "text": "面积（m2)",
+    "position_path": "body/table[3]/row[0]/cell[6]/p[0]"
+  },
+  {
+    "id": "s00095",
+    "block_id": "b00063",
+    "text": "旋流池辅助用房1",
+    "position_path": "body/table[3]/row[1]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00096",
+    "block_id": "b00063",
+    "text": "旋流池辅助用房2",
+    "position_path": "body/table[3]/row[2]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00097",
+    "block_id": "b00063",
+    "text": "合计",
+    "position_path": "body/table[3]/row[3]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00098",
+    "block_id": "b00064",
+    "text": "旋流池辅助用房1的建筑设计方案",
+    "position_path": "body/p[59]"
+  },
+  {
+    "id": "s00099",
+    "block_id": "b00065",
+    "text": "旋流池辅助用房1为单层建筑。建筑轴线尺寸为16.0m×8.00m，建筑室内外高差200mm，建筑高度为8.80m。",
+    "position_path": "body/p[60]"
+  },
+  {
+    "id": "s00100",
+    "block_id": "b00066",
+    "text": "建筑采用钢筋混凝土框架结构。屋面为钢筋混凝土屋面，面层设保温层，卷材防水。墙体为三明治板墙体，外墙白色水泥抹面。门为金属门，窗户为中空玻璃铝合金窗。屋面采用有组织排水，雨水管采用UPVC雨水管。",
+    "position_path": "body/p[61]"
+  },
+  {
+    "id": "s00101",
+    "block_id": "b00067",
+    "text": "地面采用细石混凝土地面；涂料墙面；顶棚为喷涂面层。",
+    "position_path": "body/p[62]"
+  },
+  {
+    "id": "s00102",
+    "block_id": "b00068",
+    "text": "旋流池辅助用房2的建筑设计方案",
+    "position_path": "body/p[63]"
+  },
+  {
+    "id": "s00103",
+    "block_id": "b00069",
+    "text": "旋流池辅助用房2为单层建筑，建筑轴线尺寸为6.0m×2.0m，建筑室内外高差200mm，建筑高度为3.00m。",
+    "position_path": "body/p[64]"
+  },
+  {
+    "id": "s00104",
+    "block_id": "b00070",
+    "text": "建筑采用钢筋混凝土框架结构，屋面为钢筋混凝土屋面，面层设保温层，卷材防水。墙体为三明治板墙体，外墙白色水泥抹面。门为金属门，窗户为中空玻璃铝合金窗。屋面采用有组织排水，雨水管采用UPVC雨水管。",
+    "position_path": "body/p[65]"
+  },
+  {
+    "id": "s00105",
+    "block_id": "b00071",
+    "text": "地面采用细石混凝土地面；内墙为三明治板墙体，涂料墙面；顶棚为喷涂面层。",
+    "position_path": "body/p[66]"
+  },
+  {
+    "id": "s00106",
+    "block_id": "b00072",
+    "text": "Civil",
+    "position_path": "body/p[67]"
+  },
+  {
+    "id": "s00107",
+    "block_id": "b00073",
+    "text": "旋流池为钢筋混凝土结构，采用地下连续墙支护方案。地下连续墙布置图见MB230035.25A.723A-CS0001-2。",
+    "position_path": "body/p[68]"
+  },
+  {
+    "id": "s00108",
+    "block_id": "b00074",
+    "text": "吊车栈桥柱为混凝土结构，吊车梁及柱间支撑为钢结构，栈桥柱基础采用独立基础，桩布置图见MB230035.25A.723A-CS0001-1。。",
+    "position_path": "body/p[69]"
+  },
+  {
+    "id": "s00109",
+    "block_id": "b00075",
+    "text": "Mechanical",
+    "position_path": "body/p[70]"
+  },
+  {
+    "id": "s00110",
+    "block_id": "b00076",
+    "text": "旋流池机械设备组成包括：泵组，阀门，浮油回收机，加药装置，吊车，电动葫芦等。详细设备组成及设备技术性能详见下表。",
+    "position_path": "body/p[71]"
+  },
+  {
+    "id": "s00111",
+    "block_id": "b00077",
+    "text": "表3-1 \t旋流池给排水设备表",
+    "position_path": "body/p[72]"
+  },
+  {
+    "id": "s00112",
+    "block_id": "b00078",
+    "text": "序号",
+    "position_path": "body/table[4]/row[0]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00113",
+    "block_id": "b00078",
+    "text": "设备/材料名称",
+    "position_path": "body/table[4]/row[0]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00114",
+    "block_id": "b00078",
+    "text": "单位",
+    "position_path": "body/table[4]/row[0]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00115",
+    "block_id": "b00078",
+    "text": "数量",
+    "position_path": "body/table[4]/row[0]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00116",
+    "block_id": "b00078",
+    "text": "型号及技术规格",
+    "position_path": "body/table[4]/row[0]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00117",
+    "block_id": "b00078",
+    "text": "重  量(t)",
+    "position_path": "body/table[4]/row[0]/cell[5]/p[0]"
+  },
+  {
+    "id": "s00118",
+    "block_id": "b00078",
+    "text": "重  量(t)",
+    "position_path": "body/table[4]/row[0]/cell[6]/p[0]"
+  },
+  {
+    "id": "s00119",
+    "block_id": "b00078",
+    "text": "备 注",
+    "position_path": "body/table[4]/row[0]/cell[7]/p[0]"
+  },
+  {
+    "id": "s00120",
+    "block_id": "b00078",
+    "text": "序号",
+    "position_path": "body/table[4]/row[1]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00121",
+    "block_id": "b00078",
+    "text": "设备/材料名称",
+    "position_path": "body/table[4]/row[1]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00122",
+    "block_id": "b00078",
+    "text": "单位",
+    "position_path": "body/table[4]/row[1]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00123",
+    "block_id": "b00078",
+    "text": "数量",
+    "position_path": "body/table[4]/row[1]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00124",
+    "block_id": "b00078",
+    "text": "型号及技术规格",
+    "position_path": "body/table[4]/row[1]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00125",
+    "block_id": "b00078",
+    "text": "单重",
+    "position_path": "body/table[4]/row[1]/cell[5]/p[0]"
+  },
+  {
+    "id": "s00126",
+    "block_id": "b00078",
+    "text": "总重",
+    "position_path": "body/table[4]/row[1]/cell[6]/p[0]"
+  },
+  {
+    "id": "s00127",
+    "block_id": "b00078",
+    "text": "备 注",
+    "position_path": "body/table[4]/row[1]/cell[7]/p[0]"
+  },
+  {
+    "id": "s00128",
+    "block_id": "b00078",
+    "text": "平流池供水泵",
+    "position_path": "body/table[4]/row[2]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00129",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[2]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00130",
+    "block_id": "b00078",
+    "text": "立式长轴泵",
+    "position_path": "body/table[4]/row[2]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00131",
+    "block_id": "b00078",
+    "text": "冲渣水泵",
+    "position_path": "body/table[4]/row[3]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00132",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[3]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00133",
+    "block_id": "b00078",
+    "text": "立式长轴泵",
+    "position_path": "body/table[4]/row[3]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00134",
+    "block_id": "b00078",
+    "text": "Q=500m3/h，H=40m，",
+    "position_path": "body/table[4]/row[3]/cell[4]/p[1]"
+  },
+  {
+    "id": "s00135",
+    "block_id": "b00078",
+    "text": "手动蝶阀",
+    "position_path": "body/table[4]/row[4]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00136",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[4]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00137",
+    "block_id": "b00078",
+    "text": "DN700 PN10",
+    "position_path": "body/table[4]/row[4]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00138",
+    "block_id": "b00078",
+    "text": "电动蝶阀",
+    "position_path": "body/table[4]/row[5]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00139",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[5]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00140",
+    "block_id": "b00078",
+    "text": "DN700 PN10",
+    "position_path": "body/table[4]/row[5]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00141",
+    "block_id": "b00078",
+    "text": "止回阀",
+    "position_path": "body/table[4]/row[6]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00142",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[6]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00143",
+    "block_id": "b00078",
+    "text": "DN700 PN10",
+    "position_path": "body/table[4]/row[6]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00144",
+    "block_id": "b00078",
+    "text": "双法兰松套限位传力伸缩接头",
+    "position_path": "body/table[4]/row[7]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00145",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[7]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00146",
+    "block_id": "b00078",
+    "text": "DN700 PN10",
+    "position_path": "body/table[4]/row[7]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00147",
+    "block_id": "b00078",
+    "text": "手动蝶阀",
+    "position_path": "body/table[4]/row[8]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00148",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[8]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00149",
+    "block_id": "b00078",
+    "text": "DN1400 PN10",
+    "position_path": "body/table[4]/row[8]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00150",
+    "block_id": "b00078",
+    "text": "手动蝶阀",
+    "position_path": "body/table[4]/row[9]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00151",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[9]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00152",
+    "block_id": "b00078",
+    "text": "DN300 PN10",
+    "position_path": "body/table[4]/row[9]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00153",
+    "block_id": "b00078",
+    "text": "电动蝶阀",
+    "position_path": "body/table[4]/row[10]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00154",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[10]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00155",
+    "block_id": "b00078",
+    "text": "DN300 PN10",
+    "position_path": "body/table[4]/row[10]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00156",
+    "block_id": "b00078",
+    "text": "止回阀",
+    "position_path": "body/table[4]/row[11]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00157",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[11]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00158",
+    "block_id": "b00078",
+    "text": "DN300 PN10",
+    "position_path": "body/table[4]/row[11]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00159",
+    "block_id": "b00078",
+    "text": "双法兰松套限位传力伸缩接头",
+    "position_path": "body/table[4]/row[12]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00160",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[12]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00161",
+    "block_id": "b00078",
+    "text": "DN300 PN10",
+    "position_path": "body/table[4]/row[12]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00162",
+    "block_id": "b00078",
+    "text": "手动蝶阀",
+    "position_path": "body/table[4]/row[13]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00163",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[13]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00164",
+    "block_id": "b00078",
+    "text": "DN350 PN10",
+    "position_path": "body/table[4]/row[13]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00165",
+    "block_id": "b00078",
+    "text": "排泥阀",
+    "position_path": "body/table[4]/row[14]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00166",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[14]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00167",
+    "block_id": "b00078",
+    "text": "浮油回收机",
+    "position_path": "body/table[4]/row[15]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00168",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[15]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00169",
+    "block_id": "b00078",
+    "text": "加药装置",
+    "position_path": "body/table[4]/row[16]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00170",
+    "block_id": "b00078",
+    "text": "套",
+    "position_path": "body/table[4]/row[16]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00171",
+    "block_id": "b00078",
+    "text": "抓斗吊钩两用桥式起重机",
+    "position_path": "body/table[4]/row[17]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00172",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[17]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00173",
+    "block_id": "b00078",
+    "text": "QN型，起重量Q=10t，跨度Lk=31.5m，配1.5m³超重型抓斗。",
+    "position_path": "body/table[4]/row[17]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00174",
+    "block_id": "b00078",
+    "text": "电动单梁悬挂起重机",
+    "position_path": "body/table[4]/row[18]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00175",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[18]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00176",
+    "block_id": "b00078",
+    "text": "LX型，起重量Q=3t，起升高度6m，跨距S=5m",
+    "position_path": "body/table[4]/row[18]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00177",
+    "block_id": "b00078",
+    "text": "电动葫芦",
+    "position_path": "body/table[4]/row[19]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00178",
+    "block_id": "b00078",
+    "text": "台",
+    "position_path": "body/table[4]/row[19]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00179",
+    "block_id": "b00078",
+    "text": "CD1型，起重量Q=2t，起升高度12m。",
+    "position_path": "body/table[4]/row[19]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00180",
+    "block_id": "b00079",
+    "text": "Piping",
+    "position_path": "body/p[73]"
+  },
+  {
+    "id": "s00181",
+    "block_id": "b00080",
+    "text": "旋流池内的管道包括：除盐水管道，直接冷却水管道及加药管道。管道材质如下：",
+    "position_path": "body/p[74]"
+  },
+  {
+    "id": "s00182",
+    "block_id": "b00081",
+    "text": "除盐水管道（水泵冷却用水、洒扫水、加药装置用水）采用不锈钢管道。",
+    "position_path": "body/p[75]"
+  },
+  {
+    "id": "s00183",
+    "block_id": "b00082",
+    "text": "直接冷却水管道采用碳钢管。",
+    "position_path": "body/p[76]"
+  },
+  {
+    "id": "s00184",
+    "block_id": "b00083",
+    "text": "加药管道采用化工级UPVC管。",
+    "position_path": "body/p[77]"
+  },
+  {
+    "id": "s00185",
+    "block_id": "b00084",
+    "text": "Electrical",
+    "position_path": "body/p[78]"
+  },
+  {
+    "id": "s00186",
+    "block_id": "b00085",
+    "text": "6.1\t供配电系统",
+    "position_path": "body/p[79]"
+  },
+  {
+    "id": "s00187",
+    "block_id": "b00086",
+    "text": "6.1.1\t供电电压与配电电压",
+    "position_path": "body/p[80]"
+  },
+  {
+    "id": "s00188",
+    "block_id": "b00087",
+    "text": "供电电源电压:\t0.4kV, 60Hz.",
+    "position_path": "body/p[81]"
+  },
+  {
+    "id": "s00189",
+    "block_id": "b00089",
+    "text": "控制电压:\tAC230V, DC125V, DC24V.",
+    "position_path": "body/p[83]"
+  },
+  {
+    "id": "s00190",
+    "block_id": "b00090",
+    "text": "6.1.2\t供电电源",
+    "position_path": "body/p[84]"
+  },
+  {
+    "id": "s00191",
+    "block_id": "b00091",
+    "text": "旋流池的水泵、电动阀门等设备的电气传动和控制设备均安装在PLM WTP Electrical Room内，由PLM WTP Electrical Room进行供电，不需要现场提供电源。",
+    "position_path": "body/p[85]"
+  },
+  {
+    "id": "s00192",
+    "block_id": "b00092",
+    "text": "旋流池的浮油回收机，加药装置，吊车，电动葫芦、通风机以及区域内的检修电源箱、地下室照明设备等由现场设置低压开关箱进行供电，电源来自PLM WTP Electrical Room。",
+    "position_path": "body/p[86]"
+  },
+  {
+    "id": "s00193",
+    "block_id": "b00093",
+    "text": "6.2\tLighting System And Power Outlets",
+    "position_path": "body/p[87]"
+  },
+  {
+    "id": "s00194",
+    "block_id": "b00094",
+    "text": "General",
+    "position_path": "body/p[88]"
+  },
+  {
+    "id": "s00195",
+    "block_id": "b00095",
+    "text": "In general the recommendations of CIE and SAES-P-123 regulations should be followed in designing the lighting system of the plant. The lighting system and its power supply distribution shall be divided into 3 categories:",
+    "position_path": "body/p[89]"
+  },
+  {
+    "id": "s00196",
+    "block_id": "b00096",
+    "text": "Normal lighting, which includes lighting circuits and socket outlet circuits. Normal lighting supplies shall be powered from dedicated distribution lighting switchgear system, 400/230 V, 3ph plus neutral, supplied from dry(*) transformers 400/400-230 V.",
+    "position_path": "body/p[90]"
+  },
+  {
+    "id": "s00197",
+    "block_id": "b00097",
+    "text": "Essential lighting, which ensures that basic lighting distributed to any areas needing intervention in case of power failure in the Plant. It shall be approximately 1/3(*) of the normal lighting power. Essential lighting shall be fed from distribution transformers during normal supply and from the diesel generators or/and a secondary grid in case of emergency.",
+    "position_path": "body/p[91]"
+  },
+  {
+    "id": "s00198",
+    "block_id": "b00098",
+    "text": "Safety lighting, which serves to mark emergency exits from rooms, and along corridors and escape routes. The safety lighting system shall consist in fixed, fluorescent or LED units with battery backup for at least one hour.",
+    "position_path": "body/p[92]"
+  },
+  {
+    "id": "s00199",
+    "block_id": "b00099",
+    "text": "Generally, electrical panels will be installed in the electrical or control rooms. In large areas, local lighting panels will be installed outdoors and they will be fed by the main lighting panel in the switchgear room.",
+    "position_path": "body/p[93]"
+  },
+  {
+    "id": "s00200",
+    "block_id": "b00100",
+    "text": "Each LV power and convenience outlet circuit shall be protected by phase short circuit protective devices and by current-operated earth leakage protective devices which are in accordance with IEC 60947-2, i.e., residual current circuit breakers (RCCB). The RCCB operating current shall be 30 mA for circuits of less than 125 A and 300 mA for circuits equal to or greater than 125 A.",
+    "position_path": "body/p[94]"
+  },
+  {
+    "id": "s00201",
+    "block_id": "b00101",
+    "text": "Safety lighting shall be provided for safe egress from all plant areas. Fixed emergency lighting will be installed at strategic points in the installations, including control rooms, switchrooms, the main entrances, and all other buildings and areas where required for safety reasons. Location and electrical arrangement shall be such that danger to personnel in the event of a power failure is prevented, and escape routes are lit.",
+    "position_path": "body/p[95]"
+  },
+  {
+    "id": "s00202",
+    "block_id": "b00102",
+    "text": "Illumination levels",
+    "position_path": "body/p[96]"
+  },
+  {
+    "id": "s00203",
+    "block_id": "b00103",
+    "text": "Indoor lighting minimum illumination levels to be fulfilled, measured at ground level (0.00m) or at a working height of (0.8 m) depending on the situation, will be the ones below:",
+    "position_path": "body/p[97]"
+  },
+  {
+    "id": "s00204",
+    "block_id": "b00104",
+    "text": "Illuminance (Lux)\t150",
+    "position_path": "body/p[98]"
+  },
+  {
+    "id": "s00205",
+    "block_id": "b00105",
+    "text": "Uniformity Uo (min/med)\t0.3",
+    "position_path": "body/p[99]"
+  },
+  {
+    "id": "s00206",
+    "block_id": "b00106",
+    "text": "Socket System",
+    "position_path": "body/p[100]"
+  },
+  {
+    "id": "s00207",
+    "block_id": "b00107",
+    "text": "It will be made a distribution of sockets of the following types:",
+    "position_path": "body/p[101]"
+  },
+  {
+    "id": "s00208",
+    "block_id": "b00108",
+    "text": "Socket 3P+N+G, 400V, 63 A",
+    "position_path": "body/p[102]"
+  },
+  {
+    "id": "s00209",
+    "block_id": "b00109",
+    "text": "Socket 3P+N+G, 400V, 32 A",
+    "position_path": "body/p[103]"
+  },
+  {
+    "id": "s00210",
+    "block_id": "b00110",
+    "text": "Socket 2P+G, 230V, 16 A",
+    "position_path": "body/p[104]"
+  },
+  {
+    "id": "s00211",
+    "block_id": "b00111",
+    "text": "The distribution of the sockets will be the following:",
+    "position_path": "body/p[105]"
+  },
+  {
+    "id": "s00212",
+    "block_id": "b00112",
+    "text": "Type\t\tSocket box including:",
+    "position_path": "body/p[106]"
+  },
+  {
+    "id": "s00213",
+    "block_id": "b00113",
+    "text": "1 socket 3P+PE, 400V, 63A",
+    "position_path": "body/p[107]"
+  },
+  {
+    "id": "s00214",
+    "block_id": "b00114",
+    "text": "IP\t\tIP-65",
+    "position_path": "body/p[108]"
+  },
+  {
+    "id": "s00215",
+    "block_id": "b00115",
+    "text": "6.3\tSelection and laying methods of wires and cables",
+    "position_path": "body/p[109]"
+  },
+  {
+    "id": "s00216",
+    "block_id": "b00116",
+    "text": "Power And Control Cables",
+    "position_path": "body/p[110]"
+  },
+  {
+    "id": "s00217",
+    "block_id": "b00117",
+    "text": "MV and LV power cables shall generally comply with the requirements in accordance with SASO and IEC standards: IEC 60502, IEC 60228, IEC 60183, IEC 60227. They shall have stranded copper conductors with XLPE or PVC insulation, non-armoured cables and a PVC-ST2 oversheath.",
+    "position_path": "body/p[111]"
+  },
+  {
+    "id": "s00218",
+    "block_id": "b00118",
+    "text": "Power and control cables shall generally comply with the requirements of a recognized international standard, and have conductors and insulation appropriate to their duty.",
+    "position_path": "body/p[112]"
+  },
+  {
+    "id": "s00219",
+    "block_id": "b00119",
+    "text": "All cables shall be suitable for service at maximum design load and minimum voltage conditions for the site conditions. The cables shall be capable of sustaining maximum through fault current without damage until the protection operates and removes the appropriate circuit.",
+    "position_path": "body/p[113]"
+  },
+  {
+    "id": "s00220",
+    "block_id": "b00120",
+    "text": "All cables must be no flame propagation according to IEC 60332-1 and with reduced emission of halogen according to IEC 60754 and EN 50267. Cables laid, partially or totally, in hazardous areas, shall also be armoured.",
+    "position_path": "body/p[114]"
+  },
+  {
+    "id": "s00221",
+    "block_id": "b00121",
+    "text": "Within buildings, cables shall generally be installed on cable trays or racking in a manner that shall prevent the cable from being damaged, and to minimise the occurrence and spread of fire. Individually run cables may be installed directly on the structure. Power cables shall be adequately clamped to prevent movement under short-circuit conditions. Power and control cables shall be supported and fixed in an appropriate way in accordance to the size and rating of the cable.",
+    "position_path": "body/p[115]"
+  },
+  {
+    "id": "s00222",
+    "block_id": "b00122",
+    "text": "Duplicated circuits, such as cables that service main distribution switchboards shall follow different routes and be separated from one another as far as is practicable.",
+    "position_path": "body/p[116]"
+  },
+  {
+    "id": "s00223",
+    "block_id": "b00123",
+    "text": "Separation shall be achieved by laying cables neatly on cable ladders or trays as appropriate. MV cables, LV power cables and I&C cables shall be laid on separate cable ladders or trays and adequately spaced from one another. Such spacing shall be sufficient to prevent electromagnetic interference with control and instrumentation cables in compliance with IEC 61000 Electromagnetic Compatibility (EMC).",
+    "position_path": "body/p[117]"
+  },
+  {
+    "id": "s00224",
+    "block_id": "b00124",
+    "text": "Cable entry/outlet into/from all equipment shall be preferably from below.",
+    "position_path": "body/p[118]"
+  },
+  {
+    "id": "s00225",
+    "block_id": "b00125",
+    "text": "All cable must be identified.",
+    "position_path": "body/p[119]"
+  },
+  {
+    "id": "s00226",
+    "block_id": "b00126",
+    "text": "Cable glands shall be in accordance with IEC 62444.",
+    "position_path": "body/p[120]"
+  },
+  {
+    "id": "s00227",
+    "block_id": "b00127",
+    "text": "LSZH, LSOH, LSFH, or OHLS (Low Smoke Zero Halogen) material classification in accordance with IEC 60754 and IEC 61034 typically used for cable jacketing for wires which emit limited smoke and no halogen when exposed to a high heat source. This type of cable is required to be used in confined spaces, poorly ventilated areas, such as plenums, with a large amount of cables in close proximity to humans or sensitive electronic equipment. Mass transit and central office facilities are common applications for LSOH cable.",
+    "position_path": "body/p[121]"
+  },
+  {
+    "id": "s00228",
+    "block_id": "b00128",
+    "text": "The cable sizing will be made according to the following criteria:",
+    "position_path": "body/p[122]"
+  },
+  {
+    "id": "s00229",
+    "block_id": "b00129",
+    "text": "By maximum permissible current in permanent operation conditions: The load current in permanent operation conditions will be calculated as per IEC standards, considering the correction factors which depends on the assembly conditions of the cables according to the regulations.",
+    "position_path": "body/p[123]"
+  },
+  {
+    "id": "s00230",
+    "block_id": "b00130",
+    "text": "By maximum withstood energy: The cables will be sized so that the heating produced during that short circuit does not exceed the values indicated in the regulations, according to the type and voltage of the cable.",
+    "position_path": "body/p[124]"
+  },
+  {
+    "id": "s00231",
+    "block_id": "b00131",
+    "text": "By voltage drop: The cables will be sized so that the voltage drop does not exceed 5% of the rated voltage of the supply from the origin of the installation.",
+    "position_path": "body/p[125]"
+  },
+  {
+    "id": "s00232",
+    "block_id": "b00132",
+    "text": "By the maximum impedance for operation of short-circuit and earth fault protection.",
+    "position_path": "body/p[126]"
+  },
+  {
+    "id": "s00233",
+    "block_id": "b00133",
+    "text": "Cable Raceways",
+    "position_path": "body/p[127]"
+  },
+  {
+    "id": "s00234",
+    "block_id": "b00134",
+    "text": "In general, cables erection shall be made with aerial conduits and cable trays. In case of underground duct banks were necessary, direct buried raceways in industrial areas shall be PVC coated extra heavy duty rigid steel conduit. Concrete encased raceways shall be PVC Conduit. Raceways installed below roadways shall be concrete encased.",
+    "position_path": "body/p[128]"
+  },
+  {
+    "id": "s00235",
+    "block_id": "b00135",
+    "text": "Cable trays shall not be used for outdoor applications.",
+    "position_path": "body/p[129]"
+  },
+  {
+    "id": "s00236",
+    "block_id": "b00136",
+    "text": "Cable trays shall be manufactured in accordance with IEC 61537. Trays shall be a continuous rigid support system designed to carry electrical cables, and shall be designed to withstand the total weight of the conductors supported in the tray.",
+    "position_path": "body/p[130]"
+  },
+  {
+    "id": "s00237",
+    "block_id": "b00137",
+    "text": "Cable trays shall be ladder type, aluminum with natural finish or steel with hot dipped galvanized finish.",
+    "position_path": "body/p[131]"
+  },
+  {
+    "id": "s00238",
+    "block_id": "b00138",
+    "text": "The trays and accessories will be built to be able to attach covers to those areas considered to be protected, and can be easily mounted with threaded metal screws.",
+    "position_path": "body/p[132]"
+  },
+  {
+    "id": "s00239",
+    "block_id": "b00139",
+    "text": "The trays will be connected to ground and with a perfect electrical continuity between the different sections.",
+    "position_path": "body/p[133]"
+  },
+  {
+    "id": "s00240",
+    "block_id": "b00140",
+    "text": "In zones with risk of falls of objects or mechanical damages, will be used covered trays.",
+    "position_path": "body/p[134]"
+  },
+  {
+    "id": "s00241",
+    "block_id": "b00141",
+    "text": "Cable trays shall be of the width and depth required to accommodate the installed cables plus a minimum of 20% spare capacity for future cable installation. Minimum depth shall be 100 mm. Rung spacing shall be adequate for support of installed cables but shall not exceed 230 mm.",
+    "position_path": "body/p[135]"
+  },
+  {
+    "id": "s00242",
+    "block_id": "b00142",
+    "text": "Cable trenches shall be of the width and depth required to accommodate the installed cables plus a minimum of 20% spare capacity for future cable installation.",
+    "position_path": "body/p[136]"
+  },
+  {
+    "id": "s00243",
+    "block_id": "b00143",
+    "text": "Cable trenches shall include removable covers to facilitate access to the cables. Covers shall be rated to withstand the environmental conditions.",
+    "position_path": "body/p[137]"
+  },
+  {
+    "id": "s00244",
+    "block_id": "b00144",
+    "text": "The electrical raceway types that are typically used for installation and protection of electrical wiring include the following:",
+    "position_path": "body/p[138]"
+  },
+  {
+    "id": "s00245",
+    "block_id": "b00145",
+    "text": "Rigid steel conduit shall conform to IEC 61386 and IEC 60981 for extra heavy duty electrical rigid steel conduits. Rigid steel conduit larger than Trade Size 6 shall not be used for routing the cables.",
+    "position_path": "body/p[139]"
+  },
+  {
+    "id": "s00246",
+    "block_id": "b00146",
+    "text": "Electrical Metallic Tubing. Electrical metallic tubing larger than Trade Size 2 shall not be used. Electrical metallic tubing shall generally be used for routing the cables for branch circuits, control circuits and signal circuits.",
+    "position_path": "body/p[140]"
+  },
+  {
+    "id": "s00247",
+    "block_id": "b00147",
+    "text": "Rigid non-metallic heavy wall conduit shall conform to IEC 61386. The conduits and fittings shall be made from suitable non-metallic material such as PVC that is resistant to moisture and chemical atmospheres.",
+    "position_path": "body/p[141]"
+  },
+  {
+    "id": "s00248",
+    "block_id": "b00148",
+    "text": "Flexible Metal Conduit shall conform to IEC 61386. Flexible metal conduit shall be used for connection between equipment that is subject to vibration such as motors or which requires movement for adjustment and permanent raceways or for connecting two parts of the building across an expansion joint.",
+    "position_path": "body/p[142]"
+  },
+  {
+    "id": "s00249",
+    "block_id": "b00149",
+    "text": "Conduit Fill:",
+    "position_path": "body/p[143]"
+  },
+  {
+    "id": "s00250",
+    "block_id": "b00150",
+    "text": "For a total of 1 conductor inside the electrical conduit, filling of conduit shall not exceed 53%.",
+    "position_path": "body/p[144]"
+  },
+  {
+    "id": "s00251",
+    "block_id": "b00151",
+    "text": "For a total of 2 conductors inside the electrical conduit, filling of conduit shall not exceed. 31%.",
+    "position_path": "body/p[145]"
+  },
+  {
+    "id": "s00252",
+    "block_id": "b00152",
+    "text": "For more than 2 conductors inside the electrical conduit, filling of conduit shall not exceed 40%.",
+    "position_path": "body/p[146]"
+  },
+  {
+    "id": "s00253",
+    "block_id": "b00153",
+    "text": "The wiring for outdoor lighting system (poles) will be routed in buried tubes, with manholes in each luminaire place and each 25 meters. In these cases, the cable routing for outdoor lighting will be made in general by tubes or ducts of polyethylene, corrugated externally and smooth internally. In tubes a 40% of reserve space will be left.",
+    "position_path": "body/p[147]"
+  },
+  {
+    "id": "s00254",
+    "block_id": "b00154",
+    "text": "In general, it will be procured that the MV power cables, the LV power cables and instrumentation cables do run by independent trays, conduits, buried ducts, and so on.",
+    "position_path": "body/p[148]"
+  },
+  {
+    "id": "s00255",
+    "block_id": "b00155",
+    "text": "For main tray runs (as far as practicable) distance between different cable tray levels shall be 300 mm measured from bottom to bottom. These separation distances may be smaller for short runs where cables enter cubicle or crossover or encounter an obstruction (e.g. pipe).",
+    "position_path": "body/p[149]"
+  },
+  {
+    "id": "s00256",
+    "block_id": "b00156",
+    "text": "6.4\tEarthing And Lightning Protection",
+    "position_path": "body/p[150]"
+  },
+  {
+    "id": "s00257",
+    "block_id": "b00157",
+    "text": "Earthing And Bonding",
+    "position_path": "body/p[151]"
+  },
+  {
+    "id": "s00258",
+    "block_id": "b00158",
+    "text": "SBC 401 Chapters 41 and 54 shall be used as a basis of design for the grounding system. Grounding calculations shall be conducted based on selected calculations method listed in IEEE 142, IEEE 80, or BS 7430. Soil resistivity values from the Geotechnical Investigation Report, which shall be used for the determination of the grounding calculations.",
+    "position_path": "body/p[152]"
+  },
+  {
+    "id": "s00259",
+    "block_id": "b00159",
+    "text": "Grounding calculations shall demonstrate that the calculated resistance does not exceed the maximum resistance allowed for the system.",
+    "position_path": "body/p[153]"
+  },
+  {
+    "id": "s00260",
+    "block_id": "b00160",
+    "text": "The maximum resistance to earth of the Plant shall be determined to provide a safe installation by limiting step and touch potentials and earth potential rise.",
+    "position_path": "body/p[154]"
+  },
+  {
+    "id": "s00261",
+    "block_id": "b00161",
+    "text": "An earthing copper grid system, supplemented by driven rods, shall be provided over the full extent of the site, and extended as necessary to limit touch and step potentials over the extent of the site including the perimeter fence. It shall be extended below the full area of the foundations and bonded to a welded reinforcing bar grid in the base concrete floor to minimise the touch and step potentials over the floors. Each concrete floor level shall include a similar reinforcing bar grid to minimise the step and touch potentials over the floor.",
+    "position_path": "body/p[155]"
+  },
+  {
+    "id": "s00262",
+    "block_id": "b00162",
+    "text": "All facilities shall be provided with grounding systems designed in accordance with the requirements of the latest SEC Standards and the SBC 401 Chapter 54.",
+    "position_path": "body/p[156]"
+  },
+  {
+    "id": "s00263",
+    "block_id": "b00163",
+    "text": "All electrical equipment (other than those forming part of an electric circuit), plant and metallic structures shall be bonded to the earthing system.",
+    "position_path": "body/p[157]"
+  },
+  {
+    "id": "s00264",
+    "block_id": "b00164",
+    "text": "Transformers and switchboards or assemblies containing switchgear or process equipment shall be provided with two or more earth terminals and each shall be connected to the earthing system.",
+    "position_path": "body/p[158]"
+  },
+  {
+    "id": "s00265",
+    "block_id": "b00165",
+    "text": "The earthing, bonding, buried grounding conductor and supplementary electrodes shall be adequate to withstand the maximum prospective system fault current.",
+    "position_path": "body/p[159]"
+  },
+  {
+    "id": "s00266",
+    "block_id": "b00166",
+    "text": "Lightning Protection System",
+    "position_path": "body/p[160]"
+  },
+  {
+    "id": "s00267",
+    "block_id": "b00167",
+    "text": "Lightning protection shall be considered for all facilities to protect them from damage and/or disruption caused by a lightning strike.",
+    "position_path": "body/p[161]"
+  },
+  {
+    "id": "s00268",
+    "block_id": "b00168",
+    "text": "EPC Contractor shall complete a lightning risk assessment in accordance with the latest SBC 401, Chapter 802 Code, and IEC Standard 62305 to summarize the associated risks and provide a recommendation regarding the need for this protective means for the facility. Where a lightning protection system is required, the components, features and installation shall be in accordance with the requirements of the latest SBC 401, Chapter 802. The design for the lightning protection system shall be closely coordinated with the grounding and surge protection provisions for each facility.",
+    "position_path": "body/p[162]"
+  },
+  {
+    "id": "s00269",
+    "block_id": "b00169",
+    "text": "The lightning system shall be bonded to the main power station primary earth system.",
+    "position_path": "body/p[163]"
+  },
+  {
+    "id": "s00270",
+    "block_id": "b00170",
+    "text": "工作接地",
+    "position_path": "body/p[164]"
+  },
+  {
+    "id": "s00271",
+    "block_id": "b00171",
+    "text": "低压供电系统工作接地类型为TN-C-S系统，对照明及车间内的检修电源箱等，采用三相五线制（TN-S）系统。",
+    "position_path": "body/p[165]"
+  },
+  {
+    "id": "s00272",
+    "block_id": "b00172",
+    "text": "保护接地",
+    "position_path": "body/p[166]"
+  },
+  {
+    "id": "s00273",
+    "block_id": "b00173",
+    "text": "对电气设备或电气装置的不带电金属部分和金属外壳均应接地。",
+    "position_path": "body/p[167]"
+  },
+  {
+    "id": "s00274",
+    "block_id": "b00174",
+    "text": "防止变电所的母线过电压的避雷器接地，要求接地点尽量靠近被保护设备。",
+    "position_path": "body/p[168]"
+  },
+  {
+    "id": "s00275",
+    "block_id": "b00175",
+    "text": "防静电接地",
+    "position_path": "body/p[169]"
+  },
+  {
+    "id": "s00276",
+    "block_id": "b00176",
+    "text": "对易燃气体及流体流经的金属管道，每隔一定的距离及在管道的分支处进行接地。",
+    "position_path": "body/p[170]"
+  },
+  {
+    "id": "s00277",
+    "block_id": "b00177",
+    "text": "自动化控制系统及检测设备工作接地",
+    "position_path": "body/p[171]"
+  },
+  {
+    "id": "s00278",
+    "block_id": "b00178",
+    "text": "对于自动化控制系统及检测设备的工作接地，应单独进行接地设计；电气设备单独进行接地设计；对控制系统逻辑接地及计算机系统单独进行接地设计，其接地线路采用放射式连接。其它的系统接地，其接地线路采用干线式连接。",
+    "position_path": "body/p[172]"
+  },
+  {
+    "id": "s00279",
+    "block_id": "b00179",
+    "text": "Instrumentation & Control",
+    "position_path": "body/p[173]"
+  },
+  {
+    "id": "s00280",
+    "block_id": "b00180",
+    "text": "7.1\t旋流池仪表",
+    "position_path": "body/p[174]"
+  },
+  {
+    "id": "s00281",
+    "block_id": "b00181",
+    "text": "装备水平及控制方式",
+    "position_path": "body/p[175]"
+  },
+  {
+    "id": "s00282",
+    "block_id": "b00182",
+    "text": "旋流池的检测及控制信号纳入仪电合一的PLM WTP 的PLC控制系统中，对于检测仪表相对集中又隔开一段距离的设施设远程I/O站，采取控制室集中监控的方案。",
+    "position_path": "body/p[176]"
+  },
+  {
+    "id": "s00283",
+    "block_id": "b00183",
+    "text": "主要检测、控制项目",
+    "position_path": "body/p[177]"
+  },
+  {
+    "id": "s00284",
+    "block_id": "b00184",
+    "text": "平流池供水泵组温度检测、压力检测、流量检测与累积",
+    "position_path": "body/p[178]"
+  },
+  {
+    "id": "s00285",
+    "block_id": "b00185",
+    "text": "平流池供水泵组高压电机轴承温度、定子温度检测",
+    "position_path": "body/p[179]"
+  },
+  {
+    "id": "s00286",
+    "block_id": "b00186",
+    "text": "冲渣水泵组温度检测、压力检测、流量检测与累积",
+    "position_path": "body/p[180]"
+  },
+  {
+    "id": "s00287",
+    "block_id": "b00187",
+    "text": "旋流池吸水井液位检测、报警、联锁",
+    "position_path": "body/p[181]"
+  },
+  {
+    "id": "s00288",
+    "block_id": "b00188",
+    "text": "立式长轴泵润滑水控制",
+    "position_path": "body/p[182]"
+  },
+  {
+    "id": "s00289",
+    "block_id": "b00189",
+    "text": "主要仪表的选型原则",
+    "position_path": "body/p[183]"
+  },
+  {
+    "id": "s00290",
+    "block_id": "b00190",
+    "text": "温度检测采用热电阻、热电偶或红外高温计；",
+    "position_path": "body/p[184]"
+  },
+  {
+    "id": "s00291",
+    "block_id": "b00191",
+    "text": "压力、差压变送器选用智能型二线制变送器，输出信号：4～20mA DC。差压变送器带三阀组；",
+    "position_path": "body/p[185]"
+  },
+  {
+    "id": "s00292",
+    "block_id": "b00192",
+    "text": "气体流量测量选用气体流量计或节流装置配差压变送器；",
+    "position_path": "body/p[186]"
+  },
+  {
+    "id": "s00293",
+    "block_id": "b00193",
+    "text": "液体流量测量采用电磁流量计；",
+    "position_path": "body/p[187]"
+  },
+  {
+    "id": "s00294",
+    "block_id": "b00194",
+    "text": "液位测量采用雷达液位计或超声波液位计；",
+    "position_path": "body/p[188]"
+  },
+  {
+    "id": "s00295",
+    "block_id": "b00195",
+    "text": "调节阀和切断阀：采用气动，或者电动执行机构，调节阀带阀位反馈；",
+    "position_path": "body/p[189]"
+  },
+  {
+    "id": "s00296",
+    "block_id": "b00196",
+    "text": "分析仪表采用先进、可靠的优质产品。",
+    "position_path": "body/p[190]"
+  },
+  {
+    "id": "s00297",
+    "block_id": "b00197",
+    "text": "旋流池仪表设备表",
+    "position_path": "body/p[191]"
+  },
+  {
+    "id": "s00298",
+    "block_id": "b00198",
+    "text": "表7-1 旋流池仪表设备配置表",
+    "position_path": "body/p[192]"
+  },
+  {
+    "id": "s00299",
+    "block_id": "b00199",
+    "text": "序号",
+    "position_path": "body/table[5]/row[0]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00300",
+    "block_id": "b00199",
+    "text": "设备名称",
+    "position_path": "body/table[5]/row[0]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00301",
+    "block_id": "b00199",
+    "text": "设备型号、规格及技术性能",
+    "position_path": "body/table[5]/row[0]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00302",
+    "block_id": "b00199",
+    "text": "单位",
+    "position_path": "body/table[5]/row[0]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00303",
+    "block_id": "b00199",
+    "text": "数量",
+    "position_path": "body/table[5]/row[0]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00304",
+    "block_id": "b00199",
+    "text": "支",
+    "position_path": "body/table[5]/row[1]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00305",
+    "block_id": "b00199",
+    "text": "支",
+    "position_path": "body/table[5]/row[2]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00306",
+    "block_id": "b00199",
+    "text": "压力变送器",
+    "position_path": "body/table[5]/row[3]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00307",
+    "block_id": "b00199",
+    "text": "台",
+    "position_path": "body/table[5]/row[3]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00308",
+    "block_id": "b00199",
+    "text": "压力变送器",
+    "position_path": "body/table[5]/row[4]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00309",
+    "block_id": "b00199",
+    "text": "台",
+    "position_path": "body/table[5]/row[4]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00310",
+    "block_id": "b00199",
+    "text": "电磁流量计",
+    "position_path": "body/table[5]/row[5]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00311",
+    "block_id": "b00199",
+    "text": "台",
+    "position_path": "body/table[5]/row[5]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00312",
+    "block_id": "b00199",
+    "text": "电磁流量计",
+    "position_path": "body/table[5]/row[6]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00313",
+    "block_id": "b00199",
+    "text": "台",
+    "position_path": "body/table[5]/row[6]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00314",
+    "block_id": "b00199",
+    "text": "液位计",
+    "position_path": "body/table[5]/row[7]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00315",
+    "block_id": "b00199",
+    "text": "台",
+    "position_path": "body/table[5]/row[7]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00316",
+    "block_id": "b00199",
+    "text": "切断阀（电动）",
+    "position_path": "body/table[5]/row[8]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00317",
+    "block_id": "b00199",
+    "text": "除盐水，DN25，PN10，管道材质：不锈钢",
+    "position_path": "body/table[5]/row[8]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00318",
+    "block_id": "b00199",
+    "text": "台",
+    "position_path": "body/table[5]/row[8]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00319",
+    "block_id": "b00199",
+    "text": "隔离配电器",
+    "position_path": "body/table[5]/row[9]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00320",
+    "block_id": "b00199",
+    "text": "台",
+    "position_path": "body/table[5]/row[9]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00321",
+    "block_id": "b00199",
+    "text": "仪表保护箱",
+    "position_path": "body/table[5]/row[10]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00322",
+    "block_id": "b00199",
+    "text": "台",
+    "position_path": "body/table[5]/row[10]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00323",
+    "block_id": "b00200",
+    "text": "7.2\t旋流池的控制系统",
+    "position_path": "body/p[193]"
+  },
+  {
+    "id": "s00324",
+    "block_id": "b00201",
+    "text": "旋流池主要设备的控制均设有集中操作、机旁手动操作。集中操作在PLM WTP Electrical Room内，采用PLC程序自动控制，电脑屏幕HMI显示，并可用鼠标进行操作。",
+    "position_path": "body/p[194]"
+  },
+  {
+    "id": "s00325",
+    "block_id": "b00202",
+    "text": "旋流池泵房内泵组的出水管上设流量、压力自动检测仪表；吸水井设有水位的自动检测仪表，旋流池内水泵根据水位变化自动启、停，当高水位时报警并启动备用泵，低水位时停泵，同时设有低液位报警。设备运行情况传送至水处理集中控制室HMI。",
+    "position_path": "body/p[195]"
+  },
+  {
+    "id": "s00326",
+    "block_id": "b00203",
+    "text": "冲渣泵组及平流沉淀池供水泵组各台水泵的出水管上设伸缩接头、止回阀、电动碟阀和手动蝶阀。出水总管设手动蝶阀、流量计。",
+    "position_path": "body/p[196]"
+  },
+  {
+    "id": "s00327",
+    "block_id": "b00204",
+    "text": "各泵组工作泵与备用泵自动联锁并互为备用，当工作泵发生故障时，备用泵自动投入使用。所有水泵均可在机旁手动操作，也可在操作室集中操作，当机旁手动操作时，集中操作失效。",
+    "position_path": "body/p[197]"
+  },
+  {
+    "id": "s00328",
+    "block_id": "b00206",
+    "text": "HVAC",
+    "position_path": "body/p[199]"
+  },
+  {
+    "id": "s00329",
+    "block_id": "b00207",
+    "text": "8.1\tBasic parameters for HVAC Engineering",
+    "position_path": "body/p[200]"
+  },
+  {
+    "id": "s00330",
+    "block_id": "b00208",
+    "text": "Parameter of outdoor air",
+    "position_path": "body/p[201]"
+  },
+  {
+    "id": "s00331",
+    "block_id": "b00210",
+    "text": "Parameter of Indoor ambient air",
+    "position_path": "body/p[203]"
+  },
+  {
+    "id": "s00332",
+    "block_id": "b00211",
+    "text": "Room Name",
+    "position_path": "body/table[6]/row[0]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00333",
+    "block_id": "b00211",
+    "text": "DB Temp  (℃)",
+    "position_path": "body/table[6]/row[0]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00334",
+    "block_id": "b00211",
+    "text": "DB Temp  (℃)",
+    "position_path": "body/table[6]/row[0]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00335",
+    "block_id": "b00211",
+    "text": "RH  (%)",
+    "position_path": "body/table[6]/row[0]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00336",
+    "block_id": "b00211",
+    "text": "RH  (%)",
+    "position_path": "body/table[6]/row[0]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00337",
+    "block_id": "b00211",
+    "text": "Ventilation",
+    "position_path": "body/table[6]/row[0]/cell[5]/p[0]"
+  },
+  {
+    "id": "s00338",
+    "block_id": "b00211",
+    "text": "Ventilation",
+    "position_path": "body/table[6]/row[0]/cell[6]/p[0]"
+  },
+  {
+    "id": "s00339",
+    "block_id": "b00211",
+    "text": "Pressure relative to atmosphere",
+    "position_path": "body/table[6]/row[0]/cell[7]/p[0]"
+  },
+  {
+    "id": "s00340",
+    "block_id": "b00211",
+    "text": "(Pa)",
+    "position_path": "body/table[6]/row[0]/cell[7]/p[1]"
+  },
+  {
+    "id": "s00341",
+    "block_id": "b00211",
+    "text": "Remark",
+    "position_path": "body/table[6]/row[0]/cell[8]/p[0]"
+  },
+  {
+    "id": "s00342",
+    "block_id": "b00211",
+    "text": "Room Name",
+    "position_path": "body/table[6]/row[1]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00343",
+    "block_id": "b00211",
+    "text": "Winter",
+    "position_path": "body/table[6]/row[1]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00344",
+    "block_id": "b00211",
+    "text": "Summer",
+    "position_path": "body/table[6]/row[1]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00345",
+    "block_id": "b00211",
+    "text": "Winter",
+    "position_path": "body/table[6]/row[1]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00346",
+    "block_id": "b00211",
+    "text": "Summer",
+    "position_path": "body/table[6]/row[1]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00347",
+    "block_id": "b00211",
+    "text": "L/S PER M2",
+    "position_path": "body/table[6]/row[1]/cell[5]/p[0]"
+  },
+  {
+    "id": "s00348",
+    "block_id": "b00211",
+    "text": "(m3/h)",
+    "position_path": "body/table[6]/row[1]/cell[5]/p[1]"
+  },
+  {
+    "id": "s00349",
+    "block_id": "b00211",
+    "text": "General",
+    "position_path": "body/table[6]/row[1]/cell[6]/p[0]"
+  },
+  {
+    "id": "s00350",
+    "block_id": "b00211",
+    "text": "(time/h)",
+    "position_path": "body/table[6]/row[1]/cell[6]/p[1]"
+  },
+  {
+    "id": "s00351",
+    "block_id": "b00211",
+    "text": "Pressure relative to atmosphere",
+    "position_path": "body/table[6]/row[1]/cell[7]/p[0]"
+  },
+  {
+    "id": "s00352",
+    "block_id": "b00211",
+    "text": "(Pa)",
+    "position_path": "body/table[6]/row[1]/cell[7]/p[1]"
+  },
+  {
+    "id": "s00353",
+    "block_id": "b00211",
+    "text": "Remark",
+    "position_path": "body/table[6]/row[1]/cell[8]/p[0]"
+  },
+  {
+    "id": "s00354",
+    "block_id": "b00211",
+    "text": "Scale Pit",
+    "position_path": "body/table[6]/row[2]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00355",
+    "block_id": "b00211",
+    "text": "NA",
+    "position_path": "body/table[6]/row[2]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00356",
+    "block_id": "b00211",
+    "text": "NA",
+    "position_path": "body/table[6]/row[2]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00357",
+    "block_id": "b00211",
+    "text": "NA",
+    "position_path": "body/table[6]/row[2]/cell[5]/p[0]"
+  },
+  {
+    "id": "s00358",
+    "block_id": "b00211",
+    "text": "NA",
+    "position_path": "body/table[6]/row[2]/cell[6]/p[0]"
+  },
+  {
+    "id": "s00359",
+    "block_id": "b00211",
+    "text": "NA",
+    "position_path": "body/table[6]/row[2]/cell[7]/p[0]"
+  },
+  {
+    "id": "s00360",
+    "block_id": "b00212",
+    "text": "8.2\t旋流池通风系统的设备配置",
+    "position_path": "body/p[204]"
+  },
+  {
+    "id": "s00361",
+    "block_id": "b00213",
+    "text": "旋流池泵站在水泵运行过程中，会产生大量余热，需设机械送风、机械排风系统来消除旋流池内的热量。旋流池泵站的送风采用送风机组，送风机组安装在泵站的屋顶外面，通过送风管道将室外的干净空气送至泵站内。旋流池泵站的排风采用屋顶轴流式风机，排风机安装在泵站的屋顶外面，通过屋顶上的吸风口抽取泵站内的热空气，排放至旋流池的室外。旋流池泵站的室内换气次数按照 20~22 次/h进行设计。",
+    "position_path": "body/p[205]"
+  },
+  {
+    "id": "s00362",
+    "block_id": "b00214",
+    "text": "旋流池辅助房间设有加药装置，为了保证人员进入辅助间后的空气质量，辅助间设置屋顶轴流式排风机1台，自然进风，机械强制排风。",
+    "position_path": "body/p[206]"
+  },
+  {
+    "id": "s00363",
+    "block_id": "b00215",
+    "text": "旋流池通风系统的设备配置如下.",
+    "position_path": "body/p[207]"
+  },
+  {
+    "id": "s00364",
+    "block_id": "b00216",
+    "text": "Table 8-1\tList of ventilation equipment for Scale Pit",
+    "position_path": "body/p[208]"
+  },
+  {
+    "id": "s00365",
+    "block_id": "b00217",
+    "text": "序号",
+    "position_path": "body/table[7]/row[0]/cell[0]/p[0]"
+  },
+  {
+    "id": "s00366",
+    "block_id": "b00217",
+    "text": "设备名称",
+    "position_path": "body/table[7]/row[0]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00367",
+    "block_id": "b00217",
+    "text": "设备型号、规格及技术性能",
+    "position_path": "body/table[7]/row[0]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00368",
+    "block_id": "b00217",
+    "text": "单位",
+    "position_path": "body/table[7]/row[0]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00369",
+    "block_id": "b00217",
+    "text": "数量",
+    "position_path": "body/table[7]/row[0]/cell[4]/p[0]"
+  },
+  {
+    "id": "s00370",
+    "block_id": "b00217",
+    "text": "备注",
+    "position_path": "body/table[7]/row[0]/cell[5]/p[0]"
+  },
+  {
+    "id": "s00371",
+    "block_id": "b00217",
+    "text": "送风机",
+    "position_path": "body/table[7]/row[1]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00372",
+    "block_id": "b00217",
+    "text": "风量：20000 m3/h，静压300Pa, N=5.5kW/400V, 带中效过滤及防砂装置",
+    "position_path": "body/table[7]/row[1]/cell[2]/p[0]"
+  },
+  {
+    "id": "s00373",
+    "block_id": "b00217",
+    "text": "台",
+    "position_path": "body/table[7]/row[1]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00374",
+    "block_id": "b00217",
+    "text": "屋顶轴流式排风机",
+    "position_path": "body/table[7]/row[2]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00375",
+    "block_id": "b00217",
+    "text": "台",
+    "position_path": "body/table[7]/row[2]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00376",
+    "block_id": "b00217",
+    "text": "屋顶轴流式排风机",
+    "position_path": "body/table[7]/row[3]/cell[1]/p[0]"
+  },
+  {
+    "id": "s00377",
+    "block_id": "b00217",
+    "text": "台",
+    "position_path": "body/table[7]/row[3]/cell[3]/p[0]"
+  },
+  {
+    "id": "s00378",
+    "block_id": "b00218",
+    "text": "通风风管采用镀锌钢板制作的矩形风管，厚度0.5~1.0mm。",
+    "position_path": "body/p[209]"
+  }
+]

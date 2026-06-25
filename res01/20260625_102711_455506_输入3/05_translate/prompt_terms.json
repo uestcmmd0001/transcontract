@@ -1,0 +1,7742 @@
+[
+  {
+    "request_id": "translate-00001",
+    "segment_id": "s00025",
+    "source_term": "流程",
+    "expected_target": "flowpath",
+    "glossary_rows": [
+      25678
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00001",
+    "segment_id": "s00025",
+    "source_term": "功能",
+    "expected_target": "function, operate",
+    "glossary_rows": [
+      9663
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00002",
+    "segment_id": "s00026",
+    "source_term": "组成",
+    "expected_target": "composition",
+    "glossary_rows": [
+      12298
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00002",
+    "segment_id": "s00026",
+    "source_term": "脱水",
+    "expected_target": "Judge dewatering",
+    "glossary_rows": [
+      23620
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "厚板",
+    "expected_target": "heavy plate",
+    "glossary_rows": [
+      2922
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "主厂房",
+    "expected_target": "mainpower house",
+    "glossary_rows": [
+      13876
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "轧线",
+    "expected_target": "pass line",
+    "glossary_rows": [
+      7555
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "使用",
+    "expected_target": "usage",
+    "glossary_rows": [
+      16015
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "通过",
+    "expected_target": "pass",
+    "glossary_rows": [
+      10484
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "轧线",
+    "expected_target": "pass line",
+    "glossary_rows": [
+      7555
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "基础",
+    "expected_target": "foundation",
+    "glossary_rows": [
+      9644
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "冲渣沟",
+    "expected_target": "slag slurry runner",
+    "glossary_rows": [
+      1533
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "颗粒",
+    "expected_target": "granular activated carbon adsorption tank",
+    "glossary_rows": [
+      23849
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "氧化铁皮",
+    "expected_target": "scale",
+    "glossary_rows": [
+      21452
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "沉淀",
+    "expected_target": "sedimentation",
+    "glossary_rows": [
+      23591
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "沉积",
+    "expected_target": "deposit",
+    "glossary_rows": [
+      3520
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "上升",
+    "expected_target": "raise",
+    "glossary_rows": [
+      16936
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "沉淀",
+    "expected_target": "sedimentation",
+    "glossary_rows": [
+      23591
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "沉淀",
+    "expected_target": "sedimentation",
+    "glossary_rows": [
+      23591
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "颗粒",
+    "expected_target": "granular activated carbon adsorption tank",
+    "glossary_rows": [
+      23849
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "氧化铁皮",
+    "expected_target": "scale",
+    "glossary_rows": [
+      21452
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "沉淀",
+    "expected_target": "sedimentation",
+    "glossary_rows": [
+      23591
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "溢流",
+    "expected_target": "overflow",
+    "glossary_rows": [
+      21511
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "轧机",
+    "expected_target": "rollingmill",
+    "glossary_rows": [
+      2821
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "水处理",
+    "expected_target": "water treatment",
+    "glossary_rows": [
+      11638
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "平流沉淀池",
+    "expected_target": "horizontalflowsedimentation tank",
+    "glossary_rows": [
+      23690
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "处理",
+    "expected_target": "handle",
+    "glossary_rows": [
+      17178
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "一部分",
+    "expected_target": "fraction",
+    "glossary_rows": [
+      40671
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "厚板",
+    "expected_target": "heavy plate",
+    "glossary_rows": [
+      2922
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "主厂房",
+    "expected_target": "mainpower house",
+    "glossary_rows": [
+      13876
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "轧线",
+    "expected_target": "pass line",
+    "glossary_rows": [
+      7555
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "冲渣沟",
+    "expected_target": "slag slurry runner",
+    "glossary_rows": [
+      1533
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "冲渣沟",
+    "expected_target": "slag slurry runner",
+    "glossary_rows": [
+      1533
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "氧化铁皮",
+    "expected_target": "scale",
+    "glossary_rows": [
+      21452
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00003",
+    "segment_id": "s00027",
+    "source_term": "吸水井",
+    "expected_target": "inletwell, wet well",
+    "glossary_rows": [
+      39898
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "回收",
+    "expected_target": "recovery",
+    "glossary_rows": [
+      19926
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "通过",
+    "expected_target": "pass",
+    "glossary_rows": [
+      10484
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "油泵",
+    "expected_target": "oilpump",
+    "glossary_rows": [
+      21524
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "废油",
+    "expected_target": "wasteoil",
+    "glossary_rows": [
+      29651
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "通过",
+    "expected_target": "pass",
+    "glossary_rows": [
+      10484
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "外部",
+    "expected_target": "external",
+    "glossary_rows": [
+      16597
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "炼油厂",
+    "expected_target": "refinery",
+    "glossary_rows": [
+      36514
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "回收",
+    "expected_target": "recovery",
+    "glossary_rows": [
+      19926
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "处理",
+    "expected_target": "handle",
+    "glossary_rows": [
+      17178
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00004",
+    "segment_id": "s00028",
+    "source_term": "汽车",
+    "expected_target": "motocar, automobile",
+    "glossary_rows": [
+      38088
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "氧化铁皮",
+    "expected_target": "scale",
+    "glossary_rows": [
+      21452
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "通过",
+    "expected_target": "pass",
+    "glossary_rows": [
+      10484
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "抓斗吊",
+    "expected_target": "grab crane",
+    "glossary_rows": [
+      184
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "桥式起重机",
+    "expected_target": "antry crane",
+    "glossary_rows": [
+      25908
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "脱水",
+    "expected_target": "Judge dewatering",
+    "glossary_rows": [
+      23620
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "脱水",
+    "expected_target": "Judge dewatering",
+    "glossary_rows": [
+      23620
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "脱水",
+    "expected_target": "Judge dewatering",
+    "glossary_rows": [
+      23620
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "氧化铁皮",
+    "expected_target": "scale",
+    "glossary_rows": [
+      21452
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "通过",
+    "expected_target": "pass",
+    "glossary_rows": [
+      10484
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "回收",
+    "expected_target": "recovery",
+    "glossary_rows": [
+      19926
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "利用",
+    "expected_target": "productivity",
+    "glossary_rows": [
+      1411
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00005",
+    "segment_id": "s00029",
+    "source_term": "汽车",
+    "expected_target": "motocar, automobile",
+    "glossary_rows": [
+      38088
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00006",
+    "segment_id": "s00030",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00006",
+    "segment_id": "s00030",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00006",
+    "segment_id": "s00030",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00006",
+    "segment_id": "s00030",
+    "source_term": "水质",
+    "expected_target": "water quality",
+    "glossary_rows": [
+      23550
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00007",
+    "segment_id": "s00031",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00007",
+    "segment_id": "s00031",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00007",
+    "segment_id": "s00031",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00007",
+    "segment_id": "s00031",
+    "source_term": "污染",
+    "expected_target": "pollution",
+    "glossary_rows": [
+      14641
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00007",
+    "segment_id": "s00031",
+    "source_term": "氧化铁皮",
+    "expected_target": "scale",
+    "glossary_rows": [
+      21452
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00007",
+    "segment_id": "s00031",
+    "source_term": "水质",
+    "expected_target": "water quality",
+    "glossary_rows": [
+      23550
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00008",
+    "segment_id": "s00032",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00008",
+    "segment_id": "s00032",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00008",
+    "segment_id": "s00032",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00008",
+    "segment_id": "s00032",
+    "source_term": "水质",
+    "expected_target": "water quality",
+    "glossary_rows": [
+      23550
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00008",
+    "segment_id": "s00049",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00008",
+    "segment_id": "s00049",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00009",
+    "segment_id": "s00050",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00009",
+    "segment_id": "s00050",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00009",
+    "segment_id": "s00050",
+    "source_term": "项目",
+    "expected_target": "project",
+    "glossary_rows": [
+      14807
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00010",
+    "segment_id": "s00032",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00010",
+    "segment_id": "s00032",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00010",
+    "segment_id": "s00032",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00010",
+    "segment_id": "s00032",
+    "source_term": "水质",
+    "expected_target": "water quality",
+    "glossary_rows": [
+      23550
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00011",
+    "segment_id": "s00051",
+    "source_term": "冲渣沟",
+    "expected_target": "slag slurry runner",
+    "glossary_rows": [
+      1533
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00011",
+    "segment_id": "s00051",
+    "source_term": "冲渣",
+    "expected_target": "flushingcinder",
+    "glossary_rows": [
+      9562
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00012",
+    "segment_id": "s00049",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00012",
+    "segment_id": "s00049",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00013",
+    "segment_id": "s00052",
+    "source_term": "轧线",
+    "expected_target": "pass line",
+    "glossary_rows": [
+      7555
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00013",
+    "segment_id": "s00052",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00013",
+    "segment_id": "s00052",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00013",
+    "segment_id": "s00052",
+    "source_term": "冷却",
+    "expected_target": "cooling",
+    "glossary_rows": [
+      9085
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00013",
+    "segment_id": "s00052",
+    "source_term": "用水量",
+    "expected_target": "water consumption",
+    "glossary_rows": [
+      23519
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00014",
+    "segment_id": "s00053",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00014",
+    "segment_id": "s00053",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00014",
+    "segment_id": "s00053",
+    "source_term": "用水量",
+    "expected_target": "water consumption",
+    "glossary_rows": [
+      23519
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00014",
+    "segment_id": "s00053",
+    "source_term": "要求",
+    "expected_target": "requirements",
+    "glossary_rows": [
+      15019
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00015",
+    "segment_id": "s00054",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00015",
+    "segment_id": "s00054",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00015",
+    "segment_id": "s00054",
+    "source_term": "用水量",
+    "expected_target": "water consumption",
+    "glossary_rows": [
+      23519
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00015",
+    "segment_id": "s00054",
+    "source_term": "要求",
+    "expected_target": "requirements",
+    "glossary_rows": [
+      15019
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00015",
+    "segment_id": "s00057",
+    "source_term": "用水量",
+    "expected_target": "water consumption",
+    "glossary_rows": [
+      23519
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00015",
+    "segment_id": "s00055",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00016",
+    "segment_id": "s00059",
+    "source_term": "供水",
+    "expected_target": "water supply",
+    "glossary_rows": [
+      33752
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00016",
+    "segment_id": "s00059",
+    "source_term": "压力",
+    "expected_target": "pressure",
+    "glossary_rows": [
+      10594
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00016",
+    "segment_id": "s00060",
+    "source_term": "供水温度",
+    "expected_target": "supplu water temperature",
+    "glossary_rows": [
+      25368
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00017",
+    "segment_id": "s00054",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00017",
+    "segment_id": "s00054",
+    "source_term": "冷却水",
+    "expected_target": "cooling water",
+    "glossary_rows": [
+      9217
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00017",
+    "segment_id": "s00054",
+    "source_term": "用水量",
+    "expected_target": "water consumption",
+    "glossary_rows": [
+      23519
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00017",
+    "segment_id": "s00054",
+    "source_term": "要求",
+    "expected_target": "requirements",
+    "glossary_rows": [
+      15019
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00018",
+    "segment_id": "s00059",
+    "source_term": "供水",
+    "expected_target": "water supply",
+    "glossary_rows": [
+      33752
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00018",
+    "segment_id": "s00059",
+    "source_term": "压力",
+    "expected_target": "pressure",
+    "glossary_rows": [
+      10594
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00019",
+    "segment_id": "s00055",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00020",
+    "segment_id": "s00060",
+    "source_term": "供水温度",
+    "expected_target": "supplu water temperature",
+    "glossary_rows": [
+      25368
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00021",
+    "segment_id": "s00057",
+    "source_term": "用水量",
+    "expected_target": "water consumption",
+    "glossary_rows": [
+      23519
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00022",
+    "segment_id": "s00063",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00022",
+    "segment_id": "s00065",
+    "source_term": "备注",
+    "expected_target": "remark",
+    "glossary_rows": [
+      15009
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00022",
+    "segment_id": "s00066",
+    "source_term": "轧线",
+    "expected_target": "pass line",
+    "glossary_rows": [
+      7555
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00022",
+    "segment_id": "s00066",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00022",
+    "segment_id": "s00066",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00022",
+    "segment_id": "s00066",
+    "source_term": "冷却",
+    "expected_target": "cooling",
+    "glossary_rows": [
+      9085
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00023",
+    "segment_id": "s00069",
+    "source_term": "冲渣沟",
+    "expected_target": "slag slurry runner",
+    "glossary_rows": [
+      1533
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00023",
+    "segment_id": "s00069",
+    "source_term": "冲渣",
+    "expected_target": "flushingcinder",
+    "glossary_rows": [
+      9562
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00024",
+    "segment_id": "s00063",
+    "source_term": "回水",
+    "expected_target": "backwater",
+    "glossary_rows": [
+      8652
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00025",
+    "segment_id": "s00065",
+    "source_term": "备注",
+    "expected_target": "remark",
+    "glossary_rows": [
+      15009
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00026",
+    "segment_id": "s00066",
+    "source_term": "轧线",
+    "expected_target": "pass line",
+    "glossary_rows": [
+      7555
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00026",
+    "segment_id": "s00066",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00026",
+    "segment_id": "s00066",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00026",
+    "segment_id": "s00066",
+    "source_term": "冷却",
+    "expected_target": "cooling",
+    "glossary_rows": [
+      9085
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00027",
+    "segment_id": "s00069",
+    "source_term": "冲渣沟",
+    "expected_target": "slag slurry runner",
+    "glossary_rows": [
+      1533
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00027",
+    "segment_id": "s00069",
+    "source_term": "冲渣",
+    "expected_target": "flushingcinder",
+    "glossary_rows": [
+      9562
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00028",
+    "segment_id": "s00074",
+    "source_term": "脱水",
+    "expected_target": "Judge dewatering",
+    "glossary_rows": [
+      23620
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00029",
+    "segment_id": "s00076",
+    "source_term": "直径",
+    "expected_target": "diameter",
+    "glossary_rows": [
+      7661
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00029",
+    "segment_id": "s00076",
+    "source_term": "水泵",
+    "expected_target": "water pump",
+    "glossary_rows": [
+      10642
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00030",
+    "segment_id": "s00077",
+    "source_term": "冲渣水",
+    "expected_target": "granulating water",
+    "glossary_rows": [
+      1228
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00030",
+    "segment_id": "s00077",
+    "source_term": "备用",
+    "expected_target": "stand by",
+    "glossary_rows": [
+      11280
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00031",
+    "segment_id": "s00078",
+    "source_term": "平流沉淀池",
+    "expected_target": "horizontalflowsedimentation tank",
+    "glossary_rows": [
+      23690
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00031",
+    "segment_id": "s00078",
+    "source_term": "供水",
+    "expected_target": "water supply",
+    "glossary_rows": [
+      33752
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00031",
+    "segment_id": "s00078",
+    "source_term": "备用",
+    "expected_target": "stand by",
+    "glossary_rows": [
+      11280
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00032",
+    "segment_id": "s00079",
+    "source_term": "回收",
+    "expected_target": "recovery",
+    "glossary_rows": [
+      19926
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00032",
+    "segment_id": "s00079",
+    "source_term": "废油",
+    "expected_target": "wasteoil",
+    "glossary_rows": [
+      29651
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00032",
+    "segment_id": "s00079",
+    "source_term": "通过",
+    "expected_target": "pass",
+    "glossary_rows": [
+      10484
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00032",
+    "segment_id": "s00079",
+    "source_term": "油泵",
+    "expected_target": "oilpump",
+    "glossary_rows": [
+      21524
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00032",
+    "segment_id": "s00079",
+    "source_term": "废油",
+    "expected_target": "wasteoil",
+    "glossary_rows": [
+      29651
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00033",
+    "segment_id": "s00080",
+    "source_term": "抓斗吊",
+    "expected_target": "grab crane",
+    "glossary_rows": [
+      184
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00033",
+    "segment_id": "s00080",
+    "source_term": "桥式起重机",
+    "expected_target": "antry crane",
+    "glossary_rows": [
+      25908
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00033",
+    "segment_id": "s00080",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00034",
+    "segment_id": "s00081",
+    "source_term": "脱水",
+    "expected_target": "Judge dewatering",
+    "glossary_rows": [
+      23620
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00035",
+    "segment_id": "s00082",
+    "source_term": "脱水",
+    "expected_target": "Judge dewatering",
+    "glossary_rows": [
+      23620
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00035",
+    "segment_id": "s00082",
+    "source_term": "氧化铁皮",
+    "expected_target": "scale",
+    "glossary_rows": [
+      21452
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00035",
+    "segment_id": "s00082",
+    "source_term": "脱水",
+    "expected_target": "Judge dewatering",
+    "glossary_rows": [
+      23620
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00035",
+    "segment_id": "s00082",
+    "source_term": "脱水",
+    "expected_target": "Judge dewatering",
+    "glossary_rows": [
+      23620
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00035",
+    "segment_id": "s00082",
+    "source_term": "氧化铁皮",
+    "expected_target": "scale",
+    "glossary_rows": [
+      21452
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00036",
+    "segment_id": "s00084",
+    "source_term": "废油收集箱",
+    "expected_target": "oilcollection tank",
+    "glossary_rows": [
+      24766
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00036",
+    "segment_id": "s00084",
+    "source_term": "楼梯间",
+    "expected_target": "stairwell",
+    "glossary_rows": [
+      36699
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00037",
+    "segment_id": "s00086",
+    "source_term": "建筑物",
+    "expected_target": "buildings",
+    "glossary_rows": [
+      35320
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00038",
+    "segment_id": "s00089",
+    "source_term": "名称",
+    "expected_target": "name",
+    "glossary_rows": [
+      16763
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00038",
+    "segment_id": "s00090",
+    "source_term": "长度",
+    "expected_target": "length",
+    "glossary_rows": [
+      3479
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00038",
+    "segment_id": "s00088",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00039",
+    "segment_id": "s00091",
+    "source_term": "跨度",
+    "expected_target": "span",
+    "glossary_rows": [
+      36171
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00039",
+    "segment_id": "s00093",
+    "source_term": "高度",
+    "expected_target": "height",
+    "glossary_rows": [
+      4604
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00039",
+    "segment_id": "s00094",
+    "source_term": "面积",
+    "expected_target": "area",
+    "glossary_rows": [
+      37085
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00040",
+    "segment_id": "s00091",
+    "source_term": "跨度",
+    "expected_target": "span",
+    "glossary_rows": [
+      36171
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00041",
+    "segment_id": "s00088",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00042",
+    "segment_id": "s00089",
+    "source_term": "名称",
+    "expected_target": "name",
+    "glossary_rows": [
+      16763
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00043",
+    "segment_id": "s00093",
+    "source_term": "高度",
+    "expected_target": "height",
+    "glossary_rows": [
+      4604
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00044",
+    "segment_id": "s00090",
+    "source_term": "长度",
+    "expected_target": "length",
+    "glossary_rows": [
+      3479
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00045",
+    "segment_id": "s00094",
+    "source_term": "面积",
+    "expected_target": "area",
+    "glossary_rows": [
+      37085
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00046",
+    "segment_id": "s00097",
+    "source_term": "合计",
+    "expected_target": "total",
+    "glossary_rows": [
+      808
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00046",
+    "segment_id": "s00098",
+    "source_term": "建筑设计",
+    "expected_target": "architectural design",
+    "glossary_rows": [
+      35305
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00046",
+    "segment_id": "s00098",
+    "source_term": "方案",
+    "expected_target": "scheme, draft",
+    "glossary_rows": [
+      32698
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00047",
+    "segment_id": "s00099",
+    "source_term": "单层建筑",
+    "expected_target": "single-story building",
+    "glossary_rows": [
+      31677
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00047",
+    "segment_id": "s00099",
+    "source_term": "高度",
+    "expected_target": "height",
+    "glossary_rows": [
+      4604
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00047",
+    "segment_id": "s00099",
+    "source_term": "轴线",
+    "expected_target": "axis,centerline",
+    "glossary_rows": [
+      8610
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00047",
+    "segment_id": "s00099",
+    "source_term": "尺寸",
+    "expected_target": "dimension,gauge",
+    "glossary_rows": [
+      9329
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00047",
+    "segment_id": "s00099",
+    "source_term": "高差",
+    "expected_target": "difference in elevation, difference of elevation",
+    "glossary_rows": [
+      33466
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "钢筋混凝土",
+    "expected_target": "reinforced concrete",
+    "glossary_rows": [
+      10009
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "框架结构",
+    "expected_target": "frame construction",
+    "glossary_rows": [
+      5507
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "屋面",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39800
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "钢筋混凝土",
+    "expected_target": "reinforced concrete",
+    "glossary_rows": [
+      10009
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "屋面",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39800
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "面层",
+    "expected_target": "recoating",
+    "glossary_rows": [
+      5873
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "保温层",
+    "expected_target": "insulatinglayer",
+    "glossary_rows": [
+      24531
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "卷材",
+    "expected_target": "coiled material",
+    "glossary_rows": [
+      5320
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "防水",
+    "expected_target": "water proof",
+    "glossary_rows": [
+      17602
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "外墙",
+    "expected_target": "outwall",
+    "glossary_rows": [
+      21239
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "白色",
+    "expected_target": "white",
+    "glossary_rows": [
+      16153
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "金属",
+    "expected_target": "metal",
+    "glossary_rows": [
+      10237
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "中空玻璃",
+    "expected_target": "glazingglass",
+    "glossary_rows": [
+      41661
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "铝合金窗",
+    "expected_target": "aluminumalloy window",
+    "glossary_rows": [
+      36792
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "屋面",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39800
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "雨水",
+    "expected_target": "recurrence interval for stormsewer design",
+    "glossary_rows": [
+      23773
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00048",
+    "segment_id": "s00100",
+    "source_term": "雨水",
+    "expected_target": "recurrence interval for stormsewer design",
+    "glossary_rows": [
+      23773
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00049",
+    "segment_id": "s00097",
+    "source_term": "合计",
+    "expected_target": "total",
+    "glossary_rows": [
+      808
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00050",
+    "segment_id": "s00101",
+    "source_term": "地面",
+    "expected_target": "ground",
+    "glossary_rows": [
+      9762
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00050",
+    "segment_id": "s00101",
+    "source_term": "地面",
+    "expected_target": "ground",
+    "glossary_rows": [
+      9762
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00050",
+    "segment_id": "s00101",
+    "source_term": "顶棚",
+    "expected_target": "ceilings",
+    "glossary_rows": [
+      32331
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00050",
+    "segment_id": "s00101",
+    "source_term": "喷涂",
+    "expected_target": "spray-painting",
+    "glossary_rows": [
+      15437
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00050",
+    "segment_id": "s00101",
+    "source_term": "面层",
+    "expected_target": "recoating",
+    "glossary_rows": [
+      5873
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00050",
+    "segment_id": "s00101",
+    "source_term": "细石混凝土",
+    "expected_target": "pea gravel concrete, fineaggregate concrete",
+    "glossary_rows": [
+      39976
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00050",
+    "segment_id": "s00101",
+    "source_term": "涂料",
+    "expected_target": "coating mixture, coating material",
+    "glossary_rows": [
+      39383
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00051",
+    "segment_id": "s00098",
+    "source_term": "建筑设计",
+    "expected_target": "architectural design",
+    "glossary_rows": [
+      35305
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00051",
+    "segment_id": "s00098",
+    "source_term": "方案",
+    "expected_target": "scheme, draft",
+    "glossary_rows": [
+      32698
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00052",
+    "segment_id": "s00102",
+    "source_term": "建筑设计",
+    "expected_target": "architectural design",
+    "glossary_rows": [
+      35305
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00052",
+    "segment_id": "s00102",
+    "source_term": "方案",
+    "expected_target": "scheme, draft",
+    "glossary_rows": [
+      32698
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00053",
+    "segment_id": "s00103",
+    "source_term": "单层建筑",
+    "expected_target": "single-story building",
+    "glossary_rows": [
+      31677
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00053",
+    "segment_id": "s00103",
+    "source_term": "高度",
+    "expected_target": "height",
+    "glossary_rows": [
+      4604
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00053",
+    "segment_id": "s00103",
+    "source_term": "轴线",
+    "expected_target": "axis,centerline",
+    "glossary_rows": [
+      8610
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00053",
+    "segment_id": "s00103",
+    "source_term": "尺寸",
+    "expected_target": "dimension,gauge",
+    "glossary_rows": [
+      9329
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00053",
+    "segment_id": "s00103",
+    "source_term": "高差",
+    "expected_target": "difference in elevation, difference of elevation",
+    "glossary_rows": [
+      33466
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "钢筋混凝土",
+    "expected_target": "reinforced concrete",
+    "glossary_rows": [
+      10009
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "框架结构",
+    "expected_target": "frame construction",
+    "glossary_rows": [
+      5507
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "屋面",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39800
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "钢筋混凝土",
+    "expected_target": "reinforced concrete",
+    "glossary_rows": [
+      10009
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "屋面",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39800
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "面层",
+    "expected_target": "recoating",
+    "glossary_rows": [
+      5873
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "保温层",
+    "expected_target": "insulatinglayer",
+    "glossary_rows": [
+      24531
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "卷材",
+    "expected_target": "coiled material",
+    "glossary_rows": [
+      5320
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "防水",
+    "expected_target": "water proof",
+    "glossary_rows": [
+      17602
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "外墙",
+    "expected_target": "outwall",
+    "glossary_rows": [
+      21239
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "白色",
+    "expected_target": "white",
+    "glossary_rows": [
+      16153
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "金属",
+    "expected_target": "metal",
+    "glossary_rows": [
+      10237
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "中空玻璃",
+    "expected_target": "glazingglass",
+    "glossary_rows": [
+      41661
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "铝合金窗",
+    "expected_target": "aluminumalloy window",
+    "glossary_rows": [
+      36792
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "屋面",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39800
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "雨水",
+    "expected_target": "recurrence interval for stormsewer design",
+    "glossary_rows": [
+      23773
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00054",
+    "segment_id": "s00104",
+    "source_term": "雨水",
+    "expected_target": "recurrence interval for stormsewer design",
+    "glossary_rows": [
+      23773
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00055",
+    "segment_id": "s00105",
+    "source_term": "地面",
+    "expected_target": "ground",
+    "glossary_rows": [
+      9762
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00055",
+    "segment_id": "s00105",
+    "source_term": "地面",
+    "expected_target": "ground",
+    "glossary_rows": [
+      9762
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00055",
+    "segment_id": "s00105",
+    "source_term": "内墙",
+    "expected_target": "insidewall",
+    "glossary_rows": [
+      20587
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00055",
+    "segment_id": "s00105",
+    "source_term": "顶棚",
+    "expected_target": "ceilings",
+    "glossary_rows": [
+      32331
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00055",
+    "segment_id": "s00105",
+    "source_term": "喷涂",
+    "expected_target": "spray-painting",
+    "glossary_rows": [
+      15437
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00055",
+    "segment_id": "s00105",
+    "source_term": "面层",
+    "expected_target": "recoating",
+    "glossary_rows": [
+      5873
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00055",
+    "segment_id": "s00105",
+    "source_term": "细石混凝土",
+    "expected_target": "pea gravel concrete, fineaggregate concrete",
+    "glossary_rows": [
+      39976
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00055",
+    "segment_id": "s00105",
+    "source_term": "涂料",
+    "expected_target": "coating mixture, coating material",
+    "glossary_rows": [
+      39383
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00056",
+    "segment_id": "s00107",
+    "source_term": "钢筋混凝土结构",
+    "expected_target": "reinforced concretestructure",
+    "glossary_rows": [
+      33356
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00056",
+    "segment_id": "s00107",
+    "source_term": "布置图",
+    "expected_target": "arrangement drawing",
+    "glossary_rows": [
+      8580
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00056",
+    "segment_id": "s00107",
+    "source_term": "方案",
+    "expected_target": "scheme, draft",
+    "glossary_rows": [
+      32698
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00057",
+    "segment_id": "s00108",
+    "source_term": "吊车",
+    "expected_target": "crane",
+    "glossary_rows": [
+      105
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00057",
+    "segment_id": "s00108",
+    "source_term": "栈桥",
+    "expected_target": "gallery",
+    "glossary_rows": [
+      178
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00057",
+    "segment_id": "s00108",
+    "source_term": "混凝土结构",
+    "expected_target": "concretestructure",
+    "glossary_rows": [
+      34816
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00057",
+    "segment_id": "s00108",
+    "source_term": "吊车梁",
+    "expected_target": "crane beam",
+    "glossary_rows": [
+      25191
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00057",
+    "segment_id": "s00108",
+    "source_term": "柱间支撑",
+    "expected_target": "portal bracing between columns",
+    "glossary_rows": [
+      41857
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00057",
+    "segment_id": "s00108",
+    "source_term": "钢结构",
+    "expected_target": "steel structure",
+    "glossary_rows": [
+      8905
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00057",
+    "segment_id": "s00108",
+    "source_term": "栈桥",
+    "expected_target": "gallery",
+    "glossary_rows": [
+      178
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00057",
+    "segment_id": "s00108",
+    "source_term": "布置图",
+    "expected_target": "arrangement drawing",
+    "glossary_rows": [
+      8580
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00057",
+    "segment_id": "s00108",
+    "source_term": "柱基础",
+    "expected_target": "columnfoundation, column footing, pilefoundation",
+    "glossary_rows": [
+      41853
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00057",
+    "segment_id": "s00108",
+    "source_term": "独立基础",
+    "expected_target": "individualfoundation, isolatedfoundation, pad foundation",
+    "glossary_rows": [
+      32435
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00058",
+    "segment_id": "s00110",
+    "source_term": "机械",
+    "expected_target": "machinery",
+    "glossary_rows": [
+      13851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00058",
+    "segment_id": "s00110",
+    "source_term": "设备组",
+    "expected_target": "device group",
+    "glossary_rows": [
+      12574
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00058",
+    "segment_id": "s00110",
+    "source_term": "阀门",
+    "expected_target": "valve",
+    "glossary_rows": [
+      426
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00058",
+    "segment_id": "s00110",
+    "source_term": "回收",
+    "expected_target": "recovery",
+    "glossary_rows": [
+      19926
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00058",
+    "segment_id": "s00110",
+    "source_term": "加药装置",
+    "expected_target": "dosing device",
+    "glossary_rows": [
+      20018
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00058",
+    "segment_id": "s00110",
+    "source_term": "吊车",
+    "expected_target": "crane",
+    "glossary_rows": [
+      105
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00058",
+    "segment_id": "s00110",
+    "source_term": "电动葫芦",
+    "expected_target": "electric hoist",
+    "glossary_rows": [
+      550
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00058",
+    "segment_id": "s00110",
+    "source_term": "设备组",
+    "expected_target": "device group",
+    "glossary_rows": [
+      12574
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00058",
+    "segment_id": "s00110",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00058",
+    "segment_id": "s00110",
+    "source_term": "性能",
+    "expected_target": "property",
+    "glossary_rows": [
+      14819
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00059",
+    "segment_id": "s00111",
+    "source_term": "给排水",
+    "expected_target": "water supply and sewerage",
+    "glossary_rows": [
+      33601
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00059",
+    "segment_id": "s00111",
+    "source_term": "设备表",
+    "expected_target": "equipment list",
+    "glossary_rows": [
+      16588
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00059",
+    "segment_id": "s00113",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00059",
+    "segment_id": "s00113",
+    "source_term": "材料",
+    "expected_target": "material",
+    "glossary_rows": [
+      13918
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00059",
+    "segment_id": "s00113",
+    "source_term": "名称",
+    "expected_target": "name",
+    "glossary_rows": [
+      16763
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00059",
+    "segment_id": "s00114",
+    "source_term": "单位",
+    "expected_target": "unit",
+    "glossary_rows": [
+      11501
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00059",
+    "segment_id": "s00112",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00060",
+    "segment_id": "s00116",
+    "source_term": "型号",
+    "expected_target": "type",
+    "glossary_rows": [
+      805
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00060",
+    "segment_id": "s00116",
+    "source_term": "规格",
+    "expected_target": "specification",
+    "glossary_rows": [
+      17650
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00060",
+    "segment_id": "s00115",
+    "source_term": "数量",
+    "expected_target": "number",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00061",
+    "segment_id": "s00111",
+    "source_term": "给排水",
+    "expected_target": "water supply and sewerage",
+    "glossary_rows": [
+      33601
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00061",
+    "segment_id": "s00111",
+    "source_term": "设备表",
+    "expected_target": "equipment list",
+    "glossary_rows": [
+      16588
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00062",
+    "segment_id": "s00115",
+    "source_term": "数量",
+    "expected_target": "number",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00063",
+    "segment_id": "s00112",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00064",
+    "segment_id": "s00116",
+    "source_term": "型号",
+    "expected_target": "type",
+    "glossary_rows": [
+      805
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00064",
+    "segment_id": "s00116",
+    "source_term": "规格",
+    "expected_target": "specification",
+    "glossary_rows": [
+      17650
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00065",
+    "segment_id": "s00113",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00065",
+    "segment_id": "s00113",
+    "source_term": "材料",
+    "expected_target": "material",
+    "glossary_rows": [
+      13918
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00065",
+    "segment_id": "s00113",
+    "source_term": "名称",
+    "expected_target": "name",
+    "glossary_rows": [
+      16763
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00066",
+    "segment_id": "s00114",
+    "source_term": "单位",
+    "expected_target": "unit",
+    "glossary_rows": [
+      11501
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00067",
+    "segment_id": "s00121",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00067",
+    "segment_id": "s00121",
+    "source_term": "材料",
+    "expected_target": "material",
+    "glossary_rows": [
+      13918
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00067",
+    "segment_id": "s00121",
+    "source_term": "名称",
+    "expected_target": "name",
+    "glossary_rows": [
+      16763
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00067",
+    "segment_id": "s00122",
+    "source_term": "单位",
+    "expected_target": "unit",
+    "glossary_rows": [
+      11501
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00067",
+    "segment_id": "s00120",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00068",
+    "segment_id": "s00124",
+    "source_term": "型号",
+    "expected_target": "type",
+    "glossary_rows": [
+      805
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00068",
+    "segment_id": "s00124",
+    "source_term": "规格",
+    "expected_target": "specification",
+    "glossary_rows": [
+      17650
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00068",
+    "segment_id": "s00126",
+    "source_term": "总重",
+    "expected_target": "total weight",
+    "glossary_rows": [
+      11601
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00068",
+    "segment_id": "s00123",
+    "source_term": "数量",
+    "expected_target": "number",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00069",
+    "segment_id": "s00128",
+    "source_term": "平流池",
+    "expected_target": "horizontalflowtank",
+    "glossary_rows": [
+      37872
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00069",
+    "segment_id": "s00128",
+    "source_term": "供水",
+    "expected_target": "water supply",
+    "glossary_rows": [
+      33752
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00069",
+    "segment_id": "s00130",
+    "source_term": "立式长轴泵",
+    "expected_target": "vertical mixed flow pump",
+    "glossary_rows": [
+      22771
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00070",
+    "segment_id": "s00123",
+    "source_term": "数量",
+    "expected_target": "number",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00071",
+    "segment_id": "s00124",
+    "source_term": "型号",
+    "expected_target": "type",
+    "glossary_rows": [
+      805
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00071",
+    "segment_id": "s00124",
+    "source_term": "规格",
+    "expected_target": "specification",
+    "glossary_rows": [
+      17650
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00072",
+    "segment_id": "s00128",
+    "source_term": "平流池",
+    "expected_target": "horizontalflowtank",
+    "glossary_rows": [
+      37872
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00072",
+    "segment_id": "s00128",
+    "source_term": "供水",
+    "expected_target": "water supply",
+    "glossary_rows": [
+      33752
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00073",
+    "segment_id": "s00126",
+    "source_term": "总重",
+    "expected_target": "total weight",
+    "glossary_rows": [
+      11601
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00074",
+    "segment_id": "s00131",
+    "source_term": "冲渣水",
+    "expected_target": "granulating water",
+    "glossary_rows": [
+      1228
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00074",
+    "segment_id": "s00133",
+    "source_term": "立式长轴泵",
+    "expected_target": "vertical mixed flow pump",
+    "glossary_rows": [
+      22771
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00074",
+    "segment_id": "s00135",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00074",
+    "segment_id": "s00135",
+    "source_term": "蝶阀",
+    "expected_target": "butterfly valve",
+    "glossary_rows": [
+      17541
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00075",
+    "segment_id": "s00130",
+    "source_term": "立式长轴泵",
+    "expected_target": "vertical mixed flow pump",
+    "glossary_rows": [
+      22771
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00076",
+    "segment_id": "s00138",
+    "source_term": "电动蝶阀",
+    "expected_target": "electric butterfly valve",
+    "glossary_rows": [
+      556
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00076",
+    "segment_id": "s00141",
+    "source_term": "止回阀",
+    "expected_target": "non-return valve",
+    "glossary_rows": [
+      14219
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00077",
+    "segment_id": "s00131",
+    "source_term": "冲渣水",
+    "expected_target": "granulating water",
+    "glossary_rows": [
+      1228
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00078",
+    "segment_id": "s00133",
+    "source_term": "立式长轴泵",
+    "expected_target": "vertical mixed flow pump",
+    "glossary_rows": [
+      22771
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00079",
+    "segment_id": "s00138",
+    "source_term": "电动蝶阀",
+    "expected_target": "electric butterfly valve",
+    "glossary_rows": [
+      556
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00080",
+    "segment_id": "s00135",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00080",
+    "segment_id": "s00135",
+    "source_term": "蝶阀",
+    "expected_target": "butterfly valve",
+    "glossary_rows": [
+      17541
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00081",
+    "segment_id": "s00144",
+    "source_term": "法兰",
+    "expected_target": "flange",
+    "glossary_rows": [
+      9571
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00081",
+    "segment_id": "s00144",
+    "source_term": "伸缩接头",
+    "expected_target": "expansionjoint",
+    "glossary_rows": [
+      12967
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00081",
+    "segment_id": "s00147",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00081",
+    "segment_id": "s00147",
+    "source_term": "蝶阀",
+    "expected_target": "butterfly valve",
+    "glossary_rows": [
+      17541
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00082",
+    "segment_id": "s00141",
+    "source_term": "止回阀",
+    "expected_target": "non-return valve",
+    "glossary_rows": [
+      14219
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00083",
+    "segment_id": "s00150",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00083",
+    "segment_id": "s00150",
+    "source_term": "蝶阀",
+    "expected_target": "butterfly valve",
+    "glossary_rows": [
+      17541
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00083",
+    "segment_id": "s00153",
+    "source_term": "电动蝶阀",
+    "expected_target": "electric butterfly valve",
+    "glossary_rows": [
+      556
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00084",
+    "segment_id": "s00144",
+    "source_term": "法兰",
+    "expected_target": "flange",
+    "glossary_rows": [
+      9571
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00084",
+    "segment_id": "s00144",
+    "source_term": "伸缩接头",
+    "expected_target": "expansionjoint",
+    "glossary_rows": [
+      12967
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00085",
+    "segment_id": "s00150",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00085",
+    "segment_id": "s00150",
+    "source_term": "蝶阀",
+    "expected_target": "butterfly valve",
+    "glossary_rows": [
+      17541
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00086",
+    "segment_id": "s00147",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00086",
+    "segment_id": "s00147",
+    "source_term": "蝶阀",
+    "expected_target": "butterfly valve",
+    "glossary_rows": [
+      17541
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00087",
+    "segment_id": "s00156",
+    "source_term": "止回阀",
+    "expected_target": "non-return valve",
+    "glossary_rows": [
+      14219
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00087",
+    "segment_id": "s00159",
+    "source_term": "法兰",
+    "expected_target": "flange",
+    "glossary_rows": [
+      9571
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00087",
+    "segment_id": "s00159",
+    "source_term": "伸缩接头",
+    "expected_target": "expansionjoint",
+    "glossary_rows": [
+      12967
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00088",
+    "segment_id": "s00153",
+    "source_term": "电动蝶阀",
+    "expected_target": "electric butterfly valve",
+    "glossary_rows": [
+      556
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00089",
+    "segment_id": "s00162",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00089",
+    "segment_id": "s00162",
+    "source_term": "蝶阀",
+    "expected_target": "butterfly valve",
+    "glossary_rows": [
+      17541
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00089",
+    "segment_id": "s00165",
+    "source_term": "泥阀",
+    "expected_target": "mudvalve",
+    "glossary_rows": [
+      1355
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00090",
+    "segment_id": "s00156",
+    "source_term": "止回阀",
+    "expected_target": "non-return valve",
+    "glossary_rows": [
+      14219
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00091",
+    "segment_id": "s00159",
+    "source_term": "法兰",
+    "expected_target": "flange",
+    "glossary_rows": [
+      9571
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00091",
+    "segment_id": "s00159",
+    "source_term": "伸缩接头",
+    "expected_target": "expansionjoint",
+    "glossary_rows": [
+      12967
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00092",
+    "segment_id": "s00162",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00092",
+    "segment_id": "s00162",
+    "source_term": "蝶阀",
+    "expected_target": "butterfly valve",
+    "glossary_rows": [
+      17541
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00093",
+    "segment_id": "s00167",
+    "source_term": "回收",
+    "expected_target": "recovery",
+    "glossary_rows": [
+      19926
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00093",
+    "segment_id": "s00169",
+    "source_term": "加药装置",
+    "expected_target": "dosing device",
+    "glossary_rows": [
+      20018
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00094",
+    "segment_id": "s00165",
+    "source_term": "泥阀",
+    "expected_target": "mudvalve",
+    "glossary_rows": [
+      1355
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00095",
+    "segment_id": "s00171",
+    "source_term": "抓斗吊",
+    "expected_target": "grab crane",
+    "glossary_rows": [
+      184
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00095",
+    "segment_id": "s00171",
+    "source_term": "桥式起重机",
+    "expected_target": "antry crane",
+    "glossary_rows": [
+      25908
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00096",
+    "segment_id": "s00167",
+    "source_term": "回收",
+    "expected_target": "recovery",
+    "glossary_rows": [
+      19926
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00097",
+    "segment_id": "s00171",
+    "source_term": "抓斗吊",
+    "expected_target": "grab crane",
+    "glossary_rows": [
+      184
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00097",
+    "segment_id": "s00171",
+    "source_term": "桥式起重机",
+    "expected_target": "antry crane",
+    "glossary_rows": [
+      25908
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00098",
+    "segment_id": "s00169",
+    "source_term": "加药装置",
+    "expected_target": "dosing device",
+    "glossary_rows": [
+      20018
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00099",
+    "segment_id": "s00173",
+    "source_term": "重量",
+    "expected_target": "weight",
+    "glossary_rows": [
+      11598
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00099",
+    "segment_id": "s00173",
+    "source_term": "跨度",
+    "expected_target": "span",
+    "glossary_rows": [
+      36171
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00099",
+    "segment_id": "s00173",
+    "source_term": "抓斗",
+    "expected_target": "grab",
+    "glossary_rows": [
+      7786
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00100",
+    "segment_id": "s00174",
+    "source_term": "电动单梁",
+    "expected_target": "electric single beam bridge crane",
+    "glossary_rows": [
+      25176
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00100",
+    "segment_id": "s00174",
+    "source_term": "挂起",
+    "expected_target": "squelch",
+    "glossary_rows": [
+      17073
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00100",
+    "segment_id": "s00176",
+    "source_term": "重量",
+    "expected_target": "weight",
+    "glossary_rows": [
+      11598
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00100",
+    "segment_id": "s00176",
+    "source_term": "高度",
+    "expected_target": "height",
+    "glossary_rows": [
+      4604
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00100",
+    "segment_id": "s00177",
+    "source_term": "电动葫芦",
+    "expected_target": "electric hoist",
+    "glossary_rows": [
+      550
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00101",
+    "segment_id": "s00179",
+    "source_term": "重量",
+    "expected_target": "weight",
+    "glossary_rows": [
+      11598
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00101",
+    "segment_id": "s00179",
+    "source_term": "高度",
+    "expected_target": "height",
+    "glossary_rows": [
+      4604
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00102",
+    "segment_id": "s00174",
+    "source_term": "电动单梁",
+    "expected_target": "electric single beam bridge crane",
+    "glossary_rows": [
+      25176
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00102",
+    "segment_id": "s00174",
+    "source_term": "挂起",
+    "expected_target": "squelch",
+    "glossary_rows": [
+      17073
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00103",
+    "segment_id": "s00181",
+    "source_term": "管道",
+    "expected_target": "pipeline",
+    "glossary_rows": [
+      10524
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00103",
+    "segment_id": "s00181",
+    "source_term": "除盐水",
+    "expected_target": "demineralized water",
+    "glossary_rows": [
+      19229
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00103",
+    "segment_id": "s00181",
+    "source_term": "管道",
+    "expected_target": "pipeline",
+    "glossary_rows": [
+      10524
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00103",
+    "segment_id": "s00181",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00103",
+    "segment_id": "s00181",
+    "source_term": "冷却水管",
+    "expected_target": "cooling water c.",
+    "glossary_rows": [
+      9042
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00103",
+    "segment_id": "s00181",
+    "source_term": "管道",
+    "expected_target": "pipeline",
+    "glossary_rows": [
+      10524
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00103",
+    "segment_id": "s00181",
+    "source_term": "管道材质",
+    "expected_target": "pipematerial",
+    "glossary_rows": [
+      17642
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00104",
+    "segment_id": "s00176",
+    "source_term": "重量",
+    "expected_target": "weight",
+    "glossary_rows": [
+      11598
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00104",
+    "segment_id": "s00176",
+    "source_term": "高度",
+    "expected_target": "height",
+    "glossary_rows": [
+      4604
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00105",
+    "segment_id": "s00182",
+    "source_term": "除盐水",
+    "expected_target": "demineralized water",
+    "glossary_rows": [
+      19229
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00105",
+    "segment_id": "s00182",
+    "source_term": "管道",
+    "expected_target": "pipeline",
+    "glossary_rows": [
+      10524
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00105",
+    "segment_id": "s00182",
+    "source_term": "水泵",
+    "expected_target": "water pump",
+    "glossary_rows": [
+      10642
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00105",
+    "segment_id": "s00182",
+    "source_term": "冷却",
+    "expected_target": "cooling",
+    "glossary_rows": [
+      9085
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00105",
+    "segment_id": "s00182",
+    "source_term": "加药装置",
+    "expected_target": "dosing device",
+    "glossary_rows": [
+      20018
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00105",
+    "segment_id": "s00182",
+    "source_term": "不锈钢管",
+    "expected_target": "stainless steel tube",
+    "glossary_rows": [
+      3406
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00106",
+    "segment_id": "s00177",
+    "source_term": "电动葫芦",
+    "expected_target": "electric hoist",
+    "glossary_rows": [
+      550
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00107",
+    "segment_id": "s00183",
+    "source_term": "直接",
+    "expected_target": "direct",
+    "glossary_rows": [
+      12611
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00107",
+    "segment_id": "s00183",
+    "source_term": "冷却水管",
+    "expected_target": "cooling water c.",
+    "glossary_rows": [
+      9042
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00107",
+    "segment_id": "s00183",
+    "source_term": "钢管",
+    "expected_target": "tube, pipe",
+    "glossary_rows": [
+      4540
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00108",
+    "segment_id": "s00184",
+    "source_term": "管道",
+    "expected_target": "pipeline",
+    "glossary_rows": [
+      10524
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00109",
+    "segment_id": "s00186",
+    "source_term": "配电系统",
+    "expected_target": "distributionsystem",
+    "glossary_rows": [
+      12663
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00110",
+    "segment_id": "s00187",
+    "source_term": "供电电压",
+    "expected_target": "powersupply voltage",
+    "glossary_rows": [
+      14724
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00110",
+    "segment_id": "s00187",
+    "source_term": "电压",
+    "expected_target": "voltage",
+    "glossary_rows": [
+      825
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00111",
+    "segment_id": "s00188",
+    "source_term": "供电电源",
+    "expected_target": "electric power supply",
+    "glossary_rows": [
+      12797
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00111",
+    "segment_id": "s00188",
+    "source_term": "电压",
+    "expected_target": "voltage",
+    "glossary_rows": [
+      825
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00112",
+    "segment_id": "s00190",
+    "source_term": "供电电源",
+    "expected_target": "electric power supply",
+    "glossary_rows": [
+      12797
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00113",
+    "segment_id": "s00191",
+    "source_term": "水泵",
+    "expected_target": "water pump",
+    "glossary_rows": [
+      10642
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00113",
+    "segment_id": "s00191",
+    "source_term": "电动阀",
+    "expected_target": "motor-operated valve",
+    "glossary_rows": [
+      14092
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00113",
+    "segment_id": "s00191",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00113",
+    "segment_id": "s00191",
+    "source_term": "电气传动",
+    "expected_target": "electric drive",
+    "glossary_rows": [
+      9386
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00113",
+    "segment_id": "s00191",
+    "source_term": "控制设备",
+    "expected_target": "control instrument",
+    "glossary_rows": [
+      8566
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00113",
+    "segment_id": "s00191",
+    "source_term": "安装",
+    "expected_target": "install",
+    "glossary_rows": [
+      17244
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00113",
+    "segment_id": "s00191",
+    "source_term": "提供",
+    "expected_target": "offer",
+    "glossary_rows": [
+      10369
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00113",
+    "segment_id": "s00191",
+    "source_term": "电源",
+    "expected_target": "DC power",
+    "glossary_rows": [
+      12399
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00113",
+    "segment_id": "s00191",
+    "source_term": "现场",
+    "expected_target": "site, place",
+    "glossary_rows": [
+      11195
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "回收",
+    "expected_target": "recovery",
+    "glossary_rows": [
+      19926
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "加药装置",
+    "expected_target": "dosing device",
+    "glossary_rows": [
+      20018
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "吊车",
+    "expected_target": "crane",
+    "glossary_rows": [
+      105
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "电动葫芦",
+    "expected_target": "electric hoist",
+    "glossary_rows": [
+      550
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "通风机",
+    "expected_target": "unitventilator",
+    "glossary_rows": [
+      26049
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "检修电源箱",
+    "expected_target": "maintenance power distributionbox",
+    "glossary_rows": [
+      13890
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "地下室",
+    "expected_target": "basement",
+    "glossary_rows": [
+      4092
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "照明",
+    "expected_target": "illumination",
+    "glossary_rows": [
+      9944
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "设置",
+    "expected_target": "setting",
+    "glossary_rows": [
+      11253
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "低压开关",
+    "expected_target": "lowpressure switch",
+    "glossary_rows": [
+      4075
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "电源",
+    "expected_target": "DC power",
+    "glossary_rows": [
+      12399
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00114",
+    "segment_id": "s00192",
+    "source_term": "现场",
+    "expected_target": "site, place",
+    "glossary_rows": [
+      11195
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00115",
+    "segment_id": "s00270",
+    "source_term": "工作接地",
+    "expected_target": "working ground",
+    "glossary_rows": [
+      16181
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00116",
+    "segment_id": "s00271",
+    "source_term": "供电系统",
+    "expected_target": "powersupply system",
+    "glossary_rows": [
+      14723
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00116",
+    "segment_id": "s00271",
+    "source_term": "工作接地",
+    "expected_target": "working ground",
+    "glossary_rows": [
+      16181
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00116",
+    "segment_id": "s00271",
+    "source_term": "类型",
+    "expected_target": "type",
+    "glossary_rows": [
+      11451
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00116",
+    "segment_id": "s00271",
+    "source_term": "系统",
+    "expected_target": "system",
+    "glossary_rows": [
+      11241
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00116",
+    "segment_id": "s00271",
+    "source_term": "照明",
+    "expected_target": "illumination",
+    "glossary_rows": [
+      9944
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00116",
+    "segment_id": "s00271",
+    "source_term": "检修电源箱",
+    "expected_target": "maintenance power distributionbox",
+    "glossary_rows": [
+      13890
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00116",
+    "segment_id": "s00271",
+    "source_term": "系统",
+    "expected_target": "system",
+    "glossary_rows": [
+      11241
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00116",
+    "segment_id": "s00271",
+    "source_term": "车间",
+    "expected_target": "workshop; plant",
+    "glossary_rows": [
+      18052
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00117",
+    "segment_id": "s00272",
+    "source_term": "保护接地",
+    "expected_target": "protectiveearthing",
+    "glossary_rows": [
+      14853
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00118",
+    "segment_id": "s00273",
+    "source_term": "电气设备",
+    "expected_target": "electrical equipment",
+    "glossary_rows": [
+      9527
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00118",
+    "segment_id": "s00273",
+    "source_term": "电气装置",
+    "expected_target": "electrical installation",
+    "glossary_rows": [
+      12815
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00118",
+    "segment_id": "s00273",
+    "source_term": "金属",
+    "expected_target": "metal",
+    "glossary_rows": [
+      10237
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00118",
+    "segment_id": "s00273",
+    "source_term": "金属",
+    "expected_target": "metal",
+    "glossary_rows": [
+      10237
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00118",
+    "segment_id": "s00273",
+    "source_term": "接地",
+    "expected_target": "earth",
+    "glossary_rows": [
+      12749
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00119",
+    "segment_id": "s00274",
+    "source_term": "变电所",
+    "expected_target": "substation",
+    "glossary_rows": [
+      15552
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00119",
+    "segment_id": "s00274",
+    "source_term": "母线",
+    "expected_target": "current bus",
+    "glossary_rows": [
+      9153
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00119",
+    "segment_id": "s00274",
+    "source_term": "过电压",
+    "expected_target": "overvoltage",
+    "glossary_rows": [
+      14387
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00119",
+    "segment_id": "s00274",
+    "source_term": "避雷器",
+    "expected_target": "lightning arrester",
+    "glossary_rows": [
+      13694
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00119",
+    "segment_id": "s00274",
+    "source_term": "接地",
+    "expected_target": "earth",
+    "glossary_rows": [
+      12749
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00119",
+    "segment_id": "s00274",
+    "source_term": "要求",
+    "expected_target": "requirements",
+    "glossary_rows": [
+      15019
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00119",
+    "segment_id": "s00274",
+    "source_term": "接地",
+    "expected_target": "earth",
+    "glossary_rows": [
+      12749
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00119",
+    "segment_id": "s00274",
+    "source_term": "被保护设备",
+    "expected_target": "protected devices",
+    "glossary_rows": [
+      16922
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00120",
+    "segment_id": "s00275",
+    "source_term": "防静电接地",
+    "expected_target": "staticprotective earthing",
+    "glossary_rows": [
+      15489
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00121",
+    "segment_id": "s00276",
+    "source_term": "易燃气体",
+    "expected_target": "inflammablegas",
+    "glossary_rows": [
+      26214
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00121",
+    "segment_id": "s00276",
+    "source_term": "流体",
+    "expected_target": "fluid",
+    "glossary_rows": [
+      9627
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00121",
+    "segment_id": "s00276",
+    "source_term": "金属管",
+    "expected_target": "metal pipe",
+    "glossary_rows": [
+      23133
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00121",
+    "segment_id": "s00276",
+    "source_term": "距离",
+    "expected_target": "distance",
+    "glossary_rows": [
+      9350
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00121",
+    "segment_id": "s00276",
+    "source_term": "管道",
+    "expected_target": "pipeline",
+    "glossary_rows": [
+      10524
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00121",
+    "segment_id": "s00276",
+    "source_term": "接地",
+    "expected_target": "earth",
+    "glossary_rows": [
+      12749
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00122",
+    "segment_id": "s00277",
+    "source_term": "自动化",
+    "expected_target": "automation",
+    "glossary_rows": [
+      16349
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00122",
+    "segment_id": "s00277",
+    "source_term": "控制系统",
+    "expected_target": "control loop",
+    "glossary_rows": [
+      8977
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00122",
+    "segment_id": "s00277",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00122",
+    "segment_id": "s00277",
+    "source_term": "工作接地",
+    "expected_target": "working ground",
+    "glossary_rows": [
+      16181
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "自动化",
+    "expected_target": "automation",
+    "glossary_rows": [
+      16349
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "控制系统",
+    "expected_target": "control loop",
+    "glossary_rows": [
+      8977
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "工作接地",
+    "expected_target": "working ground",
+    "glossary_rows": [
+      16181
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "接地",
+    "expected_target": "earth",
+    "glossary_rows": [
+      12749
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "设计",
+    "expected_target": "design",
+    "glossary_rows": [
+      9308
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "电气设备",
+    "expected_target": "electrical equipment",
+    "glossary_rows": [
+      9527
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "接地",
+    "expected_target": "earth",
+    "glossary_rows": [
+      12749
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "设计",
+    "expected_target": "design",
+    "glossary_rows": [
+      9308
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "控制系统",
+    "expected_target": "control loop",
+    "glossary_rows": [
+      8977
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "接地",
+    "expected_target": "earth",
+    "glossary_rows": [
+      12749
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "计算",
+    "expected_target": "calculation",
+    "glossary_rows": [
+      8883
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "系统",
+    "expected_target": "system",
+    "glossary_rows": [
+      11241
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "接地",
+    "expected_target": "earth",
+    "glossary_rows": [
+      12749
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "设计",
+    "expected_target": "design",
+    "glossary_rows": [
+      9308
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "接地线",
+    "expected_target": "ground wire",
+    "glossary_rows": [
+      13253
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "连接",
+    "expected_target": "engagement",
+    "glossary_rows": [
+      9532
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "其它",
+    "expected_target": "other",
+    "glossary_rows": [
+      14349
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "系统接地",
+    "expected_target": "system earthing",
+    "glossary_rows": [
+      15653
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "接地线",
+    "expected_target": "ground wire",
+    "glossary_rows": [
+      13253
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "连接",
+    "expected_target": "engagement",
+    "glossary_rows": [
+      9532
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00123",
+    "segment_id": "s00278",
+    "source_term": "干线",
+    "expected_target": "artery, principleline, main line, trunk line, trunk",
+    "glossary_rows": [
+      33233
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00124",
+    "segment_id": "s00281",
+    "source_term": "装备水平",
+    "expected_target": "outfitslevel",
+    "glossary_rows": [
+      7804
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00124",
+    "segment_id": "s00281",
+    "source_term": "控制",
+    "expected_target": "control; drive",
+    "glossary_rows": [
+      9071
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00125",
+    "segment_id": "s00282",
+    "source_term": "控制信号",
+    "expected_target": "control signal",
+    "glossary_rows": [
+      11185
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00125",
+    "segment_id": "s00282",
+    "source_term": "控制系统",
+    "expected_target": "control loop",
+    "glossary_rows": [
+      8977
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00125",
+    "segment_id": "s00282",
+    "source_term": "检测仪表",
+    "expected_target": "detecting and measuring instrument",
+    "glossary_rows": [
+      24163
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00125",
+    "segment_id": "s00282",
+    "source_term": "距离",
+    "expected_target": "distance",
+    "glossary_rows": [
+      9350
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00125",
+    "segment_id": "s00282",
+    "source_term": "远程",
+    "expected_target": "remote",
+    "glossary_rows": [
+      15010
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00125",
+    "segment_id": "s00282",
+    "source_term": "控制室",
+    "expected_target": "control room",
+    "glossary_rows": [
+      9068
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00125",
+    "segment_id": "s00282",
+    "source_term": "方案",
+    "expected_target": "scheme, draft",
+    "glossary_rows": [
+      32698
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00126",
+    "segment_id": "s00281",
+    "source_term": "装备水平",
+    "expected_target": "outfitslevel",
+    "glossary_rows": [
+      7804
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00126",
+    "segment_id": "s00281",
+    "source_term": "控制",
+    "expected_target": "control; drive",
+    "glossary_rows": [
+      9071
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00283",
+    "source_term": "检测、控制",
+    "expected_target": "material list",
+    "glossary_rows": [
+      17674
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00284",
+    "source_term": "平流池",
+    "expected_target": "horizontalflowtank",
+    "glossary_rows": [
+      37872
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00284",
+    "source_term": "供水",
+    "expected_target": "water supply",
+    "glossary_rows": [
+      33752
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00284",
+    "source_term": "温度",
+    "expected_target": "temperature",
+    "glossary_rows": [
+      11371
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00284",
+    "source_term": "压力",
+    "expected_target": "pressure",
+    "glossary_rows": [
+      10594
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00284",
+    "source_term": "流量",
+    "expected_target": "flowrate",
+    "glossary_rows": [
+      9626
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00285",
+    "source_term": "平流池",
+    "expected_target": "horizontalflowtank",
+    "glossary_rows": [
+      37872
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00285",
+    "source_term": "供水",
+    "expected_target": "water supply",
+    "glossary_rows": [
+      33752
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00285",
+    "source_term": "电机轴",
+    "expected_target": "motor’s shaft",
+    "glossary_rows": [
+      17311
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00285",
+    "source_term": "温度",
+    "expected_target": "temperature",
+    "glossary_rows": [
+      11371
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00285",
+    "source_term": "定子",
+    "expected_target": "stator",
+    "glossary_rows": [
+      15494
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00285",
+    "source_term": "温度",
+    "expected_target": "temperature",
+    "glossary_rows": [
+      11371
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00286",
+    "source_term": "冲渣水",
+    "expected_target": "granulating water",
+    "glossary_rows": [
+      1228
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00286",
+    "source_term": "温度",
+    "expected_target": "temperature",
+    "glossary_rows": [
+      11371
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00286",
+    "source_term": "压力",
+    "expected_target": "pressure",
+    "glossary_rows": [
+      10594
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00286",
+    "source_term": "流量",
+    "expected_target": "flowrate",
+    "glossary_rows": [
+      9626
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00127",
+    "segment_id": "s00283",
+    "source_term": "项目",
+    "expected_target": "project",
+    "glossary_rows": [
+      14807
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00128",
+    "segment_id": "s00287",
+    "source_term": "液位",
+    "expected_target": "liquid-level",
+    "glossary_rows": [
+      17249
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00128",
+    "segment_id": "s00287",
+    "source_term": "报警",
+    "expected_target": "alarm",
+    "glossary_rows": [
+      17431
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00128",
+    "segment_id": "s00288",
+    "source_term": "立式长轴泵",
+    "expected_target": "vertical mixed flow pump",
+    "glossary_rows": [
+      22771
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00128",
+    "segment_id": "s00288",
+    "source_term": "润滑",
+    "expected_target": "lubrication",
+    "glossary_rows": [
+      10146
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00128",
+    "segment_id": "s00287",
+    "source_term": "吸水井",
+    "expected_target": "inletwell, wet well",
+    "glossary_rows": [
+      39898
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00128",
+    "segment_id": "s00287",
+    "source_term": "联锁",
+    "expected_target": "interlock,interlocking",
+    "glossary_rows": [
+      20278
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00128",
+    "segment_id": "s00288",
+    "source_term": "控制",
+    "expected_target": "control; drive",
+    "glossary_rows": [
+      9071
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00129",
+    "segment_id": "s00283",
+    "source_term": "检测、控制",
+    "expected_target": "material list",
+    "glossary_rows": [
+      17674
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00129",
+    "segment_id": "s00283",
+    "source_term": "项目",
+    "expected_target": "project",
+    "glossary_rows": [
+      14807
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00130",
+    "segment_id": "s00287",
+    "source_term": "液位",
+    "expected_target": "liquid-level",
+    "glossary_rows": [
+      17249
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00130",
+    "segment_id": "s00287",
+    "source_term": "报警",
+    "expected_target": "alarm",
+    "glossary_rows": [
+      17431
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00130",
+    "segment_id": "s00287",
+    "source_term": "吸水井",
+    "expected_target": "inletwell, wet well",
+    "glossary_rows": [
+      39898
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00130",
+    "segment_id": "s00287",
+    "source_term": "联锁",
+    "expected_target": "interlock,interlocking",
+    "glossary_rows": [
+      20278
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00131",
+    "segment_id": "s00284",
+    "source_term": "平流池",
+    "expected_target": "horizontalflowtank",
+    "glossary_rows": [
+      37872
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00131",
+    "segment_id": "s00284",
+    "source_term": "供水",
+    "expected_target": "water supply",
+    "glossary_rows": [
+      33752
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00131",
+    "segment_id": "s00284",
+    "source_term": "温度",
+    "expected_target": "temperature",
+    "glossary_rows": [
+      11371
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00131",
+    "segment_id": "s00284",
+    "source_term": "压力",
+    "expected_target": "pressure",
+    "glossary_rows": [
+      10594
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00131",
+    "segment_id": "s00284",
+    "source_term": "流量",
+    "expected_target": "flowrate",
+    "glossary_rows": [
+      9626
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00132",
+    "segment_id": "s00288",
+    "source_term": "立式长轴泵",
+    "expected_target": "vertical mixed flow pump",
+    "glossary_rows": [
+      22771
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00132",
+    "segment_id": "s00288",
+    "source_term": "润滑",
+    "expected_target": "lubrication",
+    "glossary_rows": [
+      10146
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00132",
+    "segment_id": "s00288",
+    "source_term": "控制",
+    "expected_target": "control; drive",
+    "glossary_rows": [
+      9071
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00133",
+    "segment_id": "s00285",
+    "source_term": "平流池",
+    "expected_target": "horizontalflowtank",
+    "glossary_rows": [
+      37872
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00133",
+    "segment_id": "s00285",
+    "source_term": "供水",
+    "expected_target": "water supply",
+    "glossary_rows": [
+      33752
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00133",
+    "segment_id": "s00285",
+    "source_term": "电机轴",
+    "expected_target": "motor’s shaft",
+    "glossary_rows": [
+      17311
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00133",
+    "segment_id": "s00285",
+    "source_term": "温度",
+    "expected_target": "temperature",
+    "glossary_rows": [
+      11371
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00133",
+    "segment_id": "s00285",
+    "source_term": "定子",
+    "expected_target": "stator",
+    "glossary_rows": [
+      15494
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00133",
+    "segment_id": "s00285",
+    "source_term": "温度",
+    "expected_target": "temperature",
+    "glossary_rows": [
+      11371
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00134",
+    "segment_id": "s00290",
+    "source_term": "温度",
+    "expected_target": "temperature",
+    "glossary_rows": [
+      11371
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00134",
+    "segment_id": "s00290",
+    "source_term": "热电阻",
+    "expected_target": "thermistor",
+    "glossary_rows": [
+      17340
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00134",
+    "segment_id": "s00290",
+    "source_term": "热电偶",
+    "expected_target": "thermocouple",
+    "glossary_rows": [
+      6282
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00134",
+    "segment_id": "s00290",
+    "source_term": "高温计",
+    "expected_target": "pyrometer",
+    "glossary_rows": [
+      19673
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00135",
+    "segment_id": "s00286",
+    "source_term": "冲渣水",
+    "expected_target": "granulating water",
+    "glossary_rows": [
+      1228
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00135",
+    "segment_id": "s00286",
+    "source_term": "温度",
+    "expected_target": "temperature",
+    "glossary_rows": [
+      11371
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00135",
+    "segment_id": "s00286",
+    "source_term": "压力",
+    "expected_target": "pressure",
+    "glossary_rows": [
+      10594
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00135",
+    "segment_id": "s00286",
+    "source_term": "流量",
+    "expected_target": "flowrate",
+    "glossary_rows": [
+      9626
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00136",
+    "segment_id": "s00291",
+    "source_term": "压力",
+    "expected_target": "pressure",
+    "glossary_rows": [
+      10594
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00136",
+    "segment_id": "s00291",
+    "source_term": "差压变送器",
+    "expected_target": "differential pressure transmitter",
+    "glossary_rows": [
+      17474
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00136",
+    "segment_id": "s00291",
+    "source_term": "变送器",
+    "expected_target": "transducer",
+    "glossary_rows": [
+      15859
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00136",
+    "segment_id": "s00291",
+    "source_term": "输出信号",
+    "expected_target": "outputsignal",
+    "glossary_rows": [
+      14374
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00136",
+    "segment_id": "s00291",
+    "source_term": "差压变送器",
+    "expected_target": "differential pressure transmitter",
+    "glossary_rows": [
+      17474
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00136",
+    "segment_id": "s00291",
+    "source_term": "三阀组",
+    "expected_target": "3-valvemanifold",
+    "glossary_rows": [
+      17838
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00137",
+    "segment_id": "s00292",
+    "source_term": "气体",
+    "expected_target": "gas",
+    "glossary_rows": [
+      24263
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00137",
+    "segment_id": "s00292",
+    "source_term": "流量",
+    "expected_target": "flowrate",
+    "glossary_rows": [
+      9626
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00137",
+    "segment_id": "s00292",
+    "source_term": "测量",
+    "expected_target": "measurement",
+    "glossary_rows": [
+      16743
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00137",
+    "segment_id": "s00292",
+    "source_term": "气体",
+    "expected_target": "gas",
+    "glossary_rows": [
+      24263
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00137",
+    "segment_id": "s00292",
+    "source_term": "流量计",
+    "expected_target": "flowmeter",
+    "glossary_rows": [
+      13116
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00137",
+    "segment_id": "s00292",
+    "source_term": "节流装置",
+    "expected_target": "throttledevice",
+    "glossary_rows": [
+      17684
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00137",
+    "segment_id": "s00292",
+    "source_term": "差压变送器",
+    "expected_target": "differential pressure transmitter",
+    "glossary_rows": [
+      17474
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00138",
+    "segment_id": "s00293",
+    "source_term": "液体",
+    "expected_target": "liquid",
+    "glossary_rows": [
+      13745
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00138",
+    "segment_id": "s00293",
+    "source_term": "流量",
+    "expected_target": "flowrate",
+    "glossary_rows": [
+      9626
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00138",
+    "segment_id": "s00293",
+    "source_term": "测量",
+    "expected_target": "measurement",
+    "glossary_rows": [
+      16743
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00138",
+    "segment_id": "s00293",
+    "source_term": "电磁流量计",
+    "expected_target": "electromagneticflowmeter",
+    "glossary_rows": [
+      17518
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00139",
+    "segment_id": "s00294",
+    "source_term": "液位",
+    "expected_target": "liquid-level",
+    "glossary_rows": [
+      17249
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00139",
+    "segment_id": "s00294",
+    "source_term": "测量",
+    "expected_target": "measurement",
+    "glossary_rows": [
+      16743
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00139",
+    "segment_id": "s00294",
+    "source_term": "液位计",
+    "expected_target": "level gauge",
+    "glossary_rows": [
+      10169
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00139",
+    "segment_id": "s00294",
+    "source_term": "超声波",
+    "expected_target": "ultrasonic",
+    "glossary_rows": [
+      11493
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00139",
+    "segment_id": "s00294",
+    "source_term": "液位计",
+    "expected_target": "level gauge",
+    "glossary_rows": [
+      10169
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00140",
+    "segment_id": "s00295",
+    "source_term": "调节阀",
+    "expected_target": "control valve",
+    "glossary_rows": [
+      17871
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00140",
+    "segment_id": "s00295",
+    "source_term": "切断阀",
+    "expected_target": "shut-offvalve",
+    "glossary_rows": [
+      15285
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00140",
+    "segment_id": "s00295",
+    "source_term": "气动",
+    "expected_target": "pneumatics",
+    "glossary_rows": [
+      14627
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00140",
+    "segment_id": "s00295",
+    "source_term": "执行机构",
+    "expected_target": "actuator",
+    "glossary_rows": [
+      17985
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00140",
+    "segment_id": "s00295",
+    "source_term": "调节阀",
+    "expected_target": "control valve",
+    "glossary_rows": [
+      17871
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00140",
+    "segment_id": "s00295",
+    "source_term": "反馈",
+    "expected_target": "feedback",
+    "glossary_rows": [
+      9593
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00141",
+    "segment_id": "s00296",
+    "source_term": "优质",
+    "expected_target": "premium",
+    "glossary_rows": [
+      7917
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00141",
+    "segment_id": "s00296",
+    "source_term": "产品",
+    "expected_target": "products",
+    "glossary_rows": [
+      31019
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00142",
+    "segment_id": "s00297",
+    "source_term": "仪表设备表",
+    "expected_target": "instrumentlist",
+    "glossary_rows": [
+      17957
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00142",
+    "segment_id": "s00298",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00142",
+    "segment_id": "s00298",
+    "source_term": "配置",
+    "expected_target": "configure",
+    "glossary_rows": [
+      16469
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00142",
+    "segment_id": "s00300",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00142",
+    "segment_id": "s00300",
+    "source_term": "名称",
+    "expected_target": "name",
+    "glossary_rows": [
+      16763
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00142",
+    "segment_id": "s00299",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00143",
+    "segment_id": "s00301",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00143",
+    "segment_id": "s00301",
+    "source_term": "型号",
+    "expected_target": "type",
+    "glossary_rows": [
+      805
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00143",
+    "segment_id": "s00301",
+    "source_term": "规格",
+    "expected_target": "specification",
+    "glossary_rows": [
+      17650
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00143",
+    "segment_id": "s00301",
+    "source_term": "性能",
+    "expected_target": "property",
+    "glossary_rows": [
+      14819
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00143",
+    "segment_id": "s00302",
+    "source_term": "单位",
+    "expected_target": "unit",
+    "glossary_rows": [
+      11501
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00143",
+    "segment_id": "s00303",
+    "source_term": "数量",
+    "expected_target": "number",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00144",
+    "segment_id": "s00297",
+    "source_term": "仪表设备表",
+    "expected_target": "instrumentlist",
+    "glossary_rows": [
+      17957
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00145",
+    "segment_id": "s00301",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00145",
+    "segment_id": "s00301",
+    "source_term": "型号",
+    "expected_target": "type",
+    "glossary_rows": [
+      805
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00145",
+    "segment_id": "s00301",
+    "source_term": "规格",
+    "expected_target": "specification",
+    "glossary_rows": [
+      17650
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00145",
+    "segment_id": "s00301",
+    "source_term": "性能",
+    "expected_target": "property",
+    "glossary_rows": [
+      14819
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00146",
+    "segment_id": "s00298",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00146",
+    "segment_id": "s00298",
+    "source_term": "配置",
+    "expected_target": "configure",
+    "glossary_rows": [
+      16469
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00147",
+    "segment_id": "s00302",
+    "source_term": "单位",
+    "expected_target": "unit",
+    "glossary_rows": [
+      11501
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00148",
+    "segment_id": "s00303",
+    "source_term": "数量",
+    "expected_target": "number",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00149",
+    "segment_id": "s00299",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00150",
+    "segment_id": "s00300",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00150",
+    "segment_id": "s00300",
+    "source_term": "名称",
+    "expected_target": "name",
+    "glossary_rows": [
+      16763
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00151",
+    "segment_id": "s00306",
+    "source_term": "压力变送器",
+    "expected_target": "pressure transmitter",
+    "glossary_rows": [
+      17923
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00151",
+    "segment_id": "s00308",
+    "source_term": "压力变送器",
+    "expected_target": "pressure transmitter",
+    "glossary_rows": [
+      17923
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00152",
+    "segment_id": "s00310",
+    "source_term": "电磁流量计",
+    "expected_target": "electromagneticflowmeter",
+    "glossary_rows": [
+      17518
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00152",
+    "segment_id": "s00312",
+    "source_term": "电磁流量计",
+    "expected_target": "electromagneticflowmeter",
+    "glossary_rows": [
+      17518
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00153",
+    "segment_id": "s00306",
+    "source_term": "压力变送器",
+    "expected_target": "pressure transmitter",
+    "glossary_rows": [
+      17923
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00154",
+    "segment_id": "s00310",
+    "source_term": "电磁流量计",
+    "expected_target": "electromagneticflowmeter",
+    "glossary_rows": [
+      17518
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00155",
+    "segment_id": "s00308",
+    "source_term": "压力变送器",
+    "expected_target": "pressure transmitter",
+    "glossary_rows": [
+      17923
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00156",
+    "segment_id": "s00314",
+    "source_term": "液位计",
+    "expected_target": "level gauge",
+    "glossary_rows": [
+      10169
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00156",
+    "segment_id": "s00316",
+    "source_term": "切断阀",
+    "expected_target": "shut-offvalve",
+    "glossary_rows": [
+      15285
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00157",
+    "segment_id": "s00312",
+    "source_term": "电磁流量计",
+    "expected_target": "electromagneticflowmeter",
+    "glossary_rows": [
+      17518
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00158",
+    "segment_id": "s00317",
+    "source_term": "除盐水",
+    "expected_target": "demineralized water",
+    "glossary_rows": [
+      19229
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00158",
+    "segment_id": "s00317",
+    "source_term": "管道材质",
+    "expected_target": "pipematerial",
+    "glossary_rows": [
+      17642
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00158",
+    "segment_id": "s00317",
+    "source_term": "不锈钢",
+    "expected_target": "stainless steel",
+    "glossary_rows": [
+      11088
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00158",
+    "segment_id": "s00319",
+    "source_term": "隔离配电器",
+    "expected_target": "isolated distributor",
+    "glossary_rows": [
+      17625
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00159",
+    "segment_id": "s00314",
+    "source_term": "液位计",
+    "expected_target": "level gauge",
+    "glossary_rows": [
+      10169
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00160",
+    "segment_id": "s00317",
+    "source_term": "除盐水",
+    "expected_target": "demineralized water",
+    "glossary_rows": [
+      19229
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00160",
+    "segment_id": "s00317",
+    "source_term": "管道材质",
+    "expected_target": "pipematerial",
+    "glossary_rows": [
+      17642
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00160",
+    "segment_id": "s00317",
+    "source_term": "不锈钢",
+    "expected_target": "stainless steel",
+    "glossary_rows": [
+      11088
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00161",
+    "segment_id": "s00316",
+    "source_term": "切断阀",
+    "expected_target": "shut-offvalve",
+    "glossary_rows": [
+      15285
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00162",
+    "segment_id": "s00319",
+    "source_term": "隔离配电器",
+    "expected_target": "isolated distributor",
+    "glossary_rows": [
+      17625
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00163",
+    "segment_id": "s00321",
+    "source_term": "仪表保护箱",
+    "expected_target": "instrumentprotection enclosure",
+    "glossary_rows": [
+      17950
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00164",
+    "segment_id": "s00321",
+    "source_term": "仪表保护箱",
+    "expected_target": "instrumentprotection enclosure",
+    "glossary_rows": [
+      17950
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00165",
+    "segment_id": "s00323",
+    "source_term": "控制系统",
+    "expected_target": "control loop",
+    "glossary_rows": [
+      8977
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "操作",
+    "expected_target": "operation",
+    "glossary_rows": [
+      16812
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "机旁",
+    "expected_target": "local",
+    "glossary_rows": [
+      16702
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "操作",
+    "expected_target": "operation",
+    "glossary_rows": [
+      16812
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "操作",
+    "expected_target": "operation",
+    "glossary_rows": [
+      16812
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "程序",
+    "expected_target": "program",
+    "glossary_rows": [
+      14804
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "自动控制",
+    "expected_target": "automation",
+    "glossary_rows": [
+      8593
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "显示",
+    "expected_target": "display",
+    "glossary_rows": [
+      16558
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "可用",
+    "expected_target": "applicable",
+    "glossary_rows": [
+      17226
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "鼠标",
+    "expected_target": "mouse",
+    "glossary_rows": [
+      17384
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "操作",
+    "expected_target": "operation",
+    "glossary_rows": [
+      16812
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00166",
+    "segment_id": "s00324",
+    "source_term": "控制",
+    "expected_target": "control; drive",
+    "glossary_rows": [
+      9071
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "泵房",
+    "expected_target": "pumpinghouse",
+    "glossary_rows": [
+      23558
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "流量",
+    "expected_target": "flowrate",
+    "glossary_rows": [
+      9626
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "压力",
+    "expected_target": "pressure",
+    "glossary_rows": [
+      10594
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "自动",
+    "expected_target": "automatic",
+    "glossary_rows": [
+      16338
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "检测仪表",
+    "expected_target": "detecting and measuring instrument",
+    "glossary_rows": [
+      24163
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "水位",
+    "expected_target": "water level",
+    "glossary_rows": [
+      21098
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "自动",
+    "expected_target": "automatic",
+    "glossary_rows": [
+      16338
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "检测仪表",
+    "expected_target": "detecting and measuring instrument",
+    "glossary_rows": [
+      24163
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "水泵",
+    "expected_target": "water pump",
+    "glossary_rows": [
+      10642
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "水位",
+    "expected_target": "water level",
+    "glossary_rows": [
+      21098
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "自动",
+    "expected_target": "automatic",
+    "glossary_rows": [
+      16338
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "水位",
+    "expected_target": "water level",
+    "glossary_rows": [
+      21098
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "报警",
+    "expected_target": "alarm",
+    "glossary_rows": [
+      17431
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "启动",
+    "expected_target": "start",
+    "glossary_rows": [
+      17078
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "备用",
+    "expected_target": "stand by",
+    "glossary_rows": [
+      11280
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "低水位",
+    "expected_target": "lowwater",
+    "glossary_rows": [
+      31843
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "液位",
+    "expected_target": "liquid-level",
+    "glossary_rows": [
+      17249
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "报警",
+    "expected_target": "alarm",
+    "glossary_rows": [
+      17431
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "运行情况",
+    "expected_target": "running conditions",
+    "glossary_rows": [
+      17398
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "传送",
+    "expected_target": "transmit",
+    "glossary_rows": [
+      17222
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "水处理",
+    "expected_target": "water treatment",
+    "glossary_rows": [
+      11638
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "集中控制",
+    "expected_target": "remote",
+    "glossary_rows": [
+      16969
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00167",
+    "segment_id": "s00325",
+    "source_term": "吸水井",
+    "expected_target": "inletwell, wet well",
+    "glossary_rows": [
+      39898
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "冲渣",
+    "expected_target": "flushingcinder",
+    "glossary_rows": [
+      9562
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "平流沉淀池",
+    "expected_target": "horizontalflowsedimentation tank",
+    "glossary_rows": [
+      23690
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "供水",
+    "expected_target": "water supply",
+    "glossary_rows": [
+      33752
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "水泵",
+    "expected_target": "water pump",
+    "glossary_rows": [
+      10642
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "伸缩接头",
+    "expected_target": "expansionjoint",
+    "glossary_rows": [
+      12967
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "止回阀",
+    "expected_target": "non-return valve",
+    "glossary_rows": [
+      14219
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "蝶阀",
+    "expected_target": "butterfly valve",
+    "glossary_rows": [
+      17541
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "蝶阀",
+    "expected_target": "butterfly valve",
+    "glossary_rows": [
+      17541
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00168",
+    "segment_id": "s00326",
+    "source_term": "流量计",
+    "expected_target": "flowmeter",
+    "glossary_rows": [
+      13116
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "工作泵",
+    "expected_target": "working pump",
+    "glossary_rows": [
+      19726
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "备用",
+    "expected_target": "stand by",
+    "glossary_rows": [
+      11280
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "自动",
+    "expected_target": "automatic",
+    "glossary_rows": [
+      16338
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "备用",
+    "expected_target": "stand by",
+    "glossary_rows": [
+      11280
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "工作泵",
+    "expected_target": "working pump",
+    "glossary_rows": [
+      19726
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "故障",
+    "expected_target": "fault",
+    "glossary_rows": [
+      16603
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "备用",
+    "expected_target": "stand by",
+    "glossary_rows": [
+      11280
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "自动",
+    "expected_target": "automatic",
+    "glossary_rows": [
+      16338
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "投入",
+    "expected_target": "on",
+    "glossary_rows": [
+      16795
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "使用",
+    "expected_target": "usage",
+    "glossary_rows": [
+      16015
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "水泵",
+    "expected_target": "water pump",
+    "glossary_rows": [
+      10642
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "机旁",
+    "expected_target": "local",
+    "glossary_rows": [
+      16702
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "操作",
+    "expected_target": "operation",
+    "glossary_rows": [
+      16812
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "操作室",
+    "expected_target": "control house",
+    "glossary_rows": [
+      3435
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "操作",
+    "expected_target": "operation",
+    "glossary_rows": [
+      16812
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "机旁",
+    "expected_target": "local",
+    "glossary_rows": [
+      16702
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "手动",
+    "expected_target": "hand",
+    "glossary_rows": [
+      17851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "操作",
+    "expected_target": "operation",
+    "glossary_rows": [
+      16812
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "操作",
+    "expected_target": "operation",
+    "glossary_rows": [
+      16812
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "失效",
+    "expected_target": "invalidation",
+    "glossary_rows": [
+      10005
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00169",
+    "segment_id": "s00327",
+    "source_term": "联锁",
+    "expected_target": "interlock,interlocking",
+    "glossary_rows": [
+      20278
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00170",
+    "segment_id": "s00360",
+    "source_term": "通风系统",
+    "expected_target": "pneumaticsystem",
+    "glossary_rows": [
+      10678
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00170",
+    "segment_id": "s00360",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00170",
+    "segment_id": "s00360",
+    "source_term": "配置",
+    "expected_target": "configure",
+    "glossary_rows": [
+      16469
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "泵站",
+    "expected_target": "pumping station",
+    "glossary_rows": [
+      10646
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "水泵",
+    "expected_target": "water pump",
+    "glossary_rows": [
+      10642
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "余热",
+    "expected_target": "wasteheat",
+    "glossary_rows": [
+      26237
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "机械",
+    "expected_target": "machinery",
+    "glossary_rows": [
+      13851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "送风",
+    "expected_target": "airsupply",
+    "glossary_rows": [
+      844
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "机械排风系统",
+    "expected_target": "mechanical dust removal",
+    "glossary_rows": [
+      27153
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "热量",
+    "expected_target": "amount ofheat",
+    "glossary_rows": [
+      10726
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "泵站",
+    "expected_target": "pumping station",
+    "glossary_rows": [
+      10646
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "送风",
+    "expected_target": "airsupply",
+    "glossary_rows": [
+      844
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "送风机",
+    "expected_target": "supply fan",
+    "glossary_rows": [
+      27527
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "送风机",
+    "expected_target": "supply fan",
+    "glossary_rows": [
+      27527
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "安装",
+    "expected_target": "install",
+    "glossary_rows": [
+      17244
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "泵站",
+    "expected_target": "pumping station",
+    "glossary_rows": [
+      10646
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "屋顶",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39778
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "通过",
+    "expected_target": "pass",
+    "glossary_rows": [
+      10484
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "送风",
+    "expected_target": "airsupply",
+    "glossary_rows": [
+      844
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "管道",
+    "expected_target": "pipeline",
+    "glossary_rows": [
+      10524
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "净空",
+    "expected_target": "clearance",
+    "glossary_rows": [
+      35728
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "泵站",
+    "expected_target": "pumping station",
+    "glossary_rows": [
+      10646
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "泵站",
+    "expected_target": "pumping station",
+    "glossary_rows": [
+      10646
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "屋顶",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39778
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "风机",
+    "expected_target": "fan",
+    "glossary_rows": [
+      9678
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "排风机",
+    "expected_target": "exhaustfan",
+    "glossary_rows": [
+      26857
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "安装",
+    "expected_target": "install",
+    "glossary_rows": [
+      17244
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "泵站",
+    "expected_target": "pumping station",
+    "glossary_rows": [
+      10646
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "屋顶",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39778
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "通过",
+    "expected_target": "pass",
+    "glossary_rows": [
+      10484
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "屋顶",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39778
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "吸风口",
+    "expected_target": "exhaustinlet",
+    "glossary_rows": [
+      26859
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "泵站",
+    "expected_target": "pumping station",
+    "glossary_rows": [
+      10646
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "空气",
+    "expected_target": "air",
+    "glossary_rows": [
+      8525
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "泵站",
+    "expected_target": "pumping station",
+    "glossary_rows": [
+      10646
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "换气次数",
+    "expected_target": "timeof airchange",
+    "glossary_rows": [
+      23953
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00171",
+    "segment_id": "s00361",
+    "source_term": "设计",
+    "expected_target": "design",
+    "glossary_rows": [
+      9308
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00172",
+    "segment_id": "s00362",
+    "source_term": "加药装置",
+    "expected_target": "dosing device",
+    "glossary_rows": [
+      20018
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00172",
+    "segment_id": "s00362",
+    "source_term": "空气",
+    "expected_target": "air",
+    "glossary_rows": [
+      8525
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00172",
+    "segment_id": "s00362",
+    "source_term": "设置",
+    "expected_target": "setting",
+    "glossary_rows": [
+      11253
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00172",
+    "segment_id": "s00362",
+    "source_term": "屋顶",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39778
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00172",
+    "segment_id": "s00362",
+    "source_term": "排风机",
+    "expected_target": "exhaustfan",
+    "glossary_rows": [
+      26857
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00172",
+    "segment_id": "s00362",
+    "source_term": "机械",
+    "expected_target": "machinery",
+    "glossary_rows": [
+      13851
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00172",
+    "segment_id": "s00362",
+    "source_term": "强制",
+    "expected_target": "mandatory",
+    "glossary_rows": [
+      17186
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00173",
+    "segment_id": "s00363",
+    "source_term": "通风系统",
+    "expected_target": "pneumaticsystem",
+    "glossary_rows": [
+      10678
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00173",
+    "segment_id": "s00363",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00173",
+    "segment_id": "s00363",
+    "source_term": "配置",
+    "expected_target": "configure",
+    "glossary_rows": [
+      16469
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00174",
+    "segment_id": "s00366",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00174",
+    "segment_id": "s00366",
+    "source_term": "名称",
+    "expected_target": "name",
+    "glossary_rows": [
+      16763
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00174",
+    "segment_id": "s00367",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00174",
+    "segment_id": "s00367",
+    "source_term": "型号",
+    "expected_target": "type",
+    "glossary_rows": [
+      805
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00174",
+    "segment_id": "s00367",
+    "source_term": "规格",
+    "expected_target": "specification",
+    "glossary_rows": [
+      17650
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00174",
+    "segment_id": "s00367",
+    "source_term": "性能",
+    "expected_target": "property",
+    "glossary_rows": [
+      14819
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00174",
+    "segment_id": "s00368",
+    "source_term": "单位",
+    "expected_target": "unit",
+    "glossary_rows": [
+      11501
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00174",
+    "segment_id": "s00365",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00175",
+    "segment_id": "s00370",
+    "source_term": "备注",
+    "expected_target": "remark",
+    "glossary_rows": [
+      15009
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00175",
+    "segment_id": "s00371",
+    "source_term": "送风机",
+    "expected_target": "supply fan",
+    "glossary_rows": [
+      27527
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00175",
+    "segment_id": "s00372",
+    "source_term": "风量",
+    "expected_target": "gas flow",
+    "glossary_rows": [
+      608
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00175",
+    "segment_id": "s00372",
+    "source_term": "静压",
+    "expected_target": "staticpressure",
+    "glossary_rows": [
+      25578
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00175",
+    "segment_id": "s00372",
+    "source_term": "过滤",
+    "expected_target": "filtration",
+    "glossary_rows": [
+      23593
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00175",
+    "segment_id": "s00372",
+    "source_term": "装置",
+    "expected_target": "device",
+    "glossary_rows": [
+      9316
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00175",
+    "segment_id": "s00369",
+    "source_term": "数量",
+    "expected_target": "number",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00176",
+    "segment_id": "s00365",
+    "source_term": "序号",
+    "expected_target": "number",
+    "glossary_rows": [
+      16790
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00177",
+    "segment_id": "s00366",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00177",
+    "segment_id": "s00366",
+    "source_term": "名称",
+    "expected_target": "name",
+    "glossary_rows": [
+      16763
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00178",
+    "segment_id": "s00367",
+    "source_term": "设备",
+    "expected_target": "equipment",
+    "glossary_rows": [
+      9378
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00178",
+    "segment_id": "s00367",
+    "source_term": "型号",
+    "expected_target": "type",
+    "glossary_rows": [
+      805
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00178",
+    "segment_id": "s00367",
+    "source_term": "规格",
+    "expected_target": "specification",
+    "glossary_rows": [
+      17650
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00178",
+    "segment_id": "s00367",
+    "source_term": "性能",
+    "expected_target": "property",
+    "glossary_rows": [
+      14819
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00179",
+    "segment_id": "s00369",
+    "source_term": "数量",
+    "expected_target": "number",
+    "glossary_rows": [
+      10340
+    ],
+    "policy_level": "soft"
+  },
+  {
+    "request_id": "translate-00180",
+    "segment_id": "s00368",
+    "source_term": "单位",
+    "expected_target": "unit",
+    "glossary_rows": [
+      11501
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00181",
+    "segment_id": "s00370",
+    "source_term": "备注",
+    "expected_target": "remark",
+    "glossary_rows": [
+      15009
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00182",
+    "segment_id": "s00374",
+    "source_term": "屋顶",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39778
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00182",
+    "segment_id": "s00374",
+    "source_term": "排风机",
+    "expected_target": "exhaustfan",
+    "glossary_rows": [
+      26857
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00182",
+    "segment_id": "s00376",
+    "source_term": "屋顶",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39778
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00182",
+    "segment_id": "s00376",
+    "source_term": "排风机",
+    "expected_target": "exhaustfan",
+    "glossary_rows": [
+      26857
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00183",
+    "segment_id": "s00371",
+    "source_term": "送风机",
+    "expected_target": "supply fan",
+    "glossary_rows": [
+      27527
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00184",
+    "segment_id": "s00372",
+    "source_term": "风量",
+    "expected_target": "gas flow",
+    "glossary_rows": [
+      608
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00184",
+    "segment_id": "s00372",
+    "source_term": "静压",
+    "expected_target": "staticpressure",
+    "glossary_rows": [
+      25578
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00184",
+    "segment_id": "s00372",
+    "source_term": "过滤",
+    "expected_target": "filtration",
+    "glossary_rows": [
+      23593
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00184",
+    "segment_id": "s00372",
+    "source_term": "装置",
+    "expected_target": "device",
+    "glossary_rows": [
+      9316
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00185",
+    "segment_id": "s00374",
+    "source_term": "屋顶",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39778
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00185",
+    "segment_id": "s00374",
+    "source_term": "排风机",
+    "expected_target": "exhaustfan",
+    "glossary_rows": [
+      26857
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00186",
+    "segment_id": "s00378",
+    "source_term": "通风",
+    "expected_target": "ventilation",
+    "glossary_rows": [
+      21186
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00186",
+    "segment_id": "s00378",
+    "source_term": "镀锌钢板",
+    "expected_target": "galvanized steel sheet",
+    "glossary_rows": [
+      4242
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00186",
+    "segment_id": "s00378",
+    "source_term": "制作",
+    "expected_target": "fabrication",
+    "glossary_rows": [
+      24289
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00186",
+    "segment_id": "s00378",
+    "source_term": "矩形",
+    "expected_target": "rectangular shape",
+    "glossary_rows": [
+      11036
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00186",
+    "segment_id": "s00378",
+    "source_term": "厚度",
+    "expected_target": "thickness",
+    "glossary_rows": [
+      4926
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00187",
+    "segment_id": "s00376",
+    "source_term": "屋顶",
+    "expected_target": "roof",
+    "glossary_rows": [
+      39778
+    ],
+    "policy_level": "hard"
+  },
+  {
+    "request_id": "translate-00187",
+    "segment_id": "s00376",
+    "source_term": "排风机",
+    "expected_target": "exhaustfan",
+    "glossary_rows": [
+      26857
+    ],
+    "policy_level": "hard"
+  }
+]

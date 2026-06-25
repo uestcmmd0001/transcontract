@@ -22,3 +22,23 @@ cache/
 # Large original attachment package
 JSIS Slab caster Project （V7 WORD）20260513（editable）.zip
 JSIS Slab caster Project （V7 WORD）20260513（editable）/
+
+# === poccom版 追加：排除产物/密钥/大文件 ===
+out01/
+out02/
+out03/
+out04/
+out05/
+output06/
+runs5*/
+runs6*/
+runs7/
+runs8/
+md材料/
+计划书/
+反馈-*.md
+*总结*.md
+*.zip
+*.rar
+JSIS*/
+Part 2*/

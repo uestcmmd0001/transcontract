@@ -6,7 +6,7 @@ from docx import Document
 
 
 class DocxWriterTests(unittest.TestCase):
-    def test_writes_body_as_single_row_two_column_bilingual_table_for_zh_to_en(self):
+    def test_writes_body_as_per_row_two_column_bilingual_table_for_zh_to_en(self):
         from translator_app.docx_writer import write_bilingual_docx
         from translator_app.models import Block, Segment, TranslationResult
 
@@ -30,10 +30,13 @@ class DocxWriterTests(unittest.TestCase):
             doc = Document(str(output))
             self.assertEqual(len(doc.tables), 1)
             table = doc.tables[0]
-            self.assertEqual(len(table.rows), 1)
+            # 逐行对齐：每个源段一行，左译文右原文
+            self.assertEqual(len(table.rows), 2)
             self.assertEqual(len(table.columns), 2)
-            self.assertEqual(table.rows[0].cells[0].text, "Contract Price\nDelivery Date")
-            self.assertEqual(table.rows[0].cells[1].text, "合同价格\n交货日期")
+            self.assertEqual(table.rows[0].cells[0].text, "Contract Price")
+            self.assertEqual(table.rows[0].cells[1].text, "合同价格")
+            self.assertEqual(table.rows[1].cells[0].text, "Delivery Date")
+            self.assertEqual(table.rows[1].cells[1].text, "交货日期")
 
 
     def test_wrapper_table_renders_as_two_column_bilingual_table(self):
@@ -903,6 +906,38 @@ class DocxWriterTests(unittest.TestCase):
             self.assertEqual(row.cells[1].text, "合同价格")
             self.assertEqual(row.cells[0].paragraphs[0].runs[0].font.name, "Times New Roman")
             self.assertTrue(any(run.font.highlight_color is not None for run in row.cells[0].paragraphs[0].runs))
+
+    def test_mixed_bilingual_keeps_left_english_and_right_original_per_segment(self):
+        from translator_app.docx_writer import write_bilingual_docx
+        from translator_app.models import Block, Segment, TranslationResult
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "mixed.docx"
+            blocks = [
+                Block("b1", "paragraph", "Contract Price", position_path="body/p[0]"),
+                Block("b2", "paragraph", "合同价格", position_path="body/p[1]"),
+            ]
+            segments = [
+                Segment("s1", "b1", "Contract Price", "body/p[0]"),
+                Segment("s2", "b2", "合同价格", "body/p[1]"),
+            ]
+            translations = [
+                TranslationResult("s1", "合同价格", "mock", "mock"),
+                TranslationResult("s2", "Contract Price", "mock", "mock"),
+            ]
+
+            write_bilingual_docx(output, blocks, segments, translations, "mixed", layout="mixed-bilingual")
+
+            result = Document(str(output))
+            table = result.tables[0]
+            # 逐行对齐：每段一行
+            self.assertEqual(len(table.rows), 2)
+            # 左栏永远英文：英文段=英文原文，中文段=译成的英文
+            self.assertEqual(table.rows[0].cells[0].text, "Contract Price")
+            self.assertEqual(table.rows[1].cells[0].text, "Contract Price")
+            # 右栏永远是原文：英文段=英文原文(保留)，中文段=中文原文
+            self.assertEqual(table.rows[0].cells[1].text, "Contract Price")
+            self.assertEqual(table.rows[1].cells[1].text, "合同价格")
 
 
 if __name__ == "__main__":

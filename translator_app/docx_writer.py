@@ -9,6 +9,7 @@ from docx.shared import Inches, Pt
 
 from .chunker import _is_wrapper_table
 from .column_roles import column_roles
+from .lang_detect import detect_direction
 from .models import Block, FilteredTermHit, Segment, TermHit, TranslationResult
 from .term_policy import SoftTermHit
 
@@ -30,7 +31,7 @@ def write_bilingual_docx(
     segment_by_path = {segment.position_path: segment for segment in segment_list if segment.position_path}
     mark_terms_by_segment = _terms_by_segment(mark_terms)
 
-    if layout not in {"column", "aligned-table"}:
+    if layout not in {"column", "aligned-table", "mixed-bilingual"}:
         raise ValueError(f"Unknown layout: {layout}")
 
     if template_docx_path is not None and _has_single_wrapper_table(block_list) and layout == "column":
@@ -47,10 +48,11 @@ def write_bilingual_docx(
 
     doc = Document()
     structure_report = {"wrapper_tables": [], "true_tables": []}
+    source_para_index = _build_source_para_index(template_docx_path)
     body_items: List[tuple[Block, Optional[Segment]]] = []
     for block in block_list:
         if block.type == "table" and _should_write_as_wrapper(block, layout):
-            _flush_body_table(doc, body_items, translation_by_segment, direction, mark_terms_by_segment)
+            _flush_body_table(doc, body_items, translation_by_segment, direction, mark_terms_by_segment, source_para_index)
             body_items = []
             if layout == "aligned-table":
                 _write_aligned_wrapper_table(
@@ -74,19 +76,19 @@ def write_bilingual_docx(
                 )
             continue
         if block.type == "table":
-            _flush_body_table(doc, body_items, translation_by_segment, direction, mark_terms_by_segment)
+            _flush_body_table(doc, body_items, translation_by_segment, direction, mark_terms_by_segment, source_para_index)
             body_items = []
             _write_true_table(doc, block, segment_by_path, translation_by_segment, direction, mark_terms_by_segment)
             continue
         segment = _segment_for_block(block, segment_by_path, segment_list)
         if segment is None:
             if block.text.strip():
-                _flush_body_table(doc, body_items, translation_by_segment, direction, mark_terms_by_segment)
+                _flush_body_table(doc, body_items, translation_by_segment, direction, mark_terms_by_segment, source_para_index)
                 body_items = []
                 doc.add_paragraph(block.text)
             continue
         body_items.append((block, segment))
-    _flush_body_table(doc, body_items, translation_by_segment, direction, mark_terms_by_segment)
+    _flush_body_table(doc, body_items, translation_by_segment, direction, mark_terms_by_segment, source_para_index)
 
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -331,6 +333,13 @@ def _row_texts(para: Block, segment: Optional[Segment], translation_by_segment, 
     if segment is None:
         return para.text, para.text
     translated = _render_translation(translation_by_segment.get(segment.id))
+    if direction == "mixed":
+        segment_direction = detect_direction(segment.text).direction
+        if segment_direction == "zh_to_en":
+            # 中文段：左=译成的英文，右=中文原文（原文保留）
+            return translated, para.text
+        # 英文段：左=英文原文，右=英文原文（右栏永远是原文，不放中文译文）
+        return para.text, para.text
     roles = column_roles(direction)
     source_text = para.text
     translation_text = translated
@@ -345,27 +354,105 @@ def _flush_body_table(
     translation_by_segment,
     direction: str,
     mark_terms_by_segment=None,
+    source_para_index=None,
 ) -> None:
     if not items:
         return
-    table = doc.add_table(rows=1, cols=2)
+    table = doc.add_table(rows=0, cols=2)
     table.style = "Table Grid"
     table.autofit = False
-    _set_two_column_widths(table)
-    english_cell = table.rows[0].cells[0]
-    chinese_cell = table.rows[0].cells[1]
-    _clear_cell(english_cell)
-    _clear_cell(chinese_cell)
     for index, (block, segment) in enumerate(items):
         english_text, chinese_text = _row_texts(block, segment, translation_by_segment, direction)
-        english_paragraph = _append_cell_paragraph(english_cell, english_text, block, index)
-        chinese_paragraph = _append_cell_paragraph(chinese_cell, chinese_text, block, index)
+        row = table.add_row()
+        english_cell = row.cells[0]
+        chinese_cell = row.cells[1]
+        _clear_cell(english_cell)
+        _clear_cell(chinese_cell)
+        src_p = _source_para_node(source_para_index, block)
+        original_text = (block.text or "").strip()
+        # 原文侧（文本与原段落一致）→ deepcopy 原 OOXML，零损失保留 run 格式/编号/制表位
+        english_paragraph = _fill_cell(english_cell, english_text, block, src_p, original_text)
+        chinese_paragraph = _fill_cell(chinese_cell, chinese_text, block, src_p, original_text)
         _apply_language_fonts(english_paragraph, chinese_paragraph, direction)
         if mark_terms_by_segment and segment is not None:
-            source_paragraph = _source_paragraph(english_paragraph, chinese_paragraph, direction)
-            source_text = segment.text
-            _highlight_terms_in_paragraph(source_paragraph, source_text, mark_terms_by_segment.get(segment.id, []))
+            hits = mark_terms_by_segment.get(segment.id, [])
+            if hits:
+                # 标记两侧：源文侧标源术语(hit.source)，译文侧标对应译法(hit.target)。
+                if direction == "mixed":
+                    # 混合文档只译中文段：源文=右栏中文，译文=左栏英文
+                    source_paragraph, target_paragraph = chinese_paragraph, english_paragraph
+                else:
+                    source_paragraph = _source_paragraph(english_paragraph, chinese_paragraph, direction)
+                    target_paragraph = english_paragraph if source_paragraph is chinese_paragraph else chinese_paragraph
+                _highlight_terms_in_paragraph(source_paragraph, segment.text, hits)
+                _highlight_targets_in_paragraph(target_paragraph, target_paragraph.text or "", hits)
             _apply_language_fonts(english_paragraph, chinese_paragraph, direction)
+    _set_two_column_widths(table)
+
+
+def _fill_cell(cell, text: str, block: Block, src_p, original_text: str):
+    """原文侧 deepcopy 原段落 OOXML（零损失）；译文侧走文本写入。"""
+    if src_p is not None and text.strip() == original_text and original_text:
+        return _clone_source_into_cell(cell, src_p)
+    return _append_cell_paragraph(cell, text, block, 0)
+
+
+def _clone_source_into_cell(cell, src_p):
+    from docx.text.paragraph import Paragraph
+
+    # 清掉单元格默认空段，插入原段落 OOXML 的深拷贝
+    for p in list(cell._tc.findall(_qn("w:p"))):
+        cell._tc.remove(p)
+    new_p = deepcopy(src_p)
+    cell._tc.append(new_p)
+    return Paragraph(new_p, cell)
+
+
+def _qn(tag: str):
+    from docx.oxml.ns import qn
+
+    return qn(tag)
+
+
+def _build_source_para_index(template_docx_path):
+    """{position_path: 原段落 <w:p> element}，path 规则与 docx_reader 完全一致。"""
+    if template_docx_path is None:
+        return {}
+    try:
+        from .docx_reader import _iter_block_items
+        from docx import Document as _Doc
+        from docx.text.paragraph import Paragraph
+        from docx.table import Table
+    except Exception:
+        return {}
+    try:
+        doc = _Doc(str(template_docx_path))
+    except Exception:
+        return {}
+    index = {}
+
+    def walk(container, path):
+        para_i = 0
+        table_i = 0
+        for item in _iter_block_items(container):
+            if isinstance(item, Paragraph):
+                index[f"{path}/p[{para_i}]"] = item._p
+                para_i += 1
+            elif isinstance(item, Table):
+                tpath = f"{path}/table[{table_i}]"
+                for ri, row in enumerate(item.rows):
+                    for ci, cell in enumerate(row.cells):
+                        walk(cell, f"{tpath}/row[{ri}]/cell[{ci}]")
+                table_i += 1
+
+    walk(doc, "body")
+    return index
+
+
+def _source_para_node(source_para_index, block: Block):
+    if not source_para_index or not block.position_path:
+        return None
+    return source_para_index.get(block.position_path)
 
 
 def _write_true_table(doc, block: Block, segment_by_path, translation_by_segment, direction: str, mark_terms_by_segment=None) -> None:
@@ -395,11 +482,34 @@ def _write_true_table(doc, block: Block, segment_by_path, translation_by_segment
 
 
 def _set_two_column_widths(table) -> None:
-    table.columns[0].width = Inches(3.4)
-    table.columns[1].width = Inches(3.4)
+    # 列宽贴近 LZL 样例（左英 3.0in / 右中 3.5in），并加单线黑框
+    left_w, right_w = Inches(3.0), Inches(3.5)
+    table.columns[0].width = left_w
+    table.columns[1].width = right_w
     for row in table.rows:
-        row.cells[0].width = Inches(3.4)
-        row.cells[1].width = Inches(3.4)
+        row.cells[0].width = left_w
+        row.cells[1].width = right_w
+    _apply_black_borders(table)
+
+
+def _apply_black_borders(table) -> None:
+    """给表格套单线黑框（外框+内线），对齐 LZL-主合同 的 single/sz=4。"""
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+
+    tblPr = table._tbl.tblPr
+    existing = tblPr.find(qn("w:tblBorders"))
+    if existing is not None:
+        tblPr.remove(existing)
+    borders = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        el = OxmlElement(f"w:{edge}")
+        el.set(qn("w:val"), "single")
+        el.set(qn("w:sz"), "4")
+        el.set(qn("w:space"), "0")
+        el.set(qn("w:color"), "000000")
+        borders.append(el)
+    tblPr.append(borders)
 
 
 def _clear_cell(cell) -> None:
@@ -456,18 +566,41 @@ def _lost_styles(items: List[tuple[Block, Optional[Segment]]], output_paragraphs
     return losses
 
 
-def _set_paragraph_font(paragraph, font_name: str) -> None:
+def _set_paragraph_font(paragraph, font_name: str, east_asia: str = None) -> None:
+    from docx.oxml.ns import qn
+
+    paragraph.paragraph_format.line_spacing = 1.0
+    paragraph.paragraph_format.space_after = Pt(0)
     for run in paragraph.runs:
         run.font.name = font_name
+        rpr = run._element.get_or_add_rPr()
+        rfonts = rpr.find(qn("w:rFonts"))
+        if rfonts is None:
+            rfonts = rpr.makeelement(qn("w:rFonts"), {})
+            rpr.append(rfonts)
+        rfonts.set(qn("w:ascii"), font_name)
+        rfonts.set(qn("w:hAnsi"), font_name)
+        if east_asia:
+            rfonts.set(qn("w:eastAsia"), east_asia)
 
 
 def _apply_language_fonts(left_paragraph, right_paragraph, direction: str) -> None:
+    # 英文列 Times New Roman；中文列宋体（必须设 eastAsia，否则中文字体不生效）。
+    if direction == "mixed":
+        # mixed 下左栏恒英文、右栏恒中文（右栏可能是英文原文或中文原文，宋体兜底中文）
+        _set_paragraph_font(left_paragraph, "Times New Roman")
+        _set_paragraph_font(right_paragraph, "Times New Roman", east_asia="宋体")
+        return
     roles = column_roles(direction)
     english_paragraph = left_paragraph if roles.english_col == "left" else right_paragraph
+    chinese_paragraph = right_paragraph if roles.english_col == "left" else left_paragraph
     _set_paragraph_font(english_paragraph, "Times New Roman")
+    _set_paragraph_font(chinese_paragraph, "Times New Roman", east_asia="宋体")
 
 
 def _source_paragraph(left_paragraph, right_paragraph, direction: str):
+    if direction == "mixed":
+        return left_paragraph
     roles = column_roles(direction)
     return left_paragraph if roles.source_col == "left" else right_paragraph
 
@@ -510,6 +643,39 @@ def _rewrite_paragraph_with_highlights(paragraph, text: str, hits: List[TermHit]
 def _highlight_terms_in_paragraph(paragraph, text: str, hits: List[TermHit]) -> None:
     if hits:
         _rewrite_paragraph_with_highlights(paragraph, text, hits)
+
+
+def _highlight_targets_in_paragraph(paragraph, text: str, hits: List[TermHit]) -> None:
+    """译文侧：按 hit.target 在译文中按字符串查找定位并高亮，体现术语映射已落实。"""
+    if not hits or not text:
+        return
+    spans = []
+    lowered = text.lower()
+    for hit in hits:
+        target = (getattr(hit, "target", "") or "").strip()
+        if not target:
+            continue
+        pos = lowered.find(target.lower())
+        if pos < 0:
+            continue
+        spans.append((pos, pos + len(target), hit))
+    if not spans:
+        return
+    spans.sort(key=lambda s: (s[0], -(s[1] - s[0])))
+    style = paragraph.style
+    paragraph.clear()
+    paragraph.style = style
+    cursor = 0
+    for start, end, hit in spans:
+        if start < cursor:
+            continue
+        if start > cursor:
+            paragraph.add_run(text[cursor:start])
+        run = paragraph.add_run(text[start:end])
+        _mark_term_run(run, hit)
+        cursor = end
+    if cursor < len(text):
+        paragraph.add_run(text[cursor:])
 
 
 def _mark_term_run(run, hit: TermHit) -> None:
