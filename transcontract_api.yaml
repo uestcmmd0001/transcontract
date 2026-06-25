@@ -34,4 +34,4 @@ spec:
   ports:
   - port: 8000
     targetPort: 8000
-    nodePort: 30998 # Access at http://10.240.200.46:30998
+    nodePort: 31008 # Access at http://10.240.200.46:30998

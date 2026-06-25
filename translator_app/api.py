@@ -36,6 +36,7 @@ load_dotenv()  # load .env into os.environ before config reads it
 
 PROVIDERS = ["qwen", "openai", "claudecode", "mock"]
 DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+SUPPORTED_INPUT_EXTS = (".docx", ".doc", ".wps", ".odt", ".rtf")
 
 app = FastAPI(title="Transcontract Translator API", version="1.0.0")
 
@@ -73,6 +74,7 @@ def _run_job(run_id: str, input_path: Path, glossary_path: Path,
              output_path: Path, provider: str, protocol: Optional[str]) -> None:
     _set_job(run_id, status="running")
     try:
+        input_path = api_utils.convert_to_docx(input_path)
         run = run_pipeline(
             input_docx=input_path,
             glossary_xlsx=glossary_path,
@@ -138,6 +140,9 @@ def _run_translation_task(request_data: TranslateRequest) -> None:
 
         logger.info("Downloaded document: %s (%s bytes)", doc_path.name, doc_path.stat().st_size)
 
+        # 1b. Convert to .docx if needed (e.g. legacy .doc) via the conversion service
+        doc_path = api_utils.convert_to_docx(doc_path)
+
         # 2. Run the translation pipeline with the project's default glossary
         output_dir = Path("output") / str(task_id)
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -182,15 +187,15 @@ def health() -> Dict[str, str]:
 
 @app.post("/jobs", status_code=202)
 async def create_job(
-    input_file: UploadFile = File(..., description="Source .docx"),
+    input_file: UploadFile = File(..., description="Source document (.docx/.doc/.wps/.odt/.rtf)"),
     glossary_file: UploadFile = File(..., description="Glossary .xlsx"),
     provider: str = Form("mock"),
     protocol: Optional[str] = Form(None),
 ) -> Dict[str, str]:
     if provider not in PROVIDERS:
         raise HTTPException(400, f"provider must be one of {PROVIDERS}")
-    if not (input_file.filename or "").lower().endswith(".docx"):
-        raise HTTPException(400, "input_file must be a .docx")
+    if not (input_file.filename or "").lower().endswith(SUPPORTED_INPUT_EXTS):
+        raise HTTPException(400, f"input_file must be one of {SUPPORTED_INPUT_EXTS}")
     if not (glossary_file.filename or "").lower().endswith(".xlsx"):
         raise HTTPException(400, "glossary_file must be an .xlsx")
 

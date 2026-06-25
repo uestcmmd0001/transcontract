@@ -14,6 +14,34 @@ UPLOAD_API_URL = os.environ.get(
 FINISH_JOB_API_URL = os.environ.get(
     "FINISH_JOB_API_URL", "http://192.168.55.66:8086/MiniA/finishAJob"
 )
+CONVERSION_API_URL = os.environ.get(
+    "CONVERSION_API_URL", "http://10.240.13.14:8001/convert"
+)
+
+
+def convert_to_docx(file_path: Path) -> Path:
+    """Convert a non-.docx document to .docx via the conversion service.
+
+    Returns the path to a .docx file. If the input is already .docx the same
+    path is returned unchanged.
+    """
+    if file_path.suffix.lower() == ".docx":
+        return file_path
+
+    docx_path = file_path.with_suffix(".docx")
+    logger.info("Converting %s to docx via %s", file_path.name, CONVERSION_API_URL)
+    with open(file_path, "rb") as f:
+        files = {"file": (file_path.name, f, "application/octet-stream")}
+        resp = requests.post(
+            CONVERSION_API_URL,
+            params={"target_format": "docx"},
+            files=files,
+            timeout=180,
+        )
+        resp.raise_for_status()
+    docx_path.write_bytes(resp.content)
+    logger.info("Converted to %s (%s bytes)", docx_path.name, docx_path.stat().st_size)
+    return docx_path
 
 
 def upload_result(file_path: Path, task_id: int) -> bool:
