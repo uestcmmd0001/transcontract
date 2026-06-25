@@ -15,7 +15,6 @@ jobs:
           GITEA_SERVER_URL: ${{ gitea.server_url }}
           GITEA_REPOSITORY: ${{ gitea.repository }}
           GITEA_REF_NAME: ${{ gitea.ref_name }}
-          CHECKOUT_TOKEN: ${{ secrets.REPO_READ_TOKEN }}
         run: |
           if [ -f /etc/apt/sources.list ]; then
             sed -i 's|http://archive.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://ports.ubuntu.com/ubuntu-ports|https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports|g' /etc/apt/sources.list
@@ -34,13 +33,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git init .
 
-          if [ -n "$CHECKOUT_TOKEN" ]; then
-            git config http.extraheader "Authorization: token ${CHECKOUT_TOKEN}"
-            git fetch --depth 50 "$REPO_URL" "$GITEA_REF_NAME"
-            git config --unset-all http.extraheader
-          else
-            git fetch --depth 50 "$REPO_URL" "$GITEA_REF_NAME"
-          fi
+          git fetch --depth 50 "$REPO_URL" "$GITEA_REF_NAME"
 
           git checkout -B "$GITEA_REF_NAME" FETCH_HEAD
 
