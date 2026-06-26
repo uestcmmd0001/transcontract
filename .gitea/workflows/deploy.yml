@@ -61,10 +61,11 @@ jobs:
           ssh-keyscan -H "$BACKEND_HOST" >> ~/.ssh/known_hosts
 
           # Sync repository root into $DEPLOY_DIR on the deploy host.
-          # Keep the server-managed .env file and the .git metadata untouched.
+          # Exclude .env so the server-managed copy is neither overwritten nor
+          # deleted (--delete never removes excluded files). Same for .git metadata.
           sshpass -p "$DEPLOY_PASS" rsync -avz --delete \
             --rsync-path="sudo -n /usr/bin/rsync" \
-            --filter='protect .env' \
+            --exclude='.env' \
             --exclude='.git/' \
             --exclude='__pycache__/' \
             ./ \

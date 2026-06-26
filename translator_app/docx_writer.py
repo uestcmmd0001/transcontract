@@ -404,8 +404,23 @@ def _clone_source_into_cell(cell, src_p):
     for p in list(cell._tc.findall(_qn("w:p"))):
         cell._tc.remove(p)
     new_p = deepcopy(src_p)
+    _strip_section_break(new_p)
     cell._tc.append(new_p)
     return Paragraph(new_p, cell)
+
+
+def _strip_section_break(p) -> None:
+    """移除段落里的 <w:sectPr> 及其 header/footer 引用。
+
+    源段落可能携带分节符，其 headerReference/footerReference 指向输入文档的
+    关系 ID（rId…）。这些关系不会被复制进输出包，留下悬空引用会让 Word 判定
+    文件损坏拒绝打开；分节符放进表格单元格本身也是非法 OOXML。
+    """
+    pPr = p.find(_qn("w:pPr"))
+    if pPr is None:
+        return
+    for sect_pr in pPr.findall(_qn("w:sectPr")):
+        pPr.remove(sect_pr)
 
 
 def _qn(tag: str):

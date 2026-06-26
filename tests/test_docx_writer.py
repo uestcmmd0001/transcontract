@@ -939,6 +939,57 @@ class DocxWriterTests(unittest.TestCase):
             self.assertEqual(table.rows[0].cells[1].text, "Contract Price")
             self.assertEqual(table.rows[1].cells[1].text, "合同价格")
 
+    def test_cloned_source_paragraph_drops_section_break_to_avoid_corrupt_docx(self):
+        # 源段落带分节符(<w:sectPr>)时，克隆进单元格不能保留它：分节符里的
+        # header/footerReference 指向输入文档的关系 ID，输出包没有这些关系，
+        # 悬空引用会让 Word 判定文件损坏拒绝打开。
+        import zipfile
+
+        from docx.oxml.ns import qn
+        from docx.oxml import OxmlElement
+
+        from translator_app.docx_reader import read_docx_blocks
+        from translator_app.docx_writer import write_bilingual_docx
+        from translator_app.models import Segment, TranslationResult
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            template = root / "template.docx"
+            output = root / "out.docx"
+
+            source_doc = Document()
+            para = source_doc.add_paragraph("合同价格")
+            pPr = para._p.get_or_add_pPr()
+            sect_pr = OxmlElement("w:sectPr")
+            footer_ref = OxmlElement("w:footerReference")
+            footer_ref.set(qn("w:type"), "default")
+            footer_ref.set(qn("r:id"), "rId999")  # 输出包里不存在的悬空引用
+            sect_pr.append(footer_ref)
+            pPr.append(sect_pr)
+            source_doc.save(template)
+
+            blocks = read_docx_blocks(template)
+            segments = [Segment("s1", blocks[0].id, "合同价格", "body/p[0]")]
+            translations = [TranslationResult("s1", "Contract Price", "mock", "mock")]
+
+            write_bilingual_docx(
+                output,
+                blocks,
+                segments,
+                translations,
+                "zh_to_en",
+                template_docx_path=template,
+            )
+
+            # 能被重新打开（python-docx 解析关系，悬空引用会暴露）
+            Document(str(output))
+            with zipfile.ZipFile(output) as zf:
+                document_xml = zf.read("word/document.xml").decode("utf-8")
+            self.assertNotIn("footerReference", document_xml)
+            self.assertNotIn("rId999", document_xml)
+            # 单元格内不得出现分节符（非法 OOXML）
+            self.assertEqual(document_xml.count("<w:sectPr"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
