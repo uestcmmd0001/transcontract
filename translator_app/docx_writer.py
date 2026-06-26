@@ -232,7 +232,7 @@ def _write_wrapper_table(
     table = doc.add_table(rows=1, cols=2)
     table.style = "Table Grid"
     table.autofit = False
-    _set_two_column_widths(table)
+    _set_two_column_widths(table, borders="none")
     left_cell = table.rows[0].cells[0]
     right_cell = table.rows[0].cells[1]
     _clear_cell(left_cell)
@@ -387,7 +387,7 @@ def _flush_body_table(
                 _highlight_terms_in_paragraph(source_paragraph, segment.text, hits)
                 _highlight_targets_in_paragraph(target_paragraph, target_paragraph.text or "", hits)
             _apply_language_fonts(english_paragraph, chinese_paragraph, direction)
-    _set_two_column_widths(table)
+    _set_two_column_widths(table, borders="none")
 
 
 def _fill_cell(cell, text: str, block: Block, src_p, original_text: str):
