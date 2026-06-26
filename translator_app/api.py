@@ -160,6 +160,7 @@ def _run_translation_task(request_data: TranslateRequest) -> None:
             provider=_config.default_provider,
             protocol=None,
             runs_dir=str(RUNS_DIR),
+            progress_callback=lambda status_info: api_utils.mark_progress(task_id, status_info),
         )
         _set_job(job_id, status="done", real_run_id=run.run_id)
 

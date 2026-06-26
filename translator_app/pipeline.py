@@ -19,6 +19,18 @@ from .term_verifier import correct_missing_terms
 from .translator import create_translator
 
 
+STAGE_LABELS = {
+    "extract": "正在提取文档内容",
+    "detect": "正在识别语言方向",
+    "chunk": "正在切分段落",
+    "glossary": "正在匹配术语",
+    "translate": "正在翻译",
+    "validate": "正在校验术语",
+    "audit": "正在生成审计报告",
+    "output": "正在生成双语文档",
+}
+
+
 def run_pipeline(
     input_docx: Union[str, Path],
     glossary_xlsx: Union[str, Path],
@@ -31,10 +43,20 @@ def run_pipeline(
     translator_override=None,
     max_segments: int = None,
     layout: str = "column",
+    progress_callback=None,
 ) -> RunInfo:
     input_docx = Path(input_docx)
     glossary_xlsx = Path(glossary_xlsx)
     output_docx = Path(output_docx)
+
+    def _report(stage: str) -> None:
+        if progress_callback is None:
+            return
+        position = STAGES.index(stage) + 1
+        try:
+            progress_callback(f"{STAGE_LABELS[stage]}... ({position}/{len(STAGES)})")
+        except Exception:  # progress reporting must never break the pipeline
+            pass
 
     store = ArtifactStore(Path(runs_dir))
     run = store.get_run(resume) if resume else store.create_run(input_docx.name)
@@ -51,6 +73,7 @@ def run_pipeline(
 
     reuse_until = _stage_index(from_stage) if from_stage else -1
 
+    _report("extract")
     if _should_reuse("extract", reuse_until):
         blocks = [_block_from_dict(item) for item in store.read_json(run, "01_extracted/blocks.json")]
         store.update_stage(run.run_id, "extract", "reused")
@@ -60,6 +83,7 @@ def run_pipeline(
         store.update_stage(run.run_id, "extract", "done")
         store.write_json(run, "01_extracted/blocks.json", [block.to_dict() for block in blocks], stage="extract")
 
+    _report("detect")
     if _should_reuse("detect", reuse_until):
         direction = LanguageDetection(**store.read_json(run, "02_detect/direction.json"))
         store.update_stage(run.run_id, "detect", "reused")
@@ -70,6 +94,7 @@ def run_pipeline(
         store.update_stage(run.run_id, "detect", "done")
         store.write_json(run, "02_detect/direction.json", direction.to_dict(), stage="detect")
 
+    _report("chunk")
     if _should_reuse("chunk", reuse_until):
         segments = [Segment(**item) for item in store.read_json(run, "04_chunks/chunks.json")]
         store.update_stage(run.run_id, "chunk", "reused")
@@ -81,6 +106,7 @@ def run_pipeline(
         store.update_stage(run.run_id, "chunk", "done")
         store.write_json(run, "04_chunks/chunks.json", [segment.to_dict() for segment in segments], stage="chunk")
 
+    _report("glossary")
     if _should_reuse("glossary", reuse_until):
         hits = [TermHit(**item) for item in store.read_json(run, "03_glossary/term_hits.json")]
         soft_hits = [SoftTermHit(**item) for item in _read_optional_json(store, run, "03_glossary/soft_term_hits.json")]
@@ -132,6 +158,7 @@ def run_pipeline(
         config.providers[provider].protocol = protocol
     translator = translator_override or create_translator(provider, config=config)
 
+    _report("translate")
     if _should_reuse("translate", reuse_until):
         translations = [
             TranslationResult(**item) for item in store.read_jsonl(run, "05_translate/translations.jsonl")
@@ -151,6 +178,7 @@ def run_pipeline(
         failed = [item.to_dict() for item in translations if item.raw_status == "failed"]
         store.write_json(run, "05_translate/failed_segments.json", failed, stage="translate")
 
+    _report("validate")
     if _should_reuse("validate", reuse_until):
         from .term_verifier import TermVerificationReport
 
@@ -179,6 +207,7 @@ def run_pipeline(
         store.write_json(run, "06_validate/term_report.json", report.to_dict(), stage="validate")
         _write_term_audit(store, run, hits, translations, report)
 
+    _report("audit")
     if _should_reuse("audit", reuse_until):
         store.read_json(run, "07_audit/audit_summary.json")
         store.update_stage(run.run_id, "audit", "reused")
@@ -205,6 +234,7 @@ def run_pipeline(
         store.append_run_log(run.run_id, f"audit occurrences={len(audit.occurrences)} entries={len(audit.entries)}")
         store.update_stage(run.run_id, "audit", "done")
 
+    _report("output")
     output_dir = run.path / "07_output"
     output_dir.mkdir(parents=True, exist_ok=True)
     delivery_dir = output_dir / "delivery"

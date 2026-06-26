@@ -279,7 +279,7 @@ def _write_aligned_wrapper_table(
     table = doc.add_table(rows=max(1, len(items)), cols=2)
     table.style = "Table Grid"
     table.autofit = False
-    _set_two_column_widths(table)
+    _set_two_column_widths(table, borders="none")
     for index, (para, segment) in enumerate(items):
         row = table.rows[index]
         left_cell = row.cells[0]
@@ -496,15 +496,37 @@ def _write_true_table(doc, block: Block, segment_by_path, translation_by_segment
             _append_cell_paragraph(target_cell, cell_block.text, cell_block, 0)
 
 
-def _set_two_column_widths(table) -> None:
-    # 列宽贴近 LZL 样例（左英 3.0in / 右中 3.5in），并加单线黑框
+def _set_two_column_widths(table, borders: str = "black") -> None:
+    # 列宽贴近 LZL 样例（左英 3.0in / 右中 3.5in）
     left_w, right_w = Inches(3.0), Inches(3.5)
     table.columns[0].width = left_w
     table.columns[1].width = right_w
     for row in table.rows:
         row.cells[0].width = left_w
         row.cells[1].width = right_w
-    _apply_black_borders(table)
+    if borders == "none":
+        _apply_transparent_borders(table)
+    else:
+        _apply_black_borders(table)
+
+
+def _apply_transparent_borders(table) -> None:
+    """隐藏表格边框：外框+内线全部设为 none（透明），用于对照表布局。"""
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+
+    tblPr = table._tbl.tblPr
+    existing = tblPr.find(qn("w:tblBorders"))
+    if existing is not None:
+        tblPr.remove(existing)
+    borders = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        el = OxmlElement(f"w:{edge}")
+        el.set(qn("w:val"), "none")
+        el.set(qn("w:sz"), "0")
+        el.set(qn("w:space"), "0")
+        borders.append(el)
+    tblPr.append(borders)
 
 
 def _apply_black_borders(table) -> None:
