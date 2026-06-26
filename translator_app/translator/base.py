@@ -1,13 +1,13 @@
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import Iterable, List
+from typing import Dict, Iterable, List, Tuple
 
 from translator_app.config import ProviderConfig
-from translator_app.models import Segment, TermHit, TranslationResult
+from translator_app.models import IntermediateTranslation, Segment, TermCorrection, TermHit, TranslationResult
 from translator_app.json_repair import JsonRepairError, parse_translation_json
-from translator_app.prompt import PROMPT_VERSION
-from translator_app.translation_cache import TranslationCache, translation_cache_key
-from translator_app.translator.protocols import build_request
+from translator_app.prompt import PROMPT_VERSION, POSTERIOR_FREE_PROMPT_VERSION, POSTERIOR_REWRITE_PROMPT_VERSION
+from translator_app.translation_cache import TranslationCache, translation_cache_key, posterior_pass1_cache_key, posterior_pass2_cache_key
+from translator_app.translator.protocols import build_request, build_translate_free_request, build_term_rewrite_request
 
 
 class BaseTranslator:
@@ -46,6 +46,69 @@ class MockTranslator(BaseTranslator):
             )
             for segment in segments
         ]
+
+    def translate_free_segments(
+        self, segments: Iterable[Segment], direction: str
+    ) -> List[IntermediateTranslation]:
+        results = []
+        for segment in segments:
+            # Mock: extract first few words as simulated term_map
+            words = segment.text.split()
+            term_map = {}
+            if len(words) >= 2:
+                key = " ".join(words[:2]).lower().strip(".,;:")
+                term_map[key] = f"[模拟译词:{key}]"
+            results.append(
+                IntermediateTranslation(
+                    segment_id=segment.id,
+                    text=f"[mock free {direction}] {segment.text}",
+                    provider=self.provider_name,
+                    model="mock",
+                    term_map=term_map,
+                )
+            )
+        return results
+
+    def rewrite_terms(
+        self, rewrite_payloads: List[dict], direction: str
+    ) -> List[Tuple[TranslationResult, List[dict]]]:
+        results = []
+        for payload in rewrite_payloads:
+            seg_id = payload["id"]
+            current = payload.get("current_translation", "")
+            corrections = payload.get("term_corrections", [])
+            actions = []
+            revised = current
+            for correction in corrections:
+                required = correction.get("required_term", "")
+                current_rendering = correction.get("current_rendering")
+                if current_rendering and current_rendering in revised and required:
+                    revised = revised.replace(current_rendering, required, 1)
+                    actions.append({
+                        "source_term": correction.get("source_term", ""),
+                        "decision": "revised",
+                        "before": current_rendering,
+                        "after": required,
+                        "reason": "mock revision",
+                    })
+                else:
+                    actions.append({
+                        "source_term": correction.get("source_term", ""),
+                        "decision": "already_ok",
+                        "before": current_rendering or "",
+                        "after": current_rendering or "",
+                        "reason": "already matches",
+                    })
+            results.append((
+                TranslationResult(
+                    segment_id=seg_id,
+                    text=revised,
+                    provider=self.provider_name,
+                    model="mock",
+                ),
+                actions,
+            ))
+        return results
 
     def correct_terms(
         self, translations: Iterable[TranslationResult], missing_terms: Iterable[TermHit], direction: str
@@ -238,6 +301,219 @@ class HttpTranslator(BaseTranslator):
                 )
         return [by_segment[item.segment_id] for item in translation_list]
 
+    def translate_free_segments(
+        self, segments: Iterable[Segment], direction: str
+    ) -> List[IntermediateTranslation]:
+        """Pass 1：无词表约束的自由翻译，返回含 term_map 的 IntermediateTranslation 列表。"""
+        segment_list = list(segments)
+        pass1_cache = TranslationCache(self.cache.root.parent, namespace="pass1") if self.cache else None
+        results_by_id: Dict[str, IntermediateTranslation] = {}
+
+        # 读缓存
+        if pass1_cache:
+            for segment in segment_list:
+                key = posterior_pass1_cache_key(segment, direction, POSTERIOR_FREE_PROMPT_VERSION, self.provider_config.model)
+                cached = pass1_cache.read(key, segment.id)
+                if cached is not None:
+                    results_by_id[segment.id] = IntermediateTranslation(
+                        segment_id=cached.segment_id,
+                        text=cached.text,
+                        provider=cached.provider,
+                        model=cached.model,
+                        raw_status=cached.raw_status,
+                    )
+
+        pending = [s for s in segment_list if s.id not in results_by_id]
+        cached_count = len(segment_list) - len(pending)
+
+        batches = _batched(pending, self.batch_size)
+        for batch in batches:
+            batch_results = self._translate_free_batch(batch, direction)
+            for result in batch_results:
+                results_by_id[result.segment_id] = result
+                if pass1_cache and result.raw_status == "ok":
+                    seg = next((s for s in batch if s.id == result.segment_id), None)
+                    if seg:
+                        key = posterior_pass1_cache_key(seg, direction, POSTERIOR_FREE_PROMPT_VERSION, self.provider_config.model)
+                        pass1_cache.write(key, result)
+
+        print(f"  [Pass 1] 共翻译 {len(segment_list)} 段，缓存命中 {cached_count} 段，新翻译 {len(pending)} 段")
+        return [results_by_id[s.id] for s in segment_list]
+
+    def _translate_free_batch(self, segment_list: List[Segment], direction: str) -> List[IntermediateTranslation]:
+        request = build_translate_free_request(self.provider_config, segment_list, direction)
+        try:
+            response = self._post_with_retries(request)
+            content = _extract_openai_message_content(response)
+        except Exception as exc:
+            return [
+                IntermediateTranslation(
+                    segment_id=s.id, text="", provider=self.provider_name,
+                    model=self.provider_config.model, raw_status="failed", error=str(exc),
+                )
+                for s in segment_list
+            ]
+        try:
+            rows = _parse_json_preserve_fields(content)
+        except JsonRepairError:
+            if len(segment_list) != 1:
+                results: List[IntermediateTranslation] = []
+                for segment in segment_list:
+                    results.extend(self._translate_free_batch([segment], direction))
+                return results
+            rows = [{"id": segment_list[0].id, "translation": content.strip()}]
+
+        by_id: Dict[str, dict] = {row.get("id"): row for row in rows}
+        results = []
+        for segment in segment_list:
+            row = by_id.get(segment.id, {})
+            translation_text = row.get("translation", "")
+            term_map = row.get("term_map", {})
+            if not isinstance(term_map, dict):
+                term_map = {}
+            result = IntermediateTranslation(
+                segment_id=segment.id,
+                text=translation_text,
+                provider=self.provider_name,
+                model=self.provider_config.model,
+                term_map={k.lower(): v for k, v in term_map.items()},
+            )
+            src_preview = segment.text[:40].replace("\n", " ")
+            tgt_preview = translation_text[:40].replace("\n", " ")
+            map_preview = dict(list(term_map.items())[:3])
+            print(f"  [Pass 1] {segment.id}: \"{src_preview}\" → \"{tgt_preview}\" | term_map: {map_preview}")
+            results.append(result)
+        return results
+
+    def rewrite_terms(
+        self, rewrite_payloads: List[dict], direction: str
+    ) -> List[Tuple[TranslationResult, List[dict]]]:
+        """Pass 2：最小化术语修订，返回 (TranslationResult, actions) 列表。"""
+        if not rewrite_payloads:
+            return []
+        pass2_cache = TranslationCache(self.cache.root.parent, namespace="pass2") if self.cache else None
+        results: List[Tuple[TranslationResult, List[dict]]] = []
+        pending_payloads = []
+
+        for payload in rewrite_payloads:
+            if pass2_cache:
+                corrections = [
+                    TermCorrection(
+                        segment_id=payload["id"],
+                        source_term=c.get("source_term", ""),
+                        glossary_target=c.get("required_term", ""),
+                        intermediate_rendering=c.get("current_rendering"),
+                        policy_level=c.get("policy_level", "hard"),
+                        needs_rewrite=True,
+                    )
+                    for c in payload.get("term_corrections", [])
+                ]
+                key = posterior_pass2_cache_key(
+                    payload.get("current_translation", ""),
+                    corrections,
+                    POSTERIOR_REWRITE_PROMPT_VERSION,
+                    self.provider_config.model,
+                )
+                cached = pass2_cache.read(key, payload["id"])
+                if cached is not None:
+                    cached_actions = pass2_cache.read_actions(key) or []
+                    results.append((cached, cached_actions))
+                    continue
+            pending_payloads.append(payload)
+
+        batches = [pending_payloads[i:i + self.batch_size] for i in range(0, len(pending_payloads), self.batch_size)]
+        for batch in batches:
+            batch_results = self._rewrite_batch(batch, direction)
+            for result, actions, payload in zip(batch_results[0], batch_results[1], batch):
+                results.append((result, actions))
+                if pass2_cache and result.raw_status == "ok":
+                    corrections = [
+                        TermCorrection(
+                            segment_id=payload["id"],
+                            source_term=c.get("source_term", ""),
+                            glossary_target=c.get("required_term", ""),
+                            intermediate_rendering=c.get("current_rendering"),
+                            policy_level=c.get("policy_level", "hard"),
+                            needs_rewrite=True,
+                        )
+                        for c in payload.get("term_corrections", [])
+                    ]
+                    key = posterior_pass2_cache_key(
+                        payload.get("current_translation", ""),
+                        corrections,
+                        POSTERIOR_REWRITE_PROMPT_VERSION,
+                        self.provider_config.model,
+                    )
+                    pass2_cache.write(key, result)
+                    pass2_cache.write_actions(key, actions)
+        return results
+
+    def _rewrite_batch(self, payloads: List[dict], direction: str) -> Tuple[List[TranslationResult], List[List[dict]]]:
+        request = build_term_rewrite_request(self.provider_config, payloads, direction)
+        try:
+            response = self._post_with_retries(request)
+            content = _extract_openai_message_content(response)
+        except Exception as exc:
+            failed_results = []
+            failed_actions = []
+            for payload in payloads:
+                failed_results.append(TranslationResult(
+                    segment_id=payload["id"],
+                    text=payload.get("current_translation", ""),
+                    provider=self.provider_name,
+                    model=self.provider_config.model,
+                    raw_status="ok",
+                ))
+                failed_actions.append([{
+                    "source_term": "",
+                    "decision": "revision_failed",
+                    "before": "",
+                    "after": "",
+                    "reason": str(exc),
+                }])
+            return failed_results, failed_actions
+
+        try:
+            rows = _parse_json_preserve_fields(content)
+        except JsonRepairError:
+            if len(payloads) != 1:
+                all_results = []
+                all_actions = []
+                for payload in payloads:
+                    r, a = self._rewrite_batch([payload], direction)
+                    all_results.extend(r)
+                    all_actions.extend(a)
+                return all_results, all_actions
+            rows = [{"id": payloads[0]["id"], "translation": content.strip(), "actions": []}]
+
+        by_id = {row.get("id"): row for row in rows}
+        result_list = []
+        action_list = []
+        for payload in payloads:
+            row = by_id.get(payload["id"], {})
+            translation_text = row.get("translation", payload.get("current_translation", ""))
+            actions = row.get("actions", [])
+            if not isinstance(actions, list):
+                actions = []
+            result_list.append(TranslationResult(
+                segment_id=payload["id"],
+                text=translation_text,
+                provider=self.provider_name,
+                model=self.provider_config.model,
+            ))
+            action_list.append(actions)
+            for action in actions:
+                decision = action.get("decision", "")
+                src_term = action.get("source_term", "")
+                before = action.get("before", "")
+                after = action.get("after", "")
+                reason = action.get("reason", "")
+                if decision == "revised":
+                    print(f"  [Pass 2] {payload['id']}: revised \"{before}\"→\"{after}\" ({reason})")
+                elif decision in ("model_better", "dirty_term_ignored"):
+                    print(f"  [Pass 2] {payload['id']}: {decision} \"{src_term}\" ({reason})")
+        return result_list, action_list
+
     def _handle_batch_failure(
         self, segment_list: List[Segment], direction: str, term_hits: List[TermHit], exc: Exception
     ) -> List[TranslationResult]:
@@ -370,3 +646,62 @@ def _looks_like_heading(text: str) -> bool:
     if len(stripped) <= 40 and stripped[:1].isdigit() and "." in stripped[:8]:
         return True
     return False
+
+
+def _parse_json_preserve_fields(content: str) -> List[dict]:
+    """与 parse_translation_json 类似，但保留 term_map / actions 等额外字段。"""
+    import json as _json
+    import re as _re
+
+    candidate = content.strip()
+    # 去除 markdown code fence
+    fence_match = _re.match(r"^```(?:json)?\s*(.*?)\s*```$", candidate, _re.DOTALL)
+    if fence_match:
+        candidate = fence_match.group(1).strip()
+    # 去除尾逗号
+    candidate = _re.sub(r",\s*([\]}])", r"\1", candidate)
+
+    def _try_parse(text: str):
+        parsed = _json.loads(text)
+        if isinstance(parsed, dict) and isinstance(parsed.get("segments"), list):
+            parsed = parsed["segments"]
+        elif isinstance(parsed, dict):
+            parsed = [parsed]
+        if not isinstance(parsed, list) or not all(isinstance(item, dict) for item in parsed):
+            raise JsonRepairError("JSON must be a list of objects")
+        # normalize: ensure id and translation fields exist, but keep all other fields
+        result = []
+        for item in parsed:
+            translation = item.get("translation")
+            if translation is None:
+                translation = item.get("text", "")
+            row = dict(item)
+            row["translation"] = translation
+            result.append(row)
+        return result
+
+    try:
+        return _try_parse(candidate)
+    except (_json.JSONDecodeError, JsonRepairError):
+        pass
+
+    # Extract JSON region
+    stripped = candidate.strip()
+    if stripped.startswith("[") and stripped.endswith("]"):
+        region = stripped
+    elif stripped.startswith("{") and stripped.endswith("}"):
+        region = stripped
+    else:
+        start = candidate.find("[")
+        end = candidate.rfind("]")
+        if start >= 0 and end > start:
+            region = candidate[start:end + 1]
+        else:
+            start = candidate.find("{")
+            end = candidate.rfind("}")
+            region = candidate[start:end + 1] if start >= 0 and end > start else candidate
+
+    try:
+        return _try_parse(region)
+    except (_json.JSONDecodeError, JsonRepairError) as exc:
+        raise JsonRepairError(str(exc)) from exc

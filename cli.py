@@ -28,6 +28,15 @@ def build_parser() -> argparse.ArgumentParser:
             "variants under 07_output/."
         ),
     )
+    parser.add_argument(
+        "--term-mode",
+        default="prior",
+        choices=["prior", "posterior"],
+        help=(
+            "Term handling mode. prior (default): inject glossary terms into LLM prompt before translation. "
+            "posterior: free translation first, then LLM-assisted term alignment as a second pass."
+        ),
+    )
     return parser
 
 
@@ -45,6 +54,7 @@ def main(argv=None) -> int:
         from_stage=args.from_stage,
         max_segments=args.max_segments,
         layout=args.layout,
+        term_mode=args.term_mode,
     )
     print(f"run_id={run.run_id}")
     return 0

@@ -4,7 +4,7 @@ from typing import Dict, Iterable, List
 
 from translator_app.config import ProviderConfig
 from translator_app.models import Segment, TermHit
-from translator_app.prompt import PROMPT_VERSION, get_system_prompt
+from translator_app.prompt import PROMPT_VERSION, POSTERIOR_FREE_PROMPT_VERSION, POSTERIOR_REWRITE_PROMPT_VERSION, get_system_prompt
 
 
 @dataclass
@@ -24,6 +24,10 @@ def build_request(
 ) -> PreparedRequest:
     if provider.protocol == "auto":
         raise ValueError("protocol auto is not resolved; specify openai_compatible or anthropic_native")
+    if mode == "translate_free":
+        return build_translate_free_request(provider, segments, direction)
+    if mode == "term_rewrite":
+        raise ValueError("term_rewrite mode requires build_term_rewrite_request() — call it directly")
     if provider.protocol == "openai_compatible":
         return build_openai_compatible_request(
             provider,
@@ -121,3 +125,70 @@ def _validate_api_key(provider: ProviderConfig) -> None:
     except UnicodeEncodeError as exc:
         env_name = f"{provider.name.upper()}_API_KEY"
         raise ValueError(f"{env_name} must contain only ASCII characters") from exc
+
+
+def build_translate_free_request(
+    provider: ProviderConfig,
+    segments: Iterable[Segment],
+    direction: str,
+) -> PreparedRequest:
+    """Pass 1：无词表约束的自由翻译，要求 LLM 返回 term_map。"""
+    _validate_api_key(provider)
+    segment_rows = [{"id": segment.id, "text": segment.text} for segment in segments]
+    user_content = {
+        "direction": direction,
+        "mode": "translate_free",
+        "prompt_version": POSTERIOR_FREE_PROMPT_VERSION,
+        "segments": segment_rows,
+    }
+    request_json = {
+        "model": provider.model,
+        "messages": [
+            {"role": "system", "content": get_system_prompt("translate_free", direction)},
+            {"role": "user", "content": json.dumps(user_content, ensure_ascii=False)},
+        ],
+        "temperature": 0,
+    }
+    if provider.name == "qwen":
+        request_json["chat_template_kwargs"] = {"enable_thinking": False}
+    return PreparedRequest(
+        url=provider.base_url,
+        headers={
+            "Authorization": f"Bearer {provider.api_key}",
+            "Content-Type": "application/json",
+        },
+        json=request_json,
+    )
+
+
+def build_term_rewrite_request(
+    provider: ProviderConfig,
+    rewrite_payloads: List[dict],
+    direction: str,
+) -> PreparedRequest:
+    """Pass 2：最小化术语修订，每个 payload 含 id/source/current_translation/term_corrections。"""
+    _validate_api_key(provider)
+    user_content = {
+        "direction": direction,
+        "mode": "term_rewrite",
+        "prompt_version": POSTERIOR_REWRITE_PROMPT_VERSION,
+        "segments": rewrite_payloads,
+    }
+    request_json = {
+        "model": provider.model,
+        "messages": [
+            {"role": "system", "content": get_system_prompt("term_rewrite", direction)},
+            {"role": "user", "content": json.dumps(user_content, ensure_ascii=False)},
+        ],
+        "temperature": 0,
+    }
+    if provider.name == "qwen":
+        request_json["chat_template_kwargs"] = {"enable_thinking": False}
+    return PreparedRequest(
+        url=provider.base_url,
+        headers={
+            "Authorization": f"Bearer {provider.api_key}",
+            "Content-Type": "application/json",
+        },
+        json=request_json,
+    )
