@@ -485,15 +485,30 @@ def _write_true_table(doc, block: Block, segment_by_path, translation_by_segment
         for para_index, para in enumerate(cell_block.children):
             segment = segment_by_path.get(para.position_path)
             translated = _render_translation(translation_by_segment.get(segment.id)) if segment else ""
-            stacked = [para.text, translated]
-            text = "\n".join(item for item in stacked if item)
-            paragraph = _append_cell_paragraph(target_cell, text, para, para_index)
-            if translated:
-                _set_paragraph_font(paragraph, "Times New Roman")
+            chinese_text, english_text = _stacked_table_texts(para.text, translated, direction)
+            paragraph_index = para_index * 2
+            paragraph = _append_cell_paragraph(target_cell, chinese_text, para, paragraph_index)
+            _set_paragraph_font(paragraph, "Times New Roman", east_asia="宋体")
+            english_paragraph = None
+            if english_text:
+                english_paragraph = _append_cell_paragraph(target_cell, english_text, para, paragraph_index + 1)
+                _set_paragraph_font(english_paragraph, "Times New Roman")
             if mark_terms_by_segment and segment is not None:
-                _highlight_terms_in_paragraph(paragraph, text, mark_terms_by_segment.get(segment.id, []))
+                hits = mark_terms_by_segment.get(segment.id, [])
+                source_paragraph = paragraph if direction == "zh_to_en" else english_paragraph
+                target_paragraph = english_paragraph if direction == "zh_to_en" else paragraph
+                if source_paragraph is not None:
+                    _highlight_terms_in_paragraph(source_paragraph, para.text, hits)
+                if target_paragraph is not None:
+                    _highlight_targets_in_paragraph(target_paragraph, target_paragraph.text or "", hits)
         if not cell_block.children and cell_block.text.strip():
             _append_cell_paragraph(target_cell, cell_block.text, cell_block, 0)
+
+
+def _stacked_table_texts(source_text: str, translated_text: str, direction: str):
+    if direction == "zh_to_en":
+        return source_text, translated_text
+    return translated_text, source_text
 
 
 def _set_two_column_widths(table, borders: str = "black") -> None:

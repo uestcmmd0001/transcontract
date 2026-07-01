@@ -158,6 +158,7 @@ def merge_final_translations(
 def build_pass2_term_hits(
     all_actions: List[dict],
     original_segments: List[Segment],
+    glossary_hits: List[TermHit] = None,
 ) -> List[TermHit]:
     """将 Pass 2 的 revised 决策转为 TermHit 列表，供 docx_writer 高亮使用。
 
@@ -166,6 +167,10 @@ def build_pass2_term_hits(
     _highlight_targets_in_paragraph 负责。
     """
     segments_by_id = {s.id: s for s in original_segments}
+    rows_by_term = {
+        (hit.segment_id, hit.source): list(hit.glossary_rows)
+        for hit in (glossary_hits or [])
+    }
     hits = []
     for action in all_actions:
         if action.get("decision") != "revised":
@@ -191,6 +196,7 @@ def build_pass2_term_hits(
             start=pos,
             end=pos + len(source_term),
             direction="en_to_zh",
+            glossary_rows=rows_by_term.get((seg_id, source_term), []),
         )
         hits.append(hit)
     return hits

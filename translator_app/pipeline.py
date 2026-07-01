@@ -615,7 +615,7 @@ def _run_posterior_pipeline(context: PipelineContext, common: CommonStageResult)
         shutil.copy2(pass1_work_docx, output_docx.parent / "pass1_bilingual.docx")
         print(f"  [Pass 1] 中间译文双语文档: {delivery_pass1}")
 
-        pass2_hits = build_pass2_term_hits(all_actions, original_segments)
+        pass2_hits = build_pass2_term_hits(all_actions, original_segments, markable_terms)
         write_bilingual_docx(pass2_marked_work_docx, blocks, original_segments, final_translations, writer_direction, template_docx_path=template_docx_path, mark_terms=pass2_hits, layout=layout)
         delivery_pass2_marked = delivery_dir / "bilingual_pass2_marked.docx"
         shutil.copy2(pass2_marked_work_docx, delivery_pass2_marked)

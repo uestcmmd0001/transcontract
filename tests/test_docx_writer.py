@@ -38,6 +38,50 @@ class DocxWriterTests(unittest.TestCase):
             self.assertEqual(table.rows[1].cells[0].text, "Delivery Date")
             self.assertEqual(table.rows[1].cells[1].text, "交货日期")
 
+    def test_true_table_cells_stack_chinese_above_english_for_zh_to_en(self):
+        from docx import Document
+        from translator_app.docx_writer import write_bilingual_docx
+        from translator_app.models import Block, Segment, TranslationResult
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "out.docx"
+            para = Block(
+                id="p1",
+                type="paragraph",
+                text="鼓风炉连续运行。",
+                position_path="body/table[0]/row[0]/cell[0]/p[0]",
+            )
+            cell = Block(
+                id="c1",
+                type="cell",
+                text="鼓风炉连续运行。",
+                position_path="body/table[0]/row[0]/cell[0]",
+                children=[para],
+            )
+            block = Block(
+                id="t1",
+                type="table",
+                text="鼓风炉连续运行。",
+                position_path="body/table[0]",
+                children=[cell],
+                rows=1,
+                cols=1,
+            )
+            segment = Segment(
+                id="s1",
+                block_id="p1",
+                text="鼓风炉连续运行。",
+                position_path="body/table[0]/row[0]/cell[0]/p[0]",
+            )
+            result = TranslationResult("s1", "The blast furnace operates continuously.", "fake", "fake")
+
+            write_bilingual_docx(output, [block], [segment], [result], "zh_to_en")
+
+            doc = Document(str(output))
+            cell = doc.tables[0].rows[0].cells[0]
+            self.assertEqual(cell.paragraphs[0].text, "鼓风炉连续运行。")
+            self.assertEqual(cell.paragraphs[1].text, "The blast furnace operates continuously.")
+
 
     def test_wrapper_table_renders_as_two_column_bilingual_table(self):
         from translator_app.docx_writer import write_bilingual_docx
@@ -650,7 +694,7 @@ class DocxWriterTests(unittest.TestCase):
             self.assertTrue(any(run.font.highlight_color is not None for run in left.paragraphs[0].runs))
             self.assertFalse(any(run.font.highlight_color is not None for run in right.paragraphs[0].runs))
 
-    def test_true_table_stacks_source_before_translation_for_en_to_zh(self):
+    def test_true_table_cells_stack_chinese_above_english_for_en_to_zh(self):
         from translator_app.docx_writer import write_bilingual_docx
         from translator_app.models import Block, Segment, TranslationResult
 
@@ -690,7 +734,9 @@ class DocxWriterTests(unittest.TestCase):
             write_bilingual_docx(output, [table_block], segments, results, "en_to_zh")
 
             doc = Document(str(output))
-            self.assertEqual(doc.tables[0].rows[0].cells[0].text, "Contract Price\n合同价格")
+            cell = doc.tables[0].rows[0].cells[0]
+            self.assertEqual(cell.paragraphs[0].text, "合同价格")
+            self.assertEqual(cell.paragraphs[1].text, "Contract Price")
 
     def test_marked_output_highlights_recalled_terms_in_source_column(self):
         from translator_app.docx_reader import read_docx_blocks
