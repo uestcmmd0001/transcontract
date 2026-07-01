@@ -48,6 +48,104 @@ class ConfigAndModelTests(unittest.TestCase):
 
         self.assertEqual(config.providers["qwen"].api_key, "sk-from-env")
 
+    # --- Step 1: 后验模式新数据模型 ---
+
+    def test_intermediate_translation_to_dict_includes_term_map(self):
+        from translator_app.models import IntermediateTranslation
+
+        it = IntermediateTranslation(
+            segment_id="s1",
+            text="旋流池应定期维护。",
+            provider="mock",
+            model="mock",
+            term_map={"swirl tank": "旋流池"},
+        )
+        d = it.to_dict()
+
+        self.assertEqual(d["segment_id"], "s1")
+        self.assertEqual(d["text"], "旋流池应定期维护。")
+        self.assertEqual(d["term_map"], {"swirl tank": "旋流池"})
+        self.assertEqual(d["raw_status"], "ok")
+
+    def test_intermediate_translation_defaults_to_empty_term_map(self):
+        from translator_app.models import IntermediateTranslation
+
+        it = IntermediateTranslation(segment_id="s2", text="foo", provider="mock", model="mock")
+
+        self.assertEqual(it.term_map, {})
+
+    def test_alignment_result_has_rewrite_needed_is_true_when_any_correction_needs_rewrite(self):
+        from translator_app.models import AlignmentResult, TermCorrection
+
+        ar = AlignmentResult(
+            segment_id="s1",
+            corrections=[
+                TermCorrection(
+                    segment_id="s1",
+                    source_term="swirl tank",
+                    glossary_target="旋流池",
+                    intermediate_rendering="涡流池",
+                    policy_level="hard",
+                    needs_rewrite=True,
+                    glossary_rows=[42],
+                ),
+                TermCorrection(
+                    segment_id="s1",
+                    source_term="blast furnace",
+                    glossary_target="鼓风炉",
+                    intermediate_rendering="鼓风炉",
+                    policy_level="hard",
+                    needs_rewrite=False,
+                    glossary_rows=[10],
+                ),
+            ],
+        )
+
+        self.assertTrue(ar.has_rewrite_needed)
+
+    def test_alignment_result_has_rewrite_needed_is_false_when_all_already_ok(self):
+        from translator_app.models import AlignmentResult, TermCorrection
+
+        ar = AlignmentResult(
+            segment_id="s1",
+            corrections=[
+                TermCorrection(
+                    segment_id="s1",
+                    source_term="blast furnace",
+                    glossary_target="鼓风炉",
+                    intermediate_rendering="鼓风炉",
+                    policy_level="hard",
+                    needs_rewrite=False,
+                    glossary_rows=[10],
+                )
+            ],
+        )
+
+        self.assertFalse(ar.has_rewrite_needed)
+
+    def test_alignment_result_to_dict_is_json_serializable(self):
+        import json
+        from translator_app.models import AlignmentResult, TermCorrection
+
+        ar = AlignmentResult(
+            segment_id="s1",
+            corrections=[
+                TermCorrection(
+                    segment_id="s1",
+                    source_term="swirl tank",
+                    glossary_target="旋流池",
+                    intermediate_rendering=None,
+                    policy_level="soft",
+                    needs_rewrite=True,
+                )
+            ],
+        )
+        d = ar.to_dict()
+        serialized = json.dumps(d, ensure_ascii=False)
+
+        self.assertIn("swirl tank", serialized)
+        self.assertIn("旋流池", serialized)
+
 
 if __name__ == "__main__":
     unittest.main()

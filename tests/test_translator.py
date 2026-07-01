@@ -659,6 +659,211 @@ class TranslatorTests(unittest.TestCase):
             "translated s3",
         ])
 
+    # --- Step 4: 后验模式 Translator 测试 ---
+
+    def test_mock_translator_translate_free_returns_intermediate_translation(self):
+        from translator_app.models import IntermediateTranslation, Segment
+        from translator_app.translator import create_translator
+
+        translator = create_translator("mock")
+        segs = [Segment(id="s1", block_id="b1", text="The swirl tank requires maintenance.")]
+        results = translator.translate_free_segments(segs, "en_to_zh")
+
+        self.assertEqual(len(results), 1)
+        self.assertIsInstance(results[0], IntermediateTranslation)
+        self.assertEqual(results[0].segment_id, "s1")
+        self.assertIn("s1", results[0].segment_id)
+        self.assertIsInstance(results[0].term_map, dict)
+
+    def test_mock_translator_rewrite_terms_revises_matching_term(self):
+        from translator_app.translator import create_translator
+
+        translator = create_translator("mock")
+        payloads = [
+            {
+                "id": "s1",
+                "source": "The swirl tank requires maintenance.",
+                "current_translation": "涡流池需要维护。",
+                "term_corrections": [
+                    {
+                        "source_term": "swirl tank",
+                        "current_rendering": "涡流池",
+                        "required_term": "旋流池",
+                        "policy_level": "hard",
+                    }
+                ],
+            }
+        ]
+        results = translator.rewrite_terms(payloads, "en_to_zh")
+
+        self.assertEqual(len(results), 1)
+        result, actions = results[0]
+        self.assertIn("旋流池", result.text)
+        self.assertEqual(actions[0]["decision"], "revised")
+
+    def test_http_translator_translate_free_parses_term_map_from_response(self):
+        import json
+        from translator_app.config import ProviderConfig
+        from translator_app.models import IntermediateTranslation, Segment
+        from translator_app.translator.base import HttpTranslator
+
+        class FakeHttpClient:
+            def post(self, url, headers, json_data=None, json=None, timeout=None):
+                payload = json_data or json
+                segments = payload["messages"][1]["content"]
+                parsed = __import__("json").loads(segments)
+                return {
+                    "choices": [{
+                        "message": {
+                            "content": __import__("json").dumps([{
+                                "id": parsed["segments"][0]["id"],
+                                "translation": "旋流池需要定期维护。",
+                                "term_map": {"swirl tank": "旋流池"},
+                            }])
+                        }
+                    }]
+                }
+
+        class _FakeClient:
+            def post(self, url, headers, json, timeout):
+                parsed = __import__("json").loads(json["messages"][1]["content"])
+                return {
+                    "choices": [{
+                        "message": {
+                            "content": __import__("json").dumps([{
+                                "id": parsed["segments"][0]["id"],
+                                "translation": "旋流池需要定期维护。",
+                                "term_map": {"swirl tank": "旋流池"},
+                            }])
+                        }
+                    }]
+                }
+
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            translator = HttpTranslator(
+                ProviderConfig(name="qwen", base_url="http://fake", api_key="sk-x", model="test", protocol="openai_compatible"),
+                http_client=_FakeClient(),
+                cache_dir=tmp,
+            )
+            segs = [Segment(id="s1", block_id="b1", text="The swirl tank requires maintenance.")]
+            results = translator.translate_free_segments(segs, "en_to_zh")
+
+        self.assertIsInstance(results[0], IntermediateTranslation)
+        self.assertEqual(results[0].term_map.get("swirl tank"), "旋流池")
+
+    def test_http_translator_translate_free_handles_missing_term_map(self):
+        import json
+        from translator_app.config import ProviderConfig
+        from translator_app.models import IntermediateTranslation, Segment
+        from translator_app.translator.base import HttpTranslator
+
+        class _FakeClient:
+            def post(self, url, headers, json, timeout):
+                parsed = __import__("json").loads(json["messages"][1]["content"])
+                return {
+                    "choices": [{
+                        "message": {
+                            "content": __import__("json").dumps([{
+                                "id": parsed["segments"][0]["id"],
+                                "translation": "旋流池需要定期维护。",
+                                # No term_map field
+                            }])
+                        }
+                    }]
+                }
+
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            translator = HttpTranslator(
+                ProviderConfig(name="qwen", base_url="http://fake", api_key="sk-x", model="test", protocol="openai_compatible"),
+                http_client=_FakeClient(),
+                cache_dir=tmp,
+            )
+            segs = [Segment(id="s1", block_id="b1", text="The swirl tank requires maintenance.")]
+            results = translator.translate_free_segments(segs, "en_to_zh")
+
+        self.assertIsInstance(results[0], IntermediateTranslation)
+        self.assertEqual(results[0].term_map, {})
+        self.assertEqual(results[0].text, "旋流池需要定期维护。")
+
+    def test_http_translator_rewrite_terms_parses_actions_with_reason(self):
+        import json
+        from translator_app.config import ProviderConfig
+        from translator_app.translator.base import HttpTranslator
+
+        class _FakeClient:
+            def post(self, url, headers, json, timeout):
+                parsed = __import__("json").loads(json["messages"][1]["content"])
+                seg_id = parsed["segments"][0]["id"]
+                return {
+                    "choices": [{
+                        "message": {
+                            "content": __import__("json").dumps([{
+                                "id": seg_id,
+                                "translation": "旋流池需要定期维护。",
+                                "actions": [{
+                                    "source_term": "swirl tank",
+                                    "decision": "revised",
+                                    "before": "涡流池",
+                                    "after": "旋流池",
+                                    "reason": "词表译法更符合工程语境",
+                                }],
+                            }])
+                        }
+                    }]
+                }
+
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            translator = HttpTranslator(
+                ProviderConfig(name="qwen", base_url="http://fake", api_key="sk-x", model="test", protocol="openai_compatible"),
+                http_client=_FakeClient(),
+                cache_dir=tmp,
+            )
+            payloads = [{
+                "id": "s1",
+                "source": "The swirl tank requires maintenance.",
+                "current_translation": "涡流池需要定期维护。",
+                "term_corrections": [{"source_term": "swirl tank", "current_rendering": "涡流池", "required_term": "旋流池", "policy_level": "hard"}],
+            }]
+            results = translator.rewrite_terms(payloads, "en_to_zh")
+
+        self.assertEqual(len(results), 1)
+        result, actions = results[0]
+        self.assertEqual(result.text, "旋流池需要定期维护。")
+        self.assertEqual(actions[0]["decision"], "revised")
+        self.assertEqual(actions[0]["reason"], "词表译法更符合工程语境")
+
+    def test_http_translator_rewrite_terms_falls_back_on_http_failure(self):
+        from translator_app.config import ProviderConfig
+        from translator_app.translator.base import HttpTranslator
+
+        class _FailingClient:
+            def post(self, url, headers, json, timeout):
+                raise ConnectionError("network error")
+
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            translator = HttpTranslator(
+                ProviderConfig(name="qwen", base_url="http://fake", api_key="sk-x", model="test", protocol="openai_compatible"),
+                http_client=_FailingClient(),
+                cache_dir=tmp,
+                max_retries=1,
+            )
+            payloads = [{
+                "id": "s1",
+                "source": "Test.",
+                "current_translation": "中间译文。",
+                "term_corrections": [],
+            }]
+            results = translator.rewrite_terms(payloads, "en_to_zh")
+
+        result, actions = results[0]
+        # On failure, falls back to current_translation
+        self.assertEqual(result.text, "中间译文。")
+        self.assertEqual(actions[0]["decision"], "revision_failed")
+
 
 if __name__ == "__main__":
     unittest.main()
