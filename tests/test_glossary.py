@@ -69,6 +69,73 @@ class GlossaryTests(unittest.TestCase):
             self.assertEqual(glossary.terms[0].row_indices, [2])
             self.assertEqual(hits[0].glossary_rows, [2])
 
+    def test_load_glossary_reads_word_table_terms_with_row_lineage(self):
+        from docx import Document
+        from translator_app.glossary import load_glossary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "terms.docx"
+            doc = Document()
+            table = doc.add_table(rows=3, cols=3)
+            table.rows[0].cells[0].text = "English"
+            table.rows[0].cells[1].text = "中文"
+            table.rows[0].cells[2].text = "Category"
+            table.rows[1].cells[0].text = "cooling water"
+            table.rows[1].cells[1].text = "冷却水"
+            table.rows[1].cells[2].text = "utility"
+            table.rows[2].cells[0].text = "swirl tank"
+            table.rows[2].cells[1].text = "旋流池"
+            table.rows[2].cells[2].text = "equipment"
+            doc.save(path)
+
+            glossary = load_glossary(path)
+            en_hits = glossary.match("The swirl tank needs cooling water.", "en_to_zh", "s1")
+            zh_hits = glossary.match("冷却水进入旋流池。", "zh_to_en", "s2")
+
+            self.assertEqual([term.en for term in glossary.terms], ["cooling water", "swirl tank"])
+            self.assertEqual(glossary.terms[0].row_indices, [2])
+            self.assertEqual(glossary.terms[1].category, "equipment")
+            self.assertEqual([hit.target for hit in en_hits], ["旋流池", "冷却水"])
+            self.assertEqual(zh_hits[0].glossary_rows, [2])
+
+    def test_load_glossary_reads_merged_word_cells_without_duplicate_expansion(self):
+        from docx import Document
+        from docx.oxml import OxmlElement
+        from docx.oxml.ns import qn
+        from translator_app.glossary import load_glossary
+
+        def span_cell(cell, span):
+            tc_pr = cell._tc.get_or_add_tcPr()
+            grid_span = OxmlElement("w:gridSpan")
+            grid_span.set(qn("w:val"), str(span))
+            tc_pr.append(grid_span)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "merged_terms.docx"
+            doc = Document()
+            table = doc.add_table(rows=1, cols=2)
+            table.rows[0].cells[0].text = "design"
+            table.rows[0].cells[1].text = "设计"
+            span_cell(table.rows[0].cells[0], 2)
+            span_cell(table.rows[0].cells[1], 2)
+            doc.save(path)
+
+            glossary = load_glossary(path)
+
+            self.assertEqual(len(glossary.terms), 1)
+            self.assertEqual(glossary.terms[0].en, "design")
+            self.assertEqual(glossary.terms[0].zh, "设计")
+
+    def test_load_glossary_rejects_unsupported_file_type(self):
+        from translator_app.glossary import load_glossary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "terms.txt"
+            path.write_text("cooling water,冷却水", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "Unsupported glossary file type"):
+                load_glossary(path)
+
     def test_glossary_cache_key_changes_when_file_content_changes(self):
         from translator_app.glossary import glossary_cache_key
 

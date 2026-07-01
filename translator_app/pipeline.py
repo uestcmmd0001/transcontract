@@ -1,10 +1,11 @@
 import shutil
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Union
 
 from .artifacts import ArtifactStore, RunInfo
-from .audit_collector import collect_audit
+from .audit_collector import collect_audit, collect_posterior_audit
 from .audit_export import export_audit_xlsx
 from .chunker import blocks_to_segments
 from .config import load_config
@@ -27,11 +28,41 @@ STAGE_LABELS = {
     "detect": "正在识别语言方向",
     "chunk": "正在切分段落",
     "glossary": "正在匹配术语",
+    "translate_free": "正在进行自由翻译",
+    "align": "正在对齐术语",
+    "term_rewrite": "正在润色术语",
     "translate": "正在翻译",
     "validate": "正在校验术语",
     "audit": "正在生成审计报告",
     "output": "正在生成双语文档",
 }
+
+
+@dataclass
+class PipelineContext:
+    run: RunInfo
+    store: ArtifactStore
+    config: object
+    translator: object
+    provider: str
+    input_docx: Path
+    glossary_xlsx: Path
+    output_docx: Path
+    layout: str
+    report_stage: object
+    reuse_until: int
+    plan: list
+
+
+@dataclass
+class CommonStageResult:
+    blocks: list
+    direction: LanguageDetection
+    segments: list
+    hits: list
+    soft_hits: list
+    filtered_hits: list
+    coverage_gaps: list
 
 
 def run_pipeline(
@@ -52,20 +83,21 @@ def run_pipeline(
     input_docx = Path(input_docx)
     glossary_xlsx = Path(glossary_xlsx)
     output_docx = Path(output_docx)
+    plan = _stage_plan(term_mode)
 
     def _report(stage: str) -> None:
         if progress_callback is None:
             return
-        position = STAGES.index(stage) + 1
+        position = _stage_index(stage, plan) + 1
         try:
-            progress_callback(f"{STAGE_LABELS[stage]}... ({position}/{len(STAGES)})")
+            progress_callback(f"{STAGE_LABELS[stage]}... ({position}/{len(plan)})")
         except Exception:  # progress reporting must never break the pipeline
             pass
 
     store = ArtifactStore(Path(runs_dir))
     run = store.get_run(resume) if resume else store.create_run(input_docx.name)
     if resume and from_stage is None:
-        from_stage = _infer_resume_stage(store.read_manifest(run.run_id))
+        from_stage = _infer_resume_stage(store.read_manifest(run.run_id), plan)
     if from_stage:
         store.update_stage(run.run_id, "from_stage", from_stage)
     config = load_config()
@@ -75,10 +107,45 @@ def run_pipeline(
     shutil.copy2(input_docx, input_dir / input_docx.name)
     shutil.copy2(glossary_xlsx, input_dir / glossary_xlsx.name)
 
-    reuse_until = _stage_index(from_stage) if from_stage else -1
+    reuse_until = _stage_index(from_stage, plan) if from_stage else -1
+
+    if protocol and provider in config.providers:
+        config.providers[provider].protocol = protocol
+    translator = translator_override or create_translator(provider, config=config)
+    context = PipelineContext(
+        run=run,
+        store=store,
+        config=config,
+        translator=translator,
+        provider=provider,
+        input_docx=input_docx,
+        glossary_xlsx=glossary_xlsx,
+        output_docx=output_docx,
+        layout=layout,
+        report_stage=_report,
+        reuse_until=reuse_until,
+        plan=plan,
+    )
+
+    common = _run_common_stages(context, max_segments=max_segments)
+    if term_mode == "posterior":
+        return _run_posterior_pipeline(context, common)
+    return _run_prior_pipeline(context, common)
+
+
+def _run_common_stages(context: PipelineContext, max_segments: int = None) -> CommonStageResult:
+    run = context.run
+    store = context.store
+    config = context.config
+    input_docx = context.input_docx
+    glossary_xlsx = context.glossary_xlsx
+    layout = context.layout
+    reuse_until = context.reuse_until
+    plan = context.plan
+    _report = context.report_stage
 
     _report("extract")
-    if _should_reuse("extract", reuse_until):
+    if _should_reuse("extract", reuse_until, plan):
         blocks = [_block_from_dict(item) for item in store.read_json(run, "01_extracted/blocks.json")]
         store.update_stage(run.run_id, "extract", "reused")
     else:
@@ -88,7 +155,7 @@ def run_pipeline(
         store.write_json(run, "01_extracted/blocks.json", [block.to_dict() for block in blocks], stage="extract")
 
     _report("detect")
-    if _should_reuse("detect", reuse_until):
+    if _should_reuse("detect", reuse_until, plan):
         direction = LanguageDetection(**store.read_json(run, "02_detect/direction.json"))
         store.update_stage(run.run_id, "detect", "reused")
     else:
@@ -99,7 +166,7 @@ def run_pipeline(
         store.write_json(run, "02_detect/direction.json", direction.to_dict(), stage="detect")
 
     _report("chunk")
-    if _should_reuse("chunk", reuse_until):
+    if _should_reuse("chunk", reuse_until, plan):
         segments = [Segment(**item) for item in store.read_json(run, "04_chunks/chunks.json")]
         store.update_stage(run.run_id, "chunk", "reused")
     else:
@@ -111,7 +178,7 @@ def run_pipeline(
         store.write_json(run, "04_chunks/chunks.json", [segment.to_dict() for segment in segments], stage="chunk")
 
     _report("glossary")
-    if _should_reuse("glossary", reuse_until):
+    if _should_reuse("glossary", reuse_until, plan):
         hits = [TermHit(**item) for item in store.read_json(run, "03_glossary/term_hits.json")]
         soft_hits = [SoftTermHit(**item) for item in _read_optional_json(store, run, "03_glossary/soft_term_hits.json")]
         filtered_hits = [
@@ -158,18 +225,39 @@ def run_pipeline(
         store.write_json(run, "03_glossary/term_coverage_gaps.json", coverage_gaps, stage="glossary")
         store.write_json(run, "03_glossary/low_quality_terms.json", glossary.low_quality_report(), stage="glossary")
 
-    if protocol and provider in config.providers:
-        config.providers[provider].protocol = protocol
-    translator = translator_override or create_translator(provider, config=config)
+    return CommonStageResult(
+        blocks=blocks,
+        direction=direction,
+        segments=segments,
+        hits=hits,
+        soft_hits=soft_hits,
+        filtered_hits=filtered_hits,
+        coverage_gaps=coverage_gaps,
+    )
 
-    if term_mode == "posterior":
-        return _run_posterior_pipeline(
-            run, store, config, translator, provider, segments, hits, soft_hits,
-            filtered_hits, direction, blocks, output_docx, layout, progress_callback,
-        )
+
+def _run_prior_pipeline(context: PipelineContext, common: CommonStageResult) -> RunInfo:
+    run = context.run
+    store = context.store
+    config = context.config
+    translator = context.translator
+    provider = context.provider
+    input_docx = context.input_docx
+    glossary_xlsx = context.glossary_xlsx
+    output_docx = context.output_docx
+    layout = context.layout
+    reuse_until = context.reuse_until
+    plan = context.plan
+    _report = context.report_stage
+    blocks = common.blocks
+    direction = common.direction
+    segments = common.segments
+    hits = common.hits
+    soft_hits = common.soft_hits
+    filtered_hits = common.filtered_hits
 
     _report("translate")
-    if _should_reuse("translate", reuse_until):
+    if _should_reuse("translate", reuse_until, plan):
         translations = [
             TranslationResult(**item) for item in store.read_jsonl(run, "05_translate/translations.jsonl")
         ]
@@ -189,7 +277,7 @@ def run_pipeline(
         store.write_json(run, "05_translate/failed_segments.json", failed, stage="translate")
 
     _report("validate")
-    if _should_reuse("validate", reuse_until):
+    if _should_reuse("validate", reuse_until, plan):
         from .term_verifier import TermVerificationReport
 
         report_data = store.read_json(run, "06_validate/term_report.json")
@@ -218,7 +306,7 @@ def run_pipeline(
         _write_term_audit(store, run, hits, translations, report)
 
     _report("audit")
-    if _should_reuse("audit", reuse_until):
+    if _should_reuse("audit", reuse_until, plan):
         store.read_json(run, "07_audit/audit_summary.json")
         store.update_stage(run.run_id, "audit", "reused")
     else:
@@ -286,7 +374,7 @@ def run_pipeline(
         writer_direction,
         structure_report_path=review_structure_report_path,
         template_docx_path=input_docx,
-        layout=layout,
+        layout="aligned-table",
     )
     write_bilingual_docx(
         review_marked_output_docx,
@@ -296,7 +384,7 @@ def run_pipeline(
         writer_direction,
         template_docx_path=input_docx,
         mark_terms=markable_terms,
-        layout=layout,
+        layout="aligned-table",
     )
     delivery_plain = delivery_dir / "bilingual.docx"
     delivery_marked = delivery_dir / "bilingual_marked.docx"
@@ -342,205 +430,261 @@ def run_pipeline(
     return run
 
 
-def _run_posterior_pipeline(
-    run, store, config, translator, provider, segments, hits, soft_hits,
-    filtered_hits, direction, blocks, output_docx, layout, progress_callback,
-):
-    """后验模式子流程：translate_free → align → term_rewrite → audit → output。
+def _run_posterior_pipeline(context: PipelineContext, common: CommonStageResult) -> RunInfo:
+    """后验模式子流程：translate_free → align → term_rewrite → audit → output。"""
+    run = context.run
+    store = context.store
+    config = context.config
+    translator = context.translator
+    provider = context.provider
+    input_docx_path = context.input_docx
+    glossary_xlsx = context.glossary_xlsx
+    output_docx = context.output_docx
+    layout = context.layout
+    report_stage = context.report_stage
+    reuse_until = context.reuse_until
+    plan = context.plan
+    blocks = common.blocks
+    direction = common.direction
+    segments = common.segments
+    hits = common.hits
+    soft_hits = common.soft_hits
+    filtered_hits = common.filtered_hits
 
-    glossary 阶段已在主流程中完成（hits/soft_hits/filtered_hits 已传入）。
-    """
-    input_docx = run.path / "input" / next((run.path / "input").iterdir()).name
-
-    print("\n[posterior] === Pass 1: 自由翻译 ===")
-    if provider in config.providers:
-        store.record_provider(run.run_id, config.providers[provider])
-
-    if hasattr(translator, "translate_free_segments"):
-        intermediates = translator.translate_free_segments(list(segments), direction.direction)
-    else:
-        # 降级：用现有翻译接口，包装成 IntermediateTranslation
-        raw = translator.translate_segments(list(segments), direction.direction, [])
-        intermediates = [
-            IntermediateTranslation(
-                segment_id=r.segment_id, text=r.text, provider=r.provider,
-                model=r.model, raw_status=r.raw_status,
+    try:
+        report_stage("translate_free")
+        print("\n[posterior] === Pass 1: 自由翻译 ===")
+        if _should_reuse("translate_free", reuse_until, plan):
+            intermediates = [
+                IntermediateTranslation(**item)
+                for item in store.read_jsonl(run, "05_translate_free/translations.jsonl")
+            ]
+            store.update_stage(run.run_id, "translate_free", "reused")
+        else:
+            if provider in config.providers:
+                store.record_provider(run.run_id, config.providers[provider])
+            if hasattr(translator, "translate_free_segments"):
+                intermediates = translator.translate_free_segments(list(segments), direction.direction)
+                store.update_stage_metadata(
+                    run.run_id,
+                    "translate_free",
+                    posterior_capability="native",
+                    supports_translate_free=True,
+                )
+            else:
+                raw = translator.translate_segments(list(segments), direction.direction, [])
+                intermediates = [
+                    IntermediateTranslation(
+                        segment_id=r.segment_id, text=r.text, provider=r.provider,
+                        model=r.model, raw_status=r.raw_status,
+                    )
+                    for r in raw
+                ]
+                store.update_stage_metadata(
+                    run.run_id,
+                    "translate_free",
+                    posterior_capability="degraded",
+                    supports_translate_free=False,
+                    degraded_reason="translator lacks translate_free_segments; used translate_segments with empty term list, so term_map is unavailable",
+                )
+            store.write_jsonl(
+                run, "05_translate_free/translations.jsonl",
+                [i.to_dict() for i in intermediates], stage="translate_free",
             )
-            for r in raw
-        ]
+            failed_free = [i.to_dict() for i in intermediates if i.raw_status == "failed"]
+            store.write_json(run, "05_translate_free/failed_segments.json", failed_free, stage="translate_free")
+            store.append_run_log(run.run_id, f"translate_free segments={len(intermediates)}")
+            store.update_stage(run.run_id, "translate_free", "done")
+    except Exception:
+        store.update_stage(run.run_id, "translate_free", "failed")
+        raise
 
-    store.write_jsonl(
-        run, "05_translate_free/translations.jsonl",
-        [i.to_dict() for i in intermediates], stage="translate_free",
-    )
-    failed_free = [i.to_dict() for i in intermediates if i.raw_status == "failed"]
-    store.write_json(run, "05_translate_free/failed_segments.json", failed_free, stage="translate_free")
-    store.append_run_log(run.run_id, f"translate_free segments={len(intermediates)}")
-    store.update_stage(run.run_id, "translate_free", "done")
-
-    # --- align ---
     all_hits = list(hits) + list(soft_hits)
+    report_stage("align")
     print("\n[posterior] === 词表对齐 ===")
-    alignments = align_all(intermediates, all_hits)
-    store.write_jsonl(
-        run, "06_align/term_corrections.jsonl",
-        [a.to_dict() for a in alignments], stage="align",
-    )
-    needs_rewrite_count = sum(1 for a in alignments if a.has_rewrite_needed)
-    store.write_json(run, "06_align/align_summary.json", {
-        "total_segments": len(alignments),
-        "needs_rewrite": needs_rewrite_count,
-        "pass_through": len(alignments) - needs_rewrite_count,
-    }, stage="align")
-    store.update_stage(run.run_id, "align", "done")
+    try:
+        if _should_reuse("align", reuse_until, plan):
+            from .models import AlignmentResult, TermCorrection
+            alignments = [
+                AlignmentResult(
+                    segment_id=item["segment_id"],
+                    corrections=[TermCorrection(**correction) for correction in item.get("corrections", [])],
+                )
+                for item in store.read_jsonl(run, "06_align/term_corrections.jsonl")
+            ]
+            store.update_stage(run.run_id, "align", "reused")
+        else:
+            alignments = align_all(intermediates, all_hits)
+            store.write_jsonl(run, "06_align/term_corrections.jsonl", [a.to_dict() for a in alignments], stage="align")
+            needs_rewrite_count = sum(1 for a in alignments if a.has_rewrite_needed)
+            store.write_json(run, "06_align/align_summary.json", {
+                "total_segments": len(alignments),
+                "needs_rewrite": needs_rewrite_count,
+                "pass_through": len(alignments) - needs_rewrite_count,
+            }, stage="align")
+            store.update_stage(run.run_id, "align", "done")
+    except Exception:
+        store.update_stage(run.run_id, "align", "failed")
+        raise
 
-    # --- term_rewrite (Pass 2) ---
+    report_stage("term_rewrite")
     print("\n[posterior] === Pass 2: 术语润色 ===")
     original_segments = list(segments)
-    final_translations, all_actions = run_posterior_pass(
-        translator, intermediates, alignments, original_segments, direction.direction,
-    )
-    store.write_jsonl(
-        run, "06_post_rewrite/revised_translations.jsonl",
-        [t.to_dict() for t in final_translations], stage="term_rewrite",
-    )
-    store.write_jsonl(
-        run, "06_post_rewrite/revision_actions.jsonl",
-        all_actions, stage="term_rewrite",
-    )
-    skipped = [s.id for s in original_segments if not any(
-        a for a in alignments if a.segment_id == s.id and a.has_rewrite_needed
-    )]
-    store.write_json(run, "06_post_rewrite/skipped_segments.json", skipped, stage="term_rewrite")
-    store.append_run_log(run.run_id, f"term_rewrite final={len(final_translations)} actions={len(all_actions)}")
-    store.update_stage(run.run_id, "term_rewrite", "done")
+    try:
+        if _should_reuse("term_rewrite", reuse_until, plan):
+            final_translations = [
+                TranslationResult(**item)
+                for item in store.read_jsonl(run, "06_post_rewrite/revised_translations.jsonl")
+            ]
+            all_actions = store.read_jsonl(run, "06_post_rewrite/revision_actions.jsonl")
+            store.update_stage(run.run_id, "term_rewrite", "reused")
+        else:
+            final_translations, all_actions = run_posterior_pass(
+                translator, intermediates, alignments, original_segments, direction.direction,
+            )
+            store.write_jsonl(run, "06_post_rewrite/revised_translations.jsonl", [t.to_dict() for t in final_translations], stage="term_rewrite")
+            store.write_jsonl(run, "06_post_rewrite/revision_actions.jsonl", all_actions, stage="term_rewrite")
+            skipped = [s.id for s in original_segments if not any(
+                a for a in alignments if a.segment_id == s.id and a.has_rewrite_needed
+            )]
+            store.write_json(run, "06_post_rewrite/skipped_segments.json", skipped, stage="term_rewrite")
+            store.append_run_log(run.run_id, f"term_rewrite final={len(final_translations)} actions={len(all_actions)}")
+            store.update_stage(run.run_id, "term_rewrite", "done")
+    except Exception:
+        store.update_stage(run.run_id, "term_rewrite", "failed")
+        raise
 
-    # --- audit (复用现有，prompt_terms 为空因为 Pass 1 无注入) ---
-    from .term_verifier import TermVerificationReport
-    dummy_report = TermVerificationReport(total_hits=len(all_hits), missing=[])
-    audit = collect_audit(
-        list(hits) + list(soft_hits), [], final_translations, dummy_report, list(filtered_hits)
-    )
-    audit_dir = run.path / "07_audit"
-    exported = export_audit_xlsx(
-        run.path / "input" / next(
-            (f for f in (run.path / "input").iterdir() if f.suffix == ".xlsx"), None
-        ).name if any((run.path / "input").iterdir()) else None,
-        audit_dir, audit,
-    )
-    store.write_json(run, "07_audit/audit_summary.json", {
-        "occurrence_count": len(audit.occurrences),
-        "entry_count": len(audit.entries),
-    }, stage="audit")
-    store.update_stage(run.run_id, "audit", "done")
+    report_stage("audit")
+    try:
+        if _should_reuse("audit", reuse_until, plan):
+            store.read_json(run, "07_audit/audit_summary.json")
+            store.update_stage(run.run_id, "audit", "reused")
+        else:
+            audit = collect_posterior_audit(list(hits) + list(soft_hits), all_actions, final_translations, list(filtered_hits))
+            audit_dir = run.path / "07_audit"
+            exported = export_audit_xlsx(glossary_xlsx, audit_dir, audit)
+            store.write_json(run, "07_audit/audit_summary.json", {
+                "occurrence_count": len(audit.occurrences),
+                "entry_count": len(audit.entries),
+            }, stage="audit")
+            store.record_artifact(run.run_id, "audit", "07_audit/term_audit.xlsx", exported["term_audit"])
+            highlighted_relative = exported["glossary_highlighted"].relative_to(run.path).as_posix()
+            store.record_artifact(run.run_id, "audit", highlighted_relative, exported["glossary_highlighted"])
+            store.update_stage(run.run_id, "audit", "done")
+    except Exception:
+        store.update_stage(run.run_id, "audit", "failed")
+        raise
 
-    # --- output (复用现有输出逻辑) ---
+    report_stage("output")
     print("\n[posterior] === 生成双语文档 ===")
     store.update_stage(run.run_id, "output", "running")
-    output_dir = run.path / "07_output"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    delivery_dir = output_dir / "delivery"
-    review_dir = output_dir / "review"
-    delivery_dir.mkdir(parents=True, exist_ok=True)
-    review_dir.mkdir(parents=True, exist_ok=True)
-    structure_report_path = delivery_dir / "structure_report.json"
-    review_structure_report_path = review_dir / "structure_report_aligned.json"
-    marked_output_docx = _marked_output_path(output_docx)
-    review_output_docx = output_docx.with_name(f"{output_docx.stem}_aligned{output_docx.suffix}")
-    review_marked_output_docx = output_docx.with_name(f"{output_docx.stem}_aligned_marked{output_docx.suffix}")
-    markable_terms = list(hits) + list(soft_hits)
-    writer_direction = "mixed" if layout == "mixed-bilingual" else direction.direction
-    input_docx_path = run.path / "input" / next(
-        (f for f in (run.path / "input").iterdir() if f.suffix == ".docx"), None
-    ).name if any((run.path / "input").iterdir()) else None
+    try:
+        output_dir = run.path / "07_output"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        delivery_dir = output_dir / "delivery"
+        review_dir = output_dir / "review"
+        work_dir = output_dir / "work"
+        delivery_dir.mkdir(parents=True, exist_ok=True)
+        review_dir.mkdir(parents=True, exist_ok=True)
+        work_dir.mkdir(parents=True, exist_ok=True)
+        structure_report_path = delivery_dir / "structure_report.json"
+        review_structure_report_path = review_dir / "structure_report_aligned.json"
+        plain_work_docx = work_dir / "bilingual.docx"
+        marked_work_docx = work_dir / "bilingual_marked.docx"
+        review_work_docx = work_dir / "bilingual_aligned.docx"
+        review_marked_work_docx = work_dir / "bilingual_aligned_marked.docx"
+        pass1_work_docx = work_dir / "bilingual_pass1.docx"
+        pass2_marked_work_docx = work_dir / "bilingual_pass2_marked.docx"
+        markable_terms = list(hits) + list(soft_hits)
+        writer_direction = "mixed" if layout == "mixed-bilingual" else direction.direction
+        template_docx_path = input_docx_path
 
-    # Pass 1 中间译文转 TranslationResult（写双语文档接口需要）
-    pass1_translations = [
-        TranslationResult(
-            segment_id=i.segment_id,
-            text=i.text,
-            provider=i.provider,
-            model=i.model,
-            raw_status=i.raw_status,
-        )
-        for i in intermediates
-    ]
-    pass1_output = output_docx.with_name(f"{output_docx.stem}_pass1{output_docx.suffix}")
-    write_bilingual_docx(
-        pass1_output, blocks, original_segments, pass1_translations, writer_direction,
-        template_docx_path=input_docx_path,
-        layout=layout,
-    )
-    shutil.copy2(pass1_output, delivery_dir / "bilingual_pass1.docx")
-    shutil.copy2(pass1_output, output_dir / "bilingual_pass1.docx")
-    print(f"  [Pass 1] 中间译文双语文档: {delivery_dir / 'bilingual_pass1.docx'}")
+        pass1_translations = [
+            TranslationResult(
+                segment_id=i.segment_id,
+                text=i.text,
+                provider=i.provider,
+                model=i.model,
+                raw_status=i.raw_status,
+            )
+            for i in intermediates
+        ]
+        write_bilingual_docx(pass1_work_docx, blocks, original_segments, pass1_translations, writer_direction, template_docx_path=template_docx_path, layout=layout)
+        delivery_pass1 = delivery_dir / "bilingual_pass1.docx"
+        shutil.copy2(pass1_work_docx, delivery_pass1)
+        shutil.copy2(pass1_work_docx, output_docx.parent / "pass1_bilingual.docx")
+        print(f"  [Pass 1] 中间译文双语文档: {delivery_pass1}")
 
-    # Pass 2 高亮文档：revised 术语在英文侧和中文侧均高亮
-    pass2_hits = build_pass2_term_hits(all_actions, original_segments)
-    pass2_marked_output = output_docx.with_name(f"{output_docx.stem}_pass2_marked{output_docx.suffix}")
-    write_bilingual_docx(
-        pass2_marked_output, blocks, original_segments, final_translations, writer_direction,
-        template_docx_path=input_docx_path,
-        mark_terms=pass2_hits,
-        layout=layout,
-    )
-    shutil.copy2(pass2_marked_output, delivery_dir / "bilingual_pass2_marked.docx")
-    shutil.copy2(pass2_marked_output, output_dir / "bilingual_pass2_marked.docx")
-    print(f"  [Pass 2] 高亮文档 ({len(pass2_hits)} 处标记): {delivery_dir / 'bilingual_pass2_marked.docx'}")
+        pass2_hits = build_pass2_term_hits(all_actions, original_segments)
+        write_bilingual_docx(pass2_marked_work_docx, blocks, original_segments, final_translations, writer_direction, template_docx_path=template_docx_path, mark_terms=pass2_hits, layout=layout)
+        delivery_pass2_marked = delivery_dir / "bilingual_pass2_marked.docx"
+        shutil.copy2(pass2_marked_work_docx, delivery_pass2_marked)
+        shutil.copy2(pass2_marked_work_docx, output_docx.parent / "pass2_bilingual_marked.docx")
+        print(f"  [Pass 2] 高亮文档 ({len(pass2_hits)} 处标记): {delivery_pass2_marked}")
 
-    for out_path, mark_terms, struct_path in [
-        (output_docx, None, structure_report_path),
-        (marked_output_docx, markable_terms, None),
-        (review_output_docx, None, review_structure_report_path),
-        (review_marked_output_docx, markable_terms, None),
-    ]:
-        write_bilingual_docx(
-            out_path, blocks, original_segments, final_translations, writer_direction,
-            structure_report_path=struct_path,
-            template_docx_path=input_docx_path,
-            mark_terms=mark_terms,
-            layout=layout,
-        )
+        for out_path, mark_terms, struct_path, out_layout in [
+            (plain_work_docx, None, structure_report_path, layout),
+            (marked_work_docx, markable_terms, None, layout),
+            (review_work_docx, None, review_structure_report_path, "aligned-table"),
+            (review_marked_work_docx, markable_terms, None, "aligned-table"),
+        ]:
+            write_bilingual_docx(
+                out_path, blocks, original_segments, final_translations, writer_direction,
+                structure_report_path=struct_path,
+                template_docx_path=template_docx_path,
+                mark_terms=mark_terms,
+                layout=out_layout,
+            )
 
-    shutil.copy2(output_docx, delivery_dir / "bilingual.docx")
-    shutil.copy2(marked_output_docx, delivery_dir / "bilingual_marked.docx")
-    shutil.copy2(review_output_docx, review_dir / "bilingual_aligned.docx")
-    shutil.copy2(review_marked_output_docx, review_dir / "bilingual_aligned_marked.docx")
-    shutil.copy2(output_docx, output_dir / "bilingual.docx")
-    shutil.copy2(marked_output_docx, output_dir / "bilingual_marked.docx")
-    shutil.copy2(review_output_docx, output_dir / "bilingual_aligned.docx")
-    shutil.copy2(review_marked_output_docx, output_dir / "bilingual_aligned_marked.docx")
-    if structure_report_path.exists():
-        shutil.copy2(structure_report_path, output_dir / "structure_report.json")
-    if review_structure_report_path.exists():
-        shutil.copy2(review_structure_report_path, output_dir / "structure_report_aligned.json")
-    store.update_stage(run.run_id, "output", "done")
+        delivery_plain = delivery_dir / "bilingual.docx"
+        review_plain = review_dir / "bilingual_aligned.docx"
+        review_marked = review_dir / "bilingual_aligned_marked.docx"
+        shutil.copy2(plain_work_docx, delivery_plain)
+        shutil.copy2(review_work_docx, review_plain)
+        shutil.copy2(review_marked_work_docx, review_marked)
+        store.record_artifact(run.run_id, "output", "07_output/delivery/bilingual.docx", delivery_plain)
+        store.record_artifact(run.run_id, "output", "07_output/review/bilingual_aligned.docx", review_plain)
+        store.record_artifact(run.run_id, "output", "07_output/review/bilingual_aligned_marked.docx", review_marked)
+        store.record_artifact(run.run_id, "output", "07_output/delivery/bilingual_pass1.docx", delivery_pass1)
+        store.record_artifact(run.run_id, "output", "07_output/delivery/bilingual_pass2_marked.docx", delivery_pass2_marked)
+        if structure_report_path.exists():
+            store.record_artifact(run.run_id, "output", "07_output/delivery/structure_report.json", structure_report_path)
+        if review_structure_report_path.exists():
+            store.record_artifact(run.run_id, "output", "07_output/review/structure_report_aligned.json", review_structure_report_path)
+        store.update_stage(run.run_id, "output", "done")
+    except Exception:
+        store.update_stage(run.run_id, "output", "failed")
+        raise
     return run
 
 
 STAGES = ["extract", "detect", "chunk", "glossary", "translate", "validate", "audit", "output"]
-POSTERIOR_STAGES = ["extract", "detect", "chunk", "translate_free", "glossary", "align", "term_rewrite", "audit", "output"]
+POSTERIOR_STAGES = ["extract", "detect", "chunk", "glossary", "translate_free", "align", "term_rewrite", "audit", "output"]
 
 
-def _stage_index(stage: str) -> int:
-    if stage in STAGES:
-        return STAGES.index(stage)
-    if stage in POSTERIOR_STAGES:
-        return POSTERIOR_STAGES.index(stage)
+def _stage_plan(term_mode: str):
+    return POSTERIOR_STAGES if term_mode == "posterior" else STAGES
+
+
+def _stage_index(stage: str, plan=None) -> int:
+    active_plan = plan or STAGES
+    if stage in active_plan:
+        return active_plan.index(stage)
     raise ValueError(f"Unknown stage: {stage}")
 
 
-def _should_reuse(stage: str, from_index: int) -> bool:
-    return 0 <= _stage_index(stage) < from_index
+def _should_reuse(stage: str, from_index: int, plan=None) -> bool:
+    return 0 <= _stage_index(stage, plan) < from_index
 
 
 def _marked_output_path(output_docx: Path) -> Path:
     return output_docx.with_name(f"{output_docx.stem}_marked{output_docx.suffix}")
 
 
-def _infer_resume_stage(manifest) -> str:
+def _infer_resume_stage(manifest, plan=None) -> str:
     stages = manifest.get("stages", {})
-    for stage in STAGES:
+    active_plan = plan or STAGES
+    for stage in active_plan:
         if stages.get(stage, {}).get("status") == "failed":
             return stage
     return "output"

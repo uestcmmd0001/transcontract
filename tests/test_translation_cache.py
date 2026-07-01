@@ -49,6 +49,26 @@ class TranslationCacheTests(unittest.TestCase):
             self.assertEqual(loaded.text, "Contract Price")
             self.assertEqual(loaded.segment_id, "s1")
 
+    def test_translation_cache_round_trips_intermediate_translation_term_map(self):
+        from translator_app.models import IntermediateTranslation
+        from translator_app.translation_cache import TranslationCache
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = TranslationCache(Path(tmp), namespace="pass1")
+            result = IntermediateTranslation(
+                segment_id="s1",
+                text="旋流池需要维护。",
+                provider="qwen",
+                model="model-a",
+                term_map={"swirl tank": "旋流池"},
+            )
+
+            cache.write("key1", result)
+            loaded = cache.read_intermediate("key1", segment_id="s1")
+
+            self.assertIsInstance(loaded, IntermediateTranslation)
+            self.assertEqual(loaded.term_map, {"swirl tank": "旋流池"})
+
     # --- Step 3: 后验模式缓存测试 ---
 
     def test_posterior_pass1_key_is_independent_of_glossary_terms(self):

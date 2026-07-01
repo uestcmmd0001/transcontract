@@ -18,7 +18,7 @@ def align_segment(
     corrections = []
     for hit in hits:
         intermediate_rendering = _find_rendering(intermediate, hit)
-        already_correct = _contains_target(intermediate.text, hit.target)
+        already_correct = _matches_target_for_alignment(intermediate.text, hit.target)
         needs_rewrite = not already_correct
         corrections.append(
             TermCorrection(
@@ -39,6 +39,36 @@ def align_segment(
         else:
             print(f"  [align] {hit.segment_id} \"{src_preview}\": 已自然使用\"{hit.target}\" → {status}")
     return AlignmentResult(segment_id=intermediate.segment_id, corrections=corrections)
+
+
+def _matches_target_for_alignment(text: str, target: str) -> bool:
+    if not _has_cjk(target):
+        return _contains_target(text, target)
+    start = 0
+    while True:
+        index = text.find(target, start)
+        if index < 0:
+            return False
+        end = index + len(target)
+        next_char = text[end] if end < len(text) else ""
+        if not next_char or next_char not in _CHINESE_COMPOUND_SUFFIX_CHARS:
+            return True
+        start = index + 1
+
+
+def _has_cjk(text: str) -> bool:
+    return any("\u4e00" <= ch <= "\u9fff" for ch in text)
+
+
+_CHINESE_COMPOUND_SUFFIX_CHARS = set("泵机器管阀箱槽池炉塔罐站线带车船房室口头尾段部件")
+_CHINESE_PHRASE_SUFFIXES = (
+    "需要维护",
+    "应定期维护",
+    "应清洁",
+    "应保持运行",
+    "在高温下运作",
+    "运行",
+)
 
 
 def align_all(
@@ -73,15 +103,48 @@ def _find_rendering(
     2. term_map 缺失时返回 None（align 仍可通过 _contains_target 判断正确性，
        只是 audit 中 intermediate_rendering 字段为空）。
     """
-    if not intermediate.term_map:
-        return None
     source_lower = hit.source.lower().strip()
-    if source_lower in intermediate.term_map:
-        return intermediate.term_map[source_lower]
-    # 尝试归一化匹配（去连字符、多空格）
-    normalized = " ".join(source_lower.replace("-", " ").split())
-    for key, value in intermediate.term_map.items():
-        norm_key = " ".join(key.replace("-", " ").split())
-        if norm_key == normalized:
-            return value
+    if intermediate.term_map:
+        if source_lower in intermediate.term_map:
+            return intermediate.term_map[source_lower]
+        normalized = " ".join(source_lower.replace("-", " ").split())
+        for key, value in intermediate.term_map.items():
+            norm_key = " ".join(key.replace("-", " ").split())
+            if norm_key == normalized:
+                return value
+    return _infer_rendering_from_translation(intermediate.text, hit.target)
+
+
+def _infer_rendering_from_translation(text: str, target: str) -> Optional[str]:
+    if not text:
+        return None
+    if _matches_target_for_alignment(text, target):
+        return target
+    if _has_cjk(target):
+        candidate = _first_cjk_phrase(text)
+        if candidate:
+            return candidate
     return None
+
+
+def _first_cjk_phrase(text: str) -> Optional[str]:
+    start = None
+    for index, char in enumerate(text):
+        if "\u4e00" <= char <= "\u9fff":
+            if start is None:
+                start = index
+            continue
+        if start is not None:
+            return _trim_chinese_phrase(text[start:index])
+    if start is None:
+        return None
+    return _trim_chinese_phrase(text[start:])
+
+
+def _trim_chinese_phrase(phrase: str) -> Optional[str]:
+    phrase = phrase.strip()
+    for suffix in _CHINESE_PHRASE_SUFFIXES:
+        if phrase.endswith(suffix) and len(phrase) > len(suffix):
+            phrase = phrase[:-len(suffix)]
+            break
+    return phrase or None

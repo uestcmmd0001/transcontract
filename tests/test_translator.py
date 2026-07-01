@@ -787,6 +787,48 @@ class TranslatorTests(unittest.TestCase):
         self.assertEqual(results[0].term_map, {})
         self.assertEqual(results[0].text, "旋流池需要定期维护。")
 
+    def test_http_translator_translate_free_cache_hit_preserves_term_map(self):
+        from translator_app.config import ProviderConfig
+        from translator_app.models import Segment
+        from translator_app.translator.base import HttpTranslator
+
+        class _SeedClient:
+            def post(self, url, headers, json, timeout):
+                parsed = __import__("json").loads(json["messages"][1]["content"])
+                return {
+                    "choices": [{
+                        "message": {
+                            "content": __import__("json").dumps([{
+                                "id": parsed["segments"][0]["id"],
+                                "translation": "旋流池需要定期维护。",
+                                "term_map": {"swirl tank": "旋流池"},
+                            }])
+                        }
+                    }]
+                }
+
+        class _FailingClient:
+            def post(self, url, headers, json, timeout):
+                raise AssertionError("cache hit should not call HTTP")
+
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            provider = ProviderConfig(
+                name="qwen",
+                base_url="http://fake",
+                api_key="sk-x",
+                model="test",
+                protocol="openai_compatible",
+            )
+            segs = [Segment(id="s1", block_id="b1", text="The swirl tank requires maintenance.")]
+            seed = HttpTranslator(provider, http_client=_SeedClient(), cache_dir=tmp)
+            seed.translate_free_segments(segs, "en_to_zh")
+            cached = HttpTranslator(provider, http_client=_FailingClient(), cache_dir=tmp)
+            results = cached.translate_free_segments(segs, "en_to_zh")
+
+        self.assertEqual(results[0].text, "旋流池需要定期维护。")
+        self.assertEqual(results[0].term_map, {"swirl tank": "旋流池"})
+
     def test_http_translator_rewrite_terms_parses_actions_with_reason(self):
         import json
         from translator_app.config import ProviderConfig
@@ -834,6 +876,7 @@ class TranslatorTests(unittest.TestCase):
         self.assertEqual(result.text, "旋流池需要定期维护。")
         self.assertEqual(actions[0]["decision"], "revised")
         self.assertEqual(actions[0]["reason"], "词表译法更符合工程语境")
+        self.assertEqual(actions[0]["segment_id"], "s1")
 
     def test_http_translator_rewrite_terms_falls_back_on_http_failure(self):
         from translator_app.config import ProviderConfig
@@ -862,7 +905,65 @@ class TranslatorTests(unittest.TestCase):
         result, actions = results[0]
         # On failure, falls back to current_translation
         self.assertEqual(result.text, "中间译文。")
+        self.assertEqual(result.raw_status, "failed")
+        self.assertEqual(result.error, "network error")
         self.assertEqual(actions[0]["decision"], "revision_failed")
+        self.assertEqual(actions[0]["segment_id"], "s1")
+
+    def test_http_translator_rewrite_terms_uses_max_concurrency_for_batches(self):
+        import json
+        import threading
+        import time
+        from translator_app.config import ProviderConfig
+        from translator_app.translator.base import HttpTranslator
+
+        class _SlowClient:
+            def __init__(self):
+                self.active = 0
+                self.max_active = 0
+                self.lock = threading.Lock()
+
+            def post(self, url, headers, json, timeout):
+                with self.lock:
+                    self.active += 1
+                    self.max_active = max(self.max_active, self.active)
+                time.sleep(0.05)
+                try:
+                    parsed = __import__("json").loads(json["messages"][1]["content"])
+                    rows = []
+                    for payload in parsed["segments"]:
+                        rows.append({
+                            "id": payload["id"],
+                            "translation": payload["current_translation"],
+                            "actions": [{
+                                "source_term": "term",
+                                "decision": "model_better",
+                                "before": "",
+                                "after": "",
+                                "reason": "test",
+                            }],
+                        })
+                    return {"choices": [{"message": {"content": __import__("json").dumps(rows)}}]}
+                finally:
+                    with self.lock:
+                        self.active -= 1
+
+        client = _SlowClient()
+        translator = HttpTranslator(
+            ProviderConfig(name="qwen", base_url="http://fake", api_key="sk-x", model="test", protocol="openai_compatible"),
+            http_client=client,
+            batch_size=1,
+            max_concurrency=2,
+        )
+        payloads = [
+            {"id": f"s{i}", "source": "Test.", "current_translation": f"译文{i}", "term_corrections": []}
+            for i in range(4)
+        ]
+
+        results = translator.rewrite_terms(payloads, "en_to_zh")
+
+        self.assertEqual(len(results), 4)
+        self.assertEqual(client.max_active, 2)
 
 
 if __name__ == "__main__":

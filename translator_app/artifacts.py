@@ -56,6 +56,13 @@ class ArtifactStore:
         self._write_manifest(run_id, manifest)
         self.append_run_log(run_id, f"stage={stage} status={status}")
 
+    def update_stage_metadata(self, run_id: str, stage: str, **metadata) -> None:
+        manifest = self.read_manifest(run_id)
+        current = manifest.setdefault("stages", {}).setdefault(stage, {})
+        current.update(metadata)
+        current["updated_at"] = _timestamp()
+        self._write_manifest(run_id, manifest)
+
     def read_json(self, run: RunInfo, relative_path: str):
         path = run.path / relative_path
         if not path.exists():

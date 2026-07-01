@@ -90,6 +90,8 @@ def run_posterior_pass(
         if segment.id in rewrite_results:
             result, actions = rewrite_results[segment.id]
             final_translations.append(result)
+            for action in actions:
+                action.setdefault("segment_id", segment.id)
             all_actions.extend(actions)
             for action in actions:
                 d = action.get("decision", "unknown")

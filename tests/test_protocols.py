@@ -244,6 +244,17 @@ class ProtocolTests(unittest.TestCase):
         self.assertIn("revised", system_content)
         self.assertIn("model_better", system_content)
 
+    def test_term_rewrite_system_prompt_adapts_to_zh_to_en(self):
+        from translator_app.translator.protocols import build_term_rewrite_request
+
+        provider = self._make_provider()
+        request = build_term_rewrite_request(provider, [], "zh_to_en")
+
+        system_content = request.json["messages"][0]["content"]
+        self.assertIn("original Chinese text", system_content)
+        self.assertIn("existing English translation", system_content)
+        self.assertIn("required English term", system_content)
+
     def test_build_request_routes_translate_free_to_correct_builder(self):
         import json
         from translator_app.models import Segment

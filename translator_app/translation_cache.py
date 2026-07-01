@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from typing import Iterable, List, Optional, Union
 
-from .models import Segment, TermCorrection, TermHit, TranslationResult
+from .models import IntermediateTranslation, Segment, TermCorrection, TermHit, TranslationResult
 
 
 def translation_cache_key(
@@ -88,6 +88,19 @@ class TranslationCache:
         known = {"segment_id", "text", "provider", "model", "raw_status", "error"}
         filtered = {k: v for k, v in data.items() if k in known}
         return TranslationResult(**filtered)
+
+    def read_intermediate(self, key: str, segment_id: str) -> Optional[IntermediateTranslation]:
+        path = self._path(key)
+        if not path.exists():
+            return None
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["segment_id"] = segment_id
+        known = {"segment_id", "text", "provider", "model", "raw_status", "error", "term_map"}
+        filtered = {k: v for k, v in data.items() if k in known}
+        term_map = filtered.get("term_map", {})
+        if not isinstance(term_map, dict):
+            filtered["term_map"] = {}
+        return IntermediateTranslation(**filtered)
 
     def write(self, key: str, result: TranslationResult) -> None:
         if result.raw_status != "ok":

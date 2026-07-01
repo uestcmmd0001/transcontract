@@ -139,6 +139,28 @@ class PostEditorTests(unittest.TestCase):
 
         self.assertEqual(merged[0].text, "润色后译文。")
 
+    def test_build_pass2_term_hits_uses_revised_actions_with_segment_id(self):
+        from translator_app.models import Segment
+        from translator_app.post_editor import build_pass2_term_hits
+
+        actions = [{
+            "segment_id": "s1",
+            "source_term": "swirl tank",
+            "decision": "revised",
+            "before": "涡流池",
+            "after": "旋流池",
+            "reason": "term correction",
+        }]
+        segments = [Segment("s1", "b1", "The swirl tank requires maintenance.")]
+
+        hits = build_pass2_term_hits(actions, segments)
+
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0].source, "swirl tank")
+        self.assertEqual(hits[0].target, "旋流池")
+        self.assertEqual(hits[0].start, 4)
+        self.assertEqual(hits[0].end, 14)
+
 
 if __name__ == "__main__":
     unittest.main()

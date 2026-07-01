@@ -71,7 +71,7 @@ def _get_job(run_id: str) -> Optional[Dict[str, str]]:
 
 
 def _run_job(run_id: str, input_path: Path, glossary_path: Path,
-             output_path: Path, provider: str, protocol: Optional[str]) -> None:
+             output_path: Path, provider: str, protocol: Optional[str], term_mode: str = "prior") -> None:
     _set_job(run_id, status="running")
     try:
         input_path = api_utils.convert_to_docx(input_path)
@@ -82,6 +82,8 @@ def _run_job(run_id: str, input_path: Path, glossary_path: Path,
             provider=provider,
             protocol=protocol,
             runs_dir=str(RUNS_DIR),
+            term_mode=term_mode,
+            progress_callback=lambda status_info: _set_job(run_id, progress=status_info),
         )
         _set_job(run_id, status="done", real_run_id=run.run_id)
     except Exception as exc:  # surface failure to the client without crashing the server
@@ -192,9 +194,12 @@ async def create_job(
     glossary_file: UploadFile = File(..., description="Glossary .xlsx"),
     provider: str = Form("mock"),
     protocol: Optional[str] = Form(None),
+    term_mode: str = Form("prior"),
 ) -> Dict[str, str]:
     if provider not in PROVIDERS:
         raise HTTPException(400, f"provider must be one of {PROVIDERS}")
+    if term_mode not in {"prior", "posterior"}:
+        raise HTTPException(400, "term_mode must be prior or posterior")
     if not (input_file.filename or "").lower().endswith(SUPPORTED_INPUT_EXTS):
         raise HTTPException(400, f"input_file must be one of {SUPPORTED_INPUT_EXTS}")
     if not (glossary_file.filename or "").lower().endswith(".xlsx"):
@@ -209,9 +214,9 @@ async def create_job(
     _save_upload(input_file, input_path)
     _save_upload(glossary_file, glossary_path)
 
-    _set_job(job_id, status="queued", provider=provider)
+    _set_job(job_id, status="queued", provider=provider, term_mode=term_mode)
     _executor.submit(_run_job, job_id, input_path, glossary_path,
-                     output_path, provider, protocol)
+                     output_path, provider, protocol, term_mode)
     return {"run_id": job_id, "status": "queued"}
 
 

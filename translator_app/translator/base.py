@@ -313,7 +313,7 @@ class HttpTranslator(BaseTranslator):
         if pass1_cache:
             for segment in segment_list:
                 key = posterior_pass1_cache_key(segment, direction, POSTERIOR_FREE_PROMPT_VERSION, self.provider_config.model)
-                cached = pass1_cache.read(key, segment.id)
+                cached = pass1_cache.read_intermediate(key, segment.id)
                 if cached is not None:
                     results_by_id[segment.id] = IntermediateTranslation(
                         segment_id=cached.segment_id,
@@ -321,6 +321,8 @@ class HttpTranslator(BaseTranslator):
                         provider=cached.provider,
                         model=cached.model,
                         raw_status=cached.raw_status,
+                        error=cached.error,
+                        term_map=dict(cached.term_map),
                     )
 
         pending = [s for s in segment_list if s.id not in results_by_id]
@@ -422,10 +424,10 @@ class HttpTranslator(BaseTranslator):
             pending_payloads.append(payload)
 
         batches = [pending_payloads[i:i + self.batch_size] for i in range(0, len(pending_payloads), self.batch_size)]
-        for batch in batches:
-            batch_results = self._rewrite_batch(batch, direction)
+        pending_results: Dict[str, Tuple[TranslationResult, List[dict], dict]] = {}
+        for batch, batch_results in self._rewrite_pending_batches(batches, direction):
             for result, actions, payload in zip(batch_results[0], batch_results[1], batch):
-                results.append((result, actions))
+                pending_results[payload["id"]] = (result, actions, payload)
                 if pass2_cache and result.raw_status == "ok":
                     corrections = [
                         TermCorrection(
@@ -446,7 +448,21 @@ class HttpTranslator(BaseTranslator):
                     )
                     pass2_cache.write(key, result)
                     pass2_cache.write_actions(key, actions)
+        for payload in pending_payloads:
+            if payload["id"] in pending_results:
+                result, actions, _ = pending_results[payload["id"]]
+                results.append((result, actions))
         return results
+
+    def _rewrite_pending_batches(self, batches: List[List[dict]], direction: str):
+        if self.max_concurrency == 1 or len(batches) <= 1:
+            for batch in batches:
+                yield batch, self._rewrite_batch(batch, direction)
+            return
+        with ThreadPoolExecutor(max_workers=self.max_concurrency) as executor:
+            futures = {executor.submit(self._rewrite_batch, batch, direction): batch for batch in batches}
+            for future in as_completed(futures):
+                yield futures[future], future.result()
 
     def _rewrite_batch(self, payloads: List[dict], direction: str) -> Tuple[List[TranslationResult], List[List[dict]]]:
         request = build_term_rewrite_request(self.provider_config, payloads, direction)
@@ -462,9 +478,11 @@ class HttpTranslator(BaseTranslator):
                     text=payload.get("current_translation", ""),
                     provider=self.provider_name,
                     model=self.provider_config.model,
-                    raw_status="ok",
+                    raw_status="failed",
+                    error=str(exc),
                 ))
                 failed_actions.append([{
+                    "segment_id": payload["id"],
                     "source_term": "",
                     "decision": "revision_failed",
                     "before": "",
@@ -495,6 +513,8 @@ class HttpTranslator(BaseTranslator):
             actions = row.get("actions", [])
             if not isinstance(actions, list):
                 actions = []
+            for action in actions:
+                action["segment_id"] = payload["id"]
             result_list.append(TranslationResult(
                 segment_id=payload["id"],
                 text=translation_text,

@@ -163,6 +163,42 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(sheet["A4"].fill.fgColor.rgb[-6:], STATUS_COLORS["matched_not_injected"])
             self.assertEqual(sheet["A5"].fill.fgColor.rgb[-6:], STATUS_COLORS["overridden_by_model"])
 
+    def test_export_highlights_word_glossary_without_treating_it_as_excel(self):
+        from docx import Document
+        from translator_app.audit_collector import AuditData
+        from translator_app.audit_export import export_audit_xlsx
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            glossary = root / "glossary.docx"
+            document = Document()
+            table = document.add_table(rows=3, cols=3)
+            table.rows[0].cells[0].text = "English"
+            table.rows[0].cells[1].text = "Chinese"
+            table.rows[0].cells[2].text = "Category"
+            table.rows[1].cells[0].text = "swirl tank"
+            table.rows[1].cells[1].text = "旋流池"
+            table.rows[1].cells[2].text = "equipment"
+            table.rows[2].cells[0].text = "blast furnace"
+            table.rows[2].cells[1].text = "鼓风炉"
+            table.rows[2].cells[2].text = "equipment"
+            document.save(str(glossary))
+
+            audit = AuditData(
+                occurrences=[],
+                entries={
+                    2: {"status": "revised", "match_count": 1, "segment_ids": ["s1"]},
+                },
+            )
+
+            paths = export_audit_xlsx(glossary, root / "07_audit", audit)
+
+            self.assertEqual(paths["glossary_highlighted"].suffix, ".docx")
+            self.assertTrue(paths["glossary_highlighted"].exists())
+            highlighted = Document(str(paths["glossary_highlighted"]))
+            self.assertGreaterEqual(len(highlighted.tables), 2)
+            self.assertEqual(highlighted.tables[-1].cell(0, 0).text, "status")
+
     def test_collector_uses_policy_quality_for_low_quality_misused_and_soft_terms(self):
         from translator_app.audit_collector import collect_audit
         from translator_app.models import FilteredTermHit, TermHit, TranslationResult
@@ -257,3 +293,28 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(row["final_status"], "overridden_by_model")
         self.assertEqual(row["override_target"], "provide")
         self.assertEqual(audit.entries[20]["status"], "overridden_by_model")
+
+    def test_collect_posterior_audit_uses_revision_action_statuses(self):
+        from translator_app.audit_collector import collect_posterior_audit
+        from translator_app.models import TermHit, TranslationResult
+
+        hits = [
+            TermHit("s1", "swirl tank", "旋流池", 4, 14, "en_to_zh", glossary_rows=[2]),
+            TermHit("s2", "blast furnace", "鼓风炉", 4, 17, "en_to_zh", glossary_rows=[3]),
+        ]
+        translations = [
+            TranslationResult("s1", "旋流池需要维护。", "mock", "mock"),
+            TranslationResult("s2", "高炉运行。", "mock", "mock", raw_status="failed", error="network error"),
+        ]
+        actions = [
+            {"segment_id": "s1", "source_term": "swirl tank", "decision": "revised", "after": "旋流池"},
+            {"segment_id": "s2", "source_term": "blast furnace", "decision": "revision_failed", "reason": "network error"},
+        ]
+
+        audit = collect_posterior_audit(hits, actions, translations)
+        statuses = {row["source_term"]: row["final_status"] for row in audit.occurrences}
+
+        self.assertEqual(statuses["swirl tank"], "revised")
+        self.assertEqual(statuses["blast furnace"], "revision_failed")
+        self.assertEqual(audit.entries[2]["status"], "revised")
+        self.assertEqual(audit.entries[3]["status"], "revision_failed")

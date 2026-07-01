@@ -97,6 +97,82 @@ def collect_audit(
     return AuditData(occurrences=occurrences, entries=entries)
 
 
+def collect_posterior_audit(
+    hits: Iterable[TermHit],
+    revision_actions: Iterable[Dict],
+    translations: Iterable[TranslationResult],
+    filtered_hits: Iterable[FilteredTermHit] = (),
+) -> AuditData:
+    hit_list = list(hits)
+    action_by_key = {}
+    for action in revision_actions:
+        key = (action.get("segment_id"), action.get("source_term"))
+        if key[0] and key[1]:
+            action_by_key[key] = action
+    translations_by_segment = {item.segment_id: item for item in translations}
+    occurrences: List[Dict] = []
+    entries: Dict[int, Dict] = {}
+    for hit in hit_list:
+        action = action_by_key.get((hit.segment_id, hit.source), {})
+        decision = action.get("decision")
+        result = translations_by_segment.get(hit.segment_id)
+        present = result is not None and _contains_target(result.text, hit.target)
+        status = decision or ("already_ok" if present else "still_missing_after_rewrite")
+        row = {
+            "segment_id": hit.segment_id,
+            "source_term": hit.source,
+            "expected_target": hit.target,
+            "override_target": "",
+            "source_snippet": hit.source,
+            "glossary_rows": ",".join(str(item) for item in hit.glossary_rows),
+            "in_prompt": False,
+            "matched_before_translation": True,
+            "present_after_translation": present,
+            "corrected": status == "revised",
+            "filter_reason": "",
+            "policy_level": getattr(hit, "policy_level", "hard"),
+            "final_status": status,
+            "decision_reason": action.get("reason", ""),
+        }
+        occurrences.append(row)
+        for glossary_row in hit.glossary_rows:
+            entry = entries.setdefault(
+                glossary_row,
+                {"status": status, "match_count": 0, "segment_ids": []},
+            )
+            entry["match_count"] += 1
+            if hit.segment_id not in entry["segment_ids"]:
+                entry["segment_ids"].append(hit.segment_id)
+            entry["status"] = _stronger_status(entry["status"], status)
+    for hit in filtered_hits:
+        status = _filtered_status(hit)
+        row = {
+            "segment_id": hit.segment_id,
+            "source_term": hit.source,
+            "expected_target": hit.target,
+            "source_snippet": hit.source,
+            "glossary_rows": ",".join(str(item) for item in hit.glossary_rows),
+            "in_prompt": False,
+            "matched_before_translation": True,
+            "present_after_translation": False,
+            "corrected": False,
+            "filter_reason": hit.filter_reason,
+            "policy_level": "filtered",
+            "final_status": status,
+        }
+        occurrences.append(row)
+        for glossary_row in hit.glossary_rows:
+            entry = entries.setdefault(
+                glossary_row,
+                {"status": status, "match_count": 0, "segment_ids": []},
+            )
+            entry["match_count"] += 1
+            if hit.segment_id not in entry["segment_ids"]:
+                entry["segment_ids"].append(hit.segment_id)
+            entry["status"] = _stronger_status(entry["status"], status)
+    return AuditData(occurrences=occurrences, entries=entries)
+
+
 def _hit_key(hit: TermHit):
     return (hit.segment_id, hit.source, hit.target, tuple(hit.glossary_rows))
 
@@ -148,6 +224,12 @@ def _stronger_status(current: str, candidate: str) -> str:
         "injected_corrected": 4,
         "matched_not_injected": 3,
         "matched_filtered": 2,
+        "revision_failed": 6,
+        "still_missing_after_rewrite": 5,
+        "revised": 4,
+        "dirty_term_ignored": 4,
+        "model_better": 3,
+        "already_ok": 1,
         "soft_used": 1,
         "soft_not_used": 1,
         "injected_honored": 1,

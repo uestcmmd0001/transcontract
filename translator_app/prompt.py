@@ -24,16 +24,26 @@ def _system_prompt_for_mode(mode: str, direction: str = "zh_to_en") -> str:
         ])
 
     if mode == "term_rewrite":
+        if direction == "zh_to_en":
+            source_desc = "the original Chinese text"
+            current_desc = "an existing English translation"
+            required_desc = "required English term"
+            natural_line = "  3. If a required English term would produce unnatural or broken English, incorporate it as naturally as possible."
+        else:
+            source_desc = "the original English text"
+            current_desc = "an existing Chinese translation"
+            required_desc = "required Chinese term"
+            natural_line = "  3. If a required Chinese term would produce unnatural or broken Chinese, incorporate it as naturally as possible."
         return "\n".join([
             "You are a professional contract translation editor.",
             "You will receive a list of translation segments. Each segment has:",
-            "  - source: the original English text",
-            "  - current_translation: an existing Chinese translation",
-            "  - term_corrections: a list of terminology adjustments to apply",
+            f"  - source: {source_desc}",
+            f"  - current_translation: {current_desc}",
+            f"  - term_corrections: a list of terminology adjustments to apply; each required_term is the {required_desc}",
             "Your task:",
             "  1. Revise current_translation to use the required_term for each correction.",
             "  2. Minimize all other changes — only adjust text immediately surrounding the changed term for grammatical consistency.",
-            "  3. If a required_term would produce unnatural or broken Chinese, incorporate it as naturally as possible.",
+            natural_line,
             '  4. You may output decision "model_better" if the current rendering is clearly more appropriate for the context — keep current_translation unchanged in that case.',
             '  5. You may output decision "dirty_term_ignored" if the required_term is clearly erroneous or out of context.',
             'Return only JSON array: [{"id": "...", "translation": "...", "actions": [{"source_term": "...", "decision": "revised|already_ok|model_better|dirty_term_ignored", "before": "...", "after": "...", "reason": "..."}]}].',

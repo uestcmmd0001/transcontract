@@ -44,21 +44,49 @@ class TermAlignerTests(unittest.TestCase):
         self.assertEqual(correction.glossary_target, "旋流池")
         self.assertTrue(correction.needs_rewrite)
 
-    def test_align_segment_already_correct_via_contains_target(self):
+    def test_align_segment_already_correct_via_fallback_exact_target_rendering(self):
         from translator_app.term_aligner import align_segment
 
-        # 中间译文已包含词表术语，即使 term_map 没有该词也应判为 already_ok
         intermediate = self._make_intermediate(
             "s1",
             "旋流池应定期维护。",
-            term_map={},  # term_map 无信息
+            term_map={},
         )
         hit = self._make_hit("s1", "swirl tank", "旋流池")
         result = align_segment(intermediate, [hit])
 
         correction = result.corrections[0]
         self.assertFalse(correction.needs_rewrite)
-        self.assertIsNone(correction.intermediate_rendering)
+        self.assertEqual(correction.intermediate_rendering, "旋流池")
+
+    def test_align_segment_missing_term_map_extracts_candidate_for_rewrite_prompt(self):
+        from translator_app.term_aligner import align_segment
+
+        intermediate = self._make_intermediate(
+            "s1",
+            "涡流池应定期维护。",
+            term_map={},
+        )
+        hit = self._make_hit("s1", "swirl tank", "旋流池")
+        result = align_segment(intermediate, [hit])
+
+        correction = result.corrections[0]
+        self.assertTrue(correction.needs_rewrite)
+        self.assertEqual(correction.intermediate_rendering, "涡流池")
+
+    def test_align_segment_does_not_treat_target_inside_longer_chinese_term_as_correct(self):
+        from translator_app.term_aligner import align_segment
+
+        intermediate = self._make_intermediate(
+            "s1",
+            "冷却水泵应保持运行。",
+            term_map={},
+        )
+        hit = self._make_hit("s1", "cooling water", "冷却水")
+        result = align_segment(intermediate, [hit])
+
+        correction = result.corrections[0]
+        self.assertTrue(correction.needs_rewrite)
 
     def test_align_segment_term_map_hit_naturally_correct(self):
         from translator_app.term_aligner import align_segment

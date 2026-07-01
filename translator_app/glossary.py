@@ -10,7 +10,7 @@ from openpyxl import load_workbook
 from .models import FilteredTermHit, Term, TermHit
 
 
-GLOSSARY_RULE_VERSION = "v2"
+GLOSSARY_RULE_VERSION = "v3"
 
 
 @dataclass
@@ -199,24 +199,19 @@ def load_glossary(
     limit: Optional[int] = None,
     cache_dir: Optional[Union[str, Path]] = None,
 ) -> Glossary:
+    path = Path(path)
     cache_path = _glossary_cache_path(path, cache_dir) if cache_dir is not None and limit is None else None
     if cache_path is not None and cache_path.exists():
         terms = [Term(**item) for item in json.loads(cache_path.read_text(encoding="utf-8"))["terms"]]
         return Glossary(terms)
 
-    workbook = load_workbook(str(path), read_only=True, data_only=True)
-    sheet = workbook.active
-    terms: List[Term] = []
-    for row_index, row in enumerate(sheet.iter_rows(values_only=True), start=1):
-        if limit is not None and len(terms) >= limit:
-            break
-        en = str(row[0]).strip() if row and row[0] is not None else ""
-        zh = str(row[1]).strip() if len(row) > 1 and row[1] is not None else ""
-        category = str(row[2]).strip() if len(row) > 2 and row[2] is not None else ""
-        if row_index == 1 and _looks_like_header(en, zh):
-            continue
-        if en and zh:
-            terms.append(Term(en=en, zh=zh, category=category, row_indices=[row_index]))
+    suffix = path.suffix.lower()
+    if suffix in {".xlsx", ".xlsm", ".xltx", ".xltm"}:
+        terms = _load_excel_terms(path, limit)
+    elif suffix == ".docx":
+        terms = _load_word_terms(path, limit)
+    else:
+        raise ValueError(f"Unsupported glossary file type: {suffix or '<none>'}")
     glossary = Glossary(terms)
     if cache_path is not None:
         cache_path.parent.mkdir(parents=True, exist_ok=True)
@@ -227,6 +222,55 @@ def load_glossary(
         }
         cache_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     return glossary
+
+
+def _load_excel_terms(path: Path, limit: Optional[int]) -> List[Term]:
+    workbook = load_workbook(str(path), read_only=True, data_only=True)
+    sheet = workbook.active
+    terms: List[Term] = []
+    for row_index, row in enumerate(sheet.iter_rows(values_only=True), start=1):
+        if limit is not None and len(terms) >= limit:
+            break
+        term = _term_from_row(row, row_index)
+        if term is not None:
+            terms.append(term)
+    return terms
+
+
+def _load_word_terms(path: Path, limit: Optional[int]) -> List[Term]:
+    from docx import Document
+
+    document = Document(str(path))
+    terms: List[Term] = []
+    row_index = 0
+    for table in document.tables:
+        for row in table.rows:
+            row_index += 1
+            if limit is not None and len(terms) >= limit:
+                return terms
+            term = _term_from_row(_word_row_raw_cell_texts(row), row_index)
+            if term is not None:
+                terms.append(term)
+    return terms
+
+
+def _word_row_raw_cell_texts(row) -> List[str]:
+    values = []
+    for cell in row._tr.tc_lst:
+        wrapper = row.cells[0].__class__(cell, row._parent)
+        values.append(wrapper.text)
+    return values
+
+
+def _term_from_row(row, row_index: int) -> Optional[Term]:
+    en = str(row[0]).strip() if row and row[0] is not None else ""
+    zh = str(row[1]).strip() if len(row) > 1 and row[1] is not None else ""
+    category = str(row[2]).strip() if len(row) > 2 and row[2] is not None else ""
+    if row_index == 1 and _looks_like_header(en, zh):
+        return None
+    if en and zh:
+        return Term(en=en, zh=zh, category=category, row_indices=[row_index])
+    return None
 
 
 def _glossary_cache_path(path: Union[str, Path], cache_dir: Union[str, Path]) -> Path:
